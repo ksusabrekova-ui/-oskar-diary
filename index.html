@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8">
+  <meta name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Ежедневник · Telegram</title>
+  <style>
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  body {
+    margin: auto;
+    max-width: 620px;
+    background: #f3f5fa;
+    color: #172541;
+    font: 16px/1.45 system-ui;
+    padding: 24px 16px 70px;
+    overflow-wrap: anywhere;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    border-radius: 13px;
+    background: #eef1f7;
+    padding: 11px;
+    width: 100%;
+    min-height: 46px;
+  }
+  button {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  button:active {
+    opacity: .7;
+  }
+  nav,
+  .row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  nav {
+    background: #e5e9f2;
+    border-radius: 16px;
+    padding: 4px;
+  }
+  nav button {
+    background: none;
+    padding: 7px;
+  }
+  .on,
+  .primary {
+    background: #384bdd;
+    color: white;
+  }
+  .primary {
+    margin: 12px 0;
+    font-size: 16px;
+  }
+  article,
+  details {
+    background: white;
+    border-radius: 19px;
+    padding: 16px;
+    margin: 12px 0;
+    box-shadow: 0 3px 14px #17254108;
+  }
+  header {
+    background: #172541;
+    color: white;
+    border-radius: 23px;
+    padding: 20px;
+    margin: 16px 0;
+    background-image: radial-gradient(circle at 100% 0%,#465ad2,transparent 58%);
+  }
+  h1,
+  h2,
+  p {
+    margin: 6px 0;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  small,
+  label {
+    display: block;
+    color: #566381;
+    font-size: 14px;
+    margin: 8px 0;
+  }
+  header small {
+    color: #d8e1ff;
+  }
+  b {
+    color: #344bd0;
+  }
+  em {
+    color: #ba3426;
+    font-style: normal;
+  }
+  dialog {
+    border: none;
+    border-radius: 22px;
+    width: min(94%,500px);
+    color: inherit;
+    padding: 18px;
+    max-height: 92dvh;
+  }
+  dialog::backdrop {
+    background: #10182b99;
+  }
+  input,
+  textarea,
+  select {
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 5px;
+    font-size: 16px;
+  }
+  textarea {
+    height: 110px;
+  }
+  a {
+    color: #384bdd;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  #error {
+    color: #b32820;
+  }
+  #filters {
+    margin-top: 12px;
+  }
+  [hidden] {
+    display: none!important;
+  }
+  </style>
+  <body>
+    <div id="brand"></div>
+    <nav><button class="on">Задачи</button><button>Жалобы</button><button>История</button></nav>
+    <section id="filters" hidden>
+<select id="dateMode" aria-label="По какой дате считать"><option value="filed">По дате подачи</option><option value="decision">По дате решения</option></select>
+<select id="period" aria-label="Период"><option value="1">За сутки</option><option value="7">За 7 дней</option><option value="30">За 30 дней</option><option value="0">Свой период</option></select>
+<div id="dates" class="row" hidden><label>С<input type="date" id="from"></label><label>По<input type="date" id="to"></label></div>
+<select id="admin" aria-label="Администратор"></select><select id="result" aria-label="Результат"></select>
+    </section>
+    <div id="error" role="alert"></div>
+    <main></main>
+    <dialog>
+      <form></form>
+    </dialog>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+    const $ = (q) => document.querySelector(q),
+      main = $("main"),
+      dialog = $("dialog"),
+      form = $("form");
+    const tg = window.Telegram?.WebApp;
+    tg?.ready();
+    tg?.expand();
+    let s, page = 0, busy = false;
+    const esc = (x) =>
+      String(x).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(
+        ">",
+        "&gt;",
+      ).replaceAll('"', "&quot;");
+    const date = (t) =>
+      new Date(t).toLocaleString("ru-RU", {
+        dateStyle: "short",
+        timeStyle: "short",
+      });
+    const local = (t) =>
+      new Date(t - new Date(t).getTimezoneOffset() * 60000).toISOString().slice(
+        0,
+        16,
+      );
+    const options = (a) => a.map((v) => "<option>" + esc(v) + "</option>").join("");
+    const btn = (label, action, cls = "") =>
+      `<button class="${cls}" onclick="${action}">${label}</button>`;
+    const hero = (title, sub) =>
+      `<header><h1>${title}</h1><small>${sub}</small></header>`;
+    const empty = (text) => `<article>${text}</article>`;
+    $("#from").value = $("#to").value = local(Date.now()).slice(0, 10);
+    document.querySelectorAll("nav button").forEach((b, i) =>
+      b.onclick = () => {
+        page = i;
+        document.querySelector(".on").classList.remove("on");
+        b.classList.add("on");
+        render();
+      }
+    );
+    $("#filters").onchange = render;
+    async function api(action = "read", data = {}) {
+      if (!tg?.initData) return;
+      if (busy) {
+        if (action !== "read") {
+          (dialog.open ? $("#warn") : $("#error")).textContent =
+            "Идёт обновление. Повторите через секунду.";
+        }
+        return;
+      }
+      busy = true;
+      try {
+        const r = await fetch(
+          "https://zpolkevoruitjjzwrpmw.supabase.co/functions/v1/diary",
+          {
+            method: "POST",
+            redirect: "error",
+            credentials: "omit",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Init": tg?.initData || "",
+            },
+            body: JSON.stringify({ action, ...data }),
+          },
+        );
+        if (r.status === 401) {
+          throw Error("Проверьте настройку Verify JWT у функции diary.");
+        }
+        if (r.status >= 500) {
+          throw Error("Сервер пока недоступен. Проверьте настройки Supabase.");
+        }
+        if (!r.ok) {
+          throw Error(
+            r.status === 403
+              ? "Откройте приложение заново через личный чат с ботом."
+              : "Проверьте даты и ссылку на тему forum.blackrussia.online.",
+          );
+        }
+        s = await r.json();
+        if (action !== "read") dialog.close();
+        $("#error").textContent = "";
+        $("#brand").innerHTML = "<small>МОЙ ЕЖЕДНЕВНИК　 /　 V2</small>";
+        for (
+          const [id, a] of [[
+            "admin",
+            [...new Set(s.cases.map((c) => c.nick))].sort(),
+          ], ["result", s.statuses]]
+        ) {
+          const el = $("#" + id), v = el.value;
+          el.innerHTML = '<option value="">' +
+            (id === "admin" ? "Все администраторы" : "Все результаты") +
+            "</option>" + options(a);
+          el.value = a.includes(v) ? v : "";
+        }
+        render();
+      } catch (e) {
+        (dialog.open ? $("#warn") : $("#error")).textContent =
+          e.message === "Failed to fetch" ? "Нет связи с сервером" : e.message;
+      } finally {
+        busy = false;
+      }
+    }
+    function render() {
+      if (!s) return;
+      $("#filters").hidden = page !== 1;
+      if (page === 0) {
+        const active = s.tasks.filter((x) => !x.done).sort((a, b) => a.due - b.due);
+        main.innerHTML = hero(
+          "В работе · " + active.length,
+          "Просрочено " + active.filter((x) => x.late).length +
+            "　 /　 Выполнено " + (s.tasks.length - active.length),
+        ) + btn("＋ Добавить задачу", "edit()", "primary") +
+          (active.map((x) =>
+            `<article>${x.late ? "<em>Срок истёк</em>" : ""}<h2>${
+              esc(x.title)
+            }</h2><small>Начало · ${date(x.start)}<br>Срок · ${
+              date(x.due)
+            }</small>${
+              x.late ? reason(s.history[x.late - 1]) : ""
+            }<div class="row">${btn("Изменить", "edit(" + x.id + ")")}${
+              btn("✓ Готово", "api('done',{id:" + x.id + "})", "on")
+            }</div></article>`
+          ).join("") ||
+            empty(
+              "Задач в работе нет. Добавьте задачу и укажите срок выполнения.",
+            ));
+      } else if (page === 2) {
+        const done = s.tasks.filter((x) => x.done).sort((a, b) => b.done - a.done);
+        main.innerHTML = hero(
+          "Просрочки · " + s.history.length,
+          "Без причины · " + s.history.filter((x) => !x.reason).length,
+        ) +
+          empty(
+            s.reasons.map((r) =>
+              `<p><b>${
+                s.history.filter((x) => x.reason === r).length
+              }</b> · ${r}</p>`
+            ).join(""),
+          ) +
+          s.history.slice().reverse().map((x) =>
+            empty(esc(x.title) + "<small>" + date(x.due) + "</small>" + reason(x))
+          ).join("") +
+          "<h2>Выполнено · " + done.length + "</h2>" + done.map((x) =>
+            empty(
+              "✓ " + esc(x.title) + "<small>Закрыто " + date(x.done) + " · срок " +
+                date(x.due) + "</small>",
+            )
+          ).join("");
+      } else {
+        const n = +$("#period").value, end = new Date($("#to").value + "T00:00");
+        end.setDate(end.getDate() + 1);
+        $("#dates").hidden = !!n;
+        const lo = n
+            ? Date.now() - n * 86400000
+            : +new Date($("#from").value + "T00:00"),
+          hi = n ? Date.now() + 1 : +end;
+        const mode = $("#dateMode").value,
+          key = (c) => mode === "decision" ? c.decision : c.filed;
+        const a = s.cases.filter((c) =>
+          Number.isFinite(key(c)) && key(c) >= lo && key(c) < hi &&
+          (mode !== "decision" || c.status !== s.statuses[0]) &&
+          (!$("#admin").value || c.nick === $("#admin").value) &&
+          (!$("#result").value || c.status === $("#result").value)
+        ).sort((a, b) => key(b) - key(a));
+        main.innerHTML = hero(
+          "Жалобы · " + a.length,
+          lo < hi
+            ? "BLACK RUSSIA · " +
+              (mode === "decision" ? "по дате решения" : "по дате подачи")
+            : "Проверьте границы периода",
+        ) +
+          empty(
+            (mode === "decision" ? s.statuses.slice(1) : s.statuses).map((r) =>
+              `<p><b>${a.filter((x) => x.status === r).length}</b> · ${r}</p>`
+            ).join(""),
+          ) + btn("＋ Записать жалобу", "edit()", "primary") +
+          a.map((c) =>
+            empty(
+              `<b>${esc(c.status)}</b><h2>${
+                esc(c.nick)
+              }</h2><p style="white-space:pre-wrap">${esc(c.body)}</p><a href="${
+                esc(c.link)
+              }" target="_blank" rel="noopener noreferrer">Тема на форуме ↗</a><small>Подана ${
+                date(c.filed)
+              }${c.decision ? "<br>Решение " + date(c.decision) : ""}</small>${
+                btn("Изменить", "edit(" + c.id + ")")
+              }`,
+            )
+          ).join("");
+      }
+    }
+    function reason(h) {
+      return "<details><summary>" + (h.reason || "Что помешало?") + "</summary>" +
+        s.reasons.map((r, j) =>
+          btn(r, "api('reason',{id:" + h.id + ",reason:s.reasons[" + j + "]})")
+        ).join("") + "</details><br>";
+    }
+    function edit(id = 0) {
+      const action = page ? "cases" : "tasks",
+        x = s[action][id - 1] || {},
+        now = Date.now();
+      const field = (k, l, t = "text", v = "") =>
+        `<label>${l}<input required name="${k}" type="${t}" value="${
+          esc(x[k] ?? v)
+        }"></label>`;
+      const dt = (k, l, v = now) =>
+        `<label>${l}<input required name="${k}" type="datetime-local" value="${
+          local(x[k] || v)
+        }"></label>`;
+      form.innerHTML = "<h2>" + (page ? "Жалоба" : "Задача") + "</h2>" +
+        (page
+          ? field("nick", "Ник администратора") +
+            field("link", "Ссылка на тему", "url") +
+            '<label>Содержание<textarea name="body" required>' + esc(x.body || "") +
+            "</textarea></label>" + dt("filed", "Дата подачи") +
+            '<label>Статус<select name="status">' + options(s.statuses) +
+            "</select></label>" + dt("decision", "Дата решения")
+          : field("title", "Что сделать?") + dt("start", "Начало") +
+            dt("due", "Выполнить до", now + 3600000)) +
+        '<p id="warn" style="color:#b32820" role="alert"></p><div class="row"><button type="button" onclick="dialog.close()">Отмена</button><button class="primary">Сохранить</button></div>';
+      if (page) {
+        const { status, decision } = form.elements;
+        status.value = x.status || s.statuses[0];
+        status.onchange = () =>
+          decision.disabled = decision.parentElement.hidden = !status.selectedIndex;
+        status.onchange();
+      }
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        for (const k of ["start", "due", "filed", "decision"]) {
+          if (data[k]) data[k] = +new Date(data[k]);
+        }
+        api(action, { id, ...data });
+      };
+      dialog.showModal();
+    }
+    if (!tg?.initData) {
+      $("nav").hidden = true;
+      $("#brand").innerHTML = "<small>ЛИЧНОЕ ПРОСТРАНСТВО　 /　 V2</small>";
+      main.innerHTML = hero("Мой ежедневник", "Задачи　 ·　 Жалобы　 ·　 История") +
+        empty(
+          "<h2>Открыть в Telegram</h2><p>Зайдите в личный чат со своим ботом и нажмите «Открыть ежедневник».</p><small>Без входа через Telegram записи скрыты.</small>",
+        );
+    } else api();
+    setInterval(() => {
+      if (
+        !document.hidden && !dialog.open && !$("details[open]") &&
+        !$("select:focus")
+      ) api();
+    }, 30000);
+    </script>
+  </body>
+</html>
