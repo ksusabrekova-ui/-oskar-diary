@@ -1129,20 +1129,43 @@ function notes5(){
  '<label>Сотрудник<select onchange="person5=this.value;render()"><option value="">Все сотрудники</option>'+uniq5(allNotes().map(n=>n.nick).filter(Boolean)).map(v=>'<option '+(norm(person5)===norm(v)?"selected":"")+'>'+esc(v)+'</option>').join("")+'</select></label>';
  return '<article class="stack5">'+btn("Новое наблюдение","note5()","primary wide","plus")+selector+btn("Сбросить фильтры","journal5()","wide")+'</article><section>'+cap("Записи · "+ns.length,"edit")+'<div class="list">'+(ns.map(n=>'<article><div class="line">'+tag(kinds5[n.kind],colors5[n.kind])+'<small>'+date(n.when)+'</small></div><h3>'+esc(n.nick||"")+'</h3><p class="body5">'+esc(n.body)+'</p>'+(n.link?'<a class="link" href="'+esc(n.link)+'" rel="noopener noreferrer" target="_blank">Материалы ↗</a>':'')+'<div class="foot"><small>'+(n.include?"В отчёте":"Только в журнале")+'</small>'+btn("Изменить","note5("+n.pos+")")+btn("Удалить","remove5("+n.pos+")")+'</div></article>').join("")||empty("Записей нет","Добавь наблюдение или сбрось фильтры.","edit"))+'</div></section>'
 }
+// 5.0.4. Текущие статусы недельных подач и решения по дате вердикта.
 function summary5(lo){
- const hi=Math.min(lo+7*DAY,Date.now()+1),m=metrics(lo,hi),old=metrics(lo-7*DAY,hi-7*DAY);
- const pending=s.cases.filter(c=>c.filed<hi&&(c.status===s.statuses[0]||c.decision>=hi)).length;
+ const asOf=Date.now(),end=lo+7*DAY,hi=Math.min(end,asOf+1);
+ const m=metrics(lo,hi),old=metrics(lo-7*DAY,hi-7*DAY);
+ const [pending,accepted,refused]=m.entry;
+ const previous=m.closed.filter(c=>c.filed<lo).length;
+ const own=m.closed.length-previous;
+ const resolved=m.filed.filter(c=>c.status===s.statuses[1]||c.status===s.statuses[2]);
+ const later=resolved.filter(c=>Number.isFinite(c.decision)&&c.decision>=end&&c.decision<=asOf).length;
+ const unusual=resolved.filter(c=>!Number.isFinite(c.decision)||c.decision>asOf||c.decision<c.filed).length;
  const notes=notesIn5(lo,hi).filter(n=>n.include);
  const signed=n=>n>0?"+"+n:String(n);
  const approved=m.closed.filter(c=>c.status===s.statuses[1]).sort((a,b)=>a.decision-b.decision);
- const details=approved.map(c=>"• "+day(c.decision)+" · "+c.nick+" · "+c.status+"\n  "+c.link);
- const lines=["ЕЖЕНЕДЕЛЬНЫЙ ОТЧЁТ КУРАТОРА","Ярославль · №68",weekLabel5(lo)+(hi<lo+7*DAY?" · на "+date(hi-1):""),"",
- "1. Жалобы на администрацию","Поступило за период — "+m.filed.length,"Вынесено решений — "+m.closed.length,
- "Одобрено — "+m.out[1],"Отказано — "+m.out[2],"Осталось на рассмотрении — "+pending,"",
- "2. Одобренные жалобы",...(details.length?details:["Нет решений этой категории."]),"",
- "3. Нарушения и недочёты"];
+ const details=approved.map(c=>"• "+day(c.decision)+" · "+c.nick+(c.filed<lo?" · подана "+day(c.filed):"")+"\n  "+c.link);
+ const lines=["ЕЖЕНЕДЕЛЬНЫЙ ОТЧЁТ КУРАТОРА","Ярославль · №68",weekLabel5(lo),
+ "Сформирован "+date(asOf)+" · "+zoneName(z()),"",
+ "1. Жалобы, поступившие за неделю",
+ "Поступило — "+m.filed.length,
+ "Рассмотрено к моменту отчёта — "+(accepted+refused),
+ "  • Одобрено — "+accepted,
+ "  • Отказано — "+refused,
+ "На рассмотрении — "+pending,
+ ...(later?["Решение принято уже после окончания недели — "+later]:[]),
+ ...(unusual?["Проверь даты решений в журнале — "+unusual]:[]),"",
+ "2. Решения, вынесенные за неделю",
+ "Всего решений — "+m.closed.length,
+ "  • По жалобам этой недели — "+own,
+ "  • По жалобам прошлых недель — "+previous,
+ "Одобрено — "+m.out[1],
+ "Отказано — "+m.out[2],"",
+ "3. Жалобы, одобренные за неделю",...(details.length?details:["Одобренных за неделю нет."]),"",
+ "4. Нарушения и недочёты"];
  const printNotes=arr=>arr.length?arr.map(n=>"• "+day(n.when)+" · "+kinds5[n.kind]+(n.nick?" · "+n.nick:"")+" — "+n.body):["Нет отмеченных записей."];
- lines.push(...printNotes(notes.filter(n=>n.kind<=1)),"","4. Работа с составом и дополнительные сведения",...printNotes(notes.filter(n=>n.kind>1)),"","5. Сравнение с тем же периодом предыдущей недели", "Изменение числа поступивших жалоб — "+signed(m.filed.length-old.filed.length),"Изменение числа одобренных жалоб — "+signed(m.out[1]-old.out[1]));
+ lines.push(...printNotes(notes.filter(n=>n.kind<=1)),"","5. Работа с составом и дополнительные сведения",...printNotes(notes.filter(n=>n.kind>1)),"","6. Сравнение с тем же периодом предыдущей недели",
+ "Изменение числа поступивших жалоб — "+signed(m.filed.length-old.filed.length),
+ "Изменение числа вынесенных решений — "+signed(m.closed.length-old.closed.length),
+ "Изменение числа одобрений по дате решения — "+signed(m.out[1]-old.out[1]));
  return lines.join("\n")
 }
 function showWeek5(value){
@@ -1158,7 +1181,8 @@ function weeks5(){
  '<label>Любой день недели<input type="date" min="2010-01-01" max="'+weekId5(today())+'" value="'+week+'" onchange="showWeek5(this.value)"></label>'+
  '<div class="pills">'+btn("Прошлая","showWeek5(weekId5(weekStart5(Date.now())-7*DAY))")+btn("Текущая","chosen5='';render()")+'</div><small>'+weekLabel5(lo)+' · '+zoneName(z())+'</small>'+
  btn(w?"Открыть сохранённый":"Создать отчёт","editor5(false)","primary wide","edit")+(w?btn("Собрать заново","editor5(true)","wide"):"")+
- '<small>Считаются оформленные жалобы, включая решения по старым темам. Ссылки на одобренные жалобы входят в текст. Задачи и неотмеченные записи остаются личными.</small></article>'+
+ (w?'<small><b>Открыт архив.</b> Нажми «Собрать заново», чтобы пересчитать обе сводки. Перед сохранением проверь свои правки.</small>':'')+
+ '<small>В первом блоке показан текущий статус жалоб, поданных за неделю. Во втором учтены все решения за неделю, включая решения по старым жалобам. Неоформленные темы с форума в подсчёт не входят.</small></article>'+
  sheetsCard5()+'</section><section class="stack5"><article><div class="line">'+tag(status5(w),w?.sent?"mint":"violet")+'</div><p class="body5">'+esc(w?w.text:summary5(lo))+'</p></article>'+
  '<article>'+cap("Архив по неделям","history")+(archive.map(v=>'<button class="next5" onclick="showWeek5(this.dataset.start)" data-start="'+v.week+'"><span>'+weekLabel5(parse(v.week))+'</span><small>'+status5(v)+'</small></button>').join("")||'<p class="hint">Здесь появятся сохранённые отчёты.</p>')+'</article></section>'
 }
