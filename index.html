@@ -372,6 +372,25 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 */
+
+.displayButtons{display:flex;align-items:center;gap:7px;justify-self:end}
+#screenToggle{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--fg)}
+#screenToggle[aria-pressed=true]{color:var(--focus)}
+#screenToggle:disabled{opacity:.55}
+#screenNote{background:var(--panel);padding:12px 15px;border-radius:13px;font-size:14px;margin:0 0 14px}
+@media(min-width:941px) and (max-width:1070px){.top{grid-template-columns:1fr auto;gap:13px}.top nav{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr)}}
+@media(max-width:365px){.brand{font-size:18px;gap:5px}.brand svg{width:26px}.top{gap:7px}.displayButtons{gap:4px}}
+html.diaryFull{
+ --space-top:calc(max(env(safe-area-inset-top,0px),var(--device-top,0px)) + var(--app-top,0px));
+ --space-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--device-bottom,0px)) + var(--app-bottom,0px));
+ --space-left:calc(max(env(safe-area-inset-left,0px),var(--device-left,0px)) + var(--app-left,0px));
+ --space-right:calc(max(env(safe-area-inset-right,0px),var(--device-right,0px)) + var(--app-right,0px));
+ scroll-padding-top:calc(12px + var(--space-top));
+}
+.diaryFull body{padding:var(--space-top) var(--space-right) var(--space-bottom) var(--space-left)}
+.diaryFull .shell{padding-top:14px;padding-bottom:42px}
+.diaryFull dialog{inset:var(--space-top) var(--space-right) var(--space-bottom) var(--space-left);max-height:calc(100dvh - var(--space-top) - var(--space-bottom) - 24px);max-width:calc(100vw - var(--space-left) - var(--space-right) - 18px)}
+@media(min-width:961px){.diaryFull .box{top:calc(16px + var(--space-top))}}
 </style>
 </head>
 <body>
@@ -379,8 +398,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="top">
 <div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><defs><linearGradient id="l" x1="0" x2="1" y2="1"><stop stop-color="#b58aff"/><stop offset="1" stop-color="#6333fd"/></linearGradient></defs><rect x="4" y="2" width="32" height="36" rx="10" fill="url(#l)"/><path d="M5 12h4M5 20h4M5 28h4" stroke="#dedaff" stroke-width="3" stroke-linecap="round"/><path d="m15 20 5 5 9-11" stroke="white" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/></svg>Ежедневник</div>
 <nav aria-label="Разделы" hidden><button class="on" aria-current="page">Задачи</button><button>Жалобы</button><button>История</button><button>Аналитика</button><button>Настройки</button></nav>
-<button id="theme" class="icon"></button>
+<div class="displayButtons"><button id="screenToggle" type="button" class="icon" aria-label="На весь экран" aria-pressed="false"></button><button id="theme" class="icon"></button></div>
 </div>
+<div id="screenNote" role="status" hidden></div>
 <header><div class="art"><svg viewBox="0 0 1120 200" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <linearGradient id="sky" x2="0.05" y2="1"><stop stop-color="#44239d"/><stop offset=".38" stop-color="#9850ec"/><stop offset=".7" stop-color="#ff78b5"/><stop offset="1" stop-color="#ffa371"/></linearGradient>
@@ -604,6 +624,74 @@ $("#theme").onclick=()=>{
 }
 tg?.onEvent?.("themeChanged",()=>{if(!chosen)paint()});
 paint();tg?.ready()
+// Fullscreen · Telegram Mini Apps 8.0+ and standard browser mode
+;(()=>{
+ const root=document.documentElement, button=$("#screenToggle"), message=$("#screenNote");
+ const inApp=!!tg?.initData;
+ const native=inApp&&tg?.isVersionAtLeast?.("8.0")&&typeof tg.requestFullscreen==="function"&&typeof tg.exitFullscreen==="function";
+ const browserOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const active=()=>!!tg?.isFullscreen||browserOn();
+ let waiting,hideNote;
+ function sync(){
+   const on=active();
+   root.classList.toggle("diaryFull",on);
+   const name=on?"Выйти из полноэкранного режима":"На весь экран";
+   button.title=name;
+   button.setAttribute("aria-label",name);
+   button.setAttribute("aria-pressed",String(on));
+   button.innerHTML=icon(on?"shrinkScreen":"fillScreen",22);
+   clearTimeout(waiting);
+   button.disabled=false;
+   message.hidden=true;
+ }
+ function failed(){
+   sync();
+   message.textContent=active()?"Выйди из режима через меню Telegram или клавишей Esc.":inApp?"Полный экран недоступен в этом клиенте. Попробуй обновить Telegram.":"Браузер не разрешил полноэкранный режим.";
+   message.hidden=false;
+   clearTimeout(hideNote);
+   hideNote=setTimeout(()=>message.hidden=true,5500);
+ }
+ shapes.fillScreen='<path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/>';
+ shapes.shrinkScreen='<path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/>';
+ function insets(){
+   for(const side of ["top","bottom","left","right"]){
+     const hardware=Number(tg?.safeAreaInset?.[side])||0;
+     const controls=Number(tg?.contentSafeAreaInset?.[side])||0;
+     root.style.setProperty("--device-"+side,hardware+"px");
+     root.style.setProperty("--app-"+side,controls+"px");
+   }
+ }
+ function changed(){insets();sync()}
+ button.onclick=async()=>{
+   if(button.disabled)return;
+   message.hidden=true;
+   button.disabled=true;
+   const before=active();
+   waiting=setTimeout(()=>{if(before===active())failed();else changed()},3500);
+   try{
+     if(browserOn()){
+       await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+       changed();
+     }else if(native){
+       if(tg.isFullscreen)tg.exitFullscreen();else tg.requestFullscreen();
+     }else if(!inApp&&(root.requestFullscreen||root.webkitRequestFullscreen)){
+       await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+       changed();
+     }else{
+       tg?.expand?.();failed();
+     }
+   }catch{failed()}
+ };
+ if(native){
+   tg.onEvent("fullscreenChanged",changed);
+   tg.onEvent("fullscreenFailed",failed);
+   tg.onEvent("safeAreaChanged",insets);
+   tg.onEvent("contentSafeAreaChanged",insets);
+   tg.onEvent("activated",changed);
+ }
+ for(const event of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(event,changed);
+ changed();
+})();
 let completed=false
 $("#from").value=$("#to").value=local(Date.now()).slice(0,10)
 document.querySelectorAll("nav button").forEach((b,i)=>{
