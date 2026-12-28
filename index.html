@@ -446,12 +446,36 @@ html[data-season=winter][data-theme=light]{--bg:#eff5fc;--fg:#112c46;--muted:#50
 }
 @media(max-width:365px){[data-season=winter] header{height:142px}[data-season=winter] .caption{max-width:68%;padding-left:12px}.nyMark svg{width:28px}[data-season=winter] h1{font-size:25px}.nyScene:after,[data-theme=light] .nyScene:after{background:linear-gradient(90deg,#0c2042ee,#102b51ce 50%,transparent 76%)}}
 </style>
+<style>.shell .top{grid-template-columns:1fr auto;gap:12px}
+.shell .top nav{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.shell nav button{padding:10px 2px;gap:6px;min-height:43px;font-size:13px}
+.hub5,.stack5{display:grid;gap:14px;align-content:start}
+.tiles5,.quick5{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile5{display:grid;justify-items:start;align-content:start;text-align:left;background:linear-gradient(130deg,color-mix(in srgb,var(--ink) 10%,var(--panel)),var(--panel));border:1px solid var(--line);border-radius:18px;padding:17px;gap:7px;box-shadow:var(--shadow);color:var(--fg)}
+.tile5 b{font-size:clamp(28px,4vw,36px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tile5 span{font-size:14px;font-weight:600;line-height:1.3}
+.next5{display:flex;width:100%;text-align:left;background:transparent;justify-content:space-between;align-items:center;padding:14px 0;gap:12px;border-bottom:1px solid var(--line);border-radius:0;color:var(--fg)}
+.next5:last-child{border-bottom:0}
+.next5 span,.body5,#suggest5 button{overflow-wrap:anywhere}
+.next5>small{text-align:right;max-width:45%;flex-shrink:0}
+.pair5{display:flex;align-items:center;gap:14px;font-size:16px}
+.pair5 strong{color:var(--mint);font-size:46px}
+.week5{background:linear-gradient(140deg,color-mix(in srgb,var(--mint) 10%,var(--panel)),var(--panel) 70%);line-height:1.7}
+.week5 p{margin-block:12px}
+.body5{white-space:pre-wrap;line-height:1.55;font-size:15px}
+form .opt5{display:flex;gap:10px;align-items:center;cursor:pointer}
+form .opt5 input{width:20px;height:20px;min-height:20px;flex-shrink:0;accent-color:var(--mint)}
+form .report5{height:42dvh;min-height:200px;resize:vertical;line-height:1.45}
+.quick5 button,.stack5 button{min-height:44px}
+@media(max-width:940px){.shell .top nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.tiles5,.quick5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shell nav button{font-size:clamp(11px,3vw,13px);padding:6px 0;gap:4px;flex-direction:column}.tile5{padding:14px;gap:5px}.tile5 span{font-size:13px}.quick5 button{font-size:13px;padding:9px 5px}.hub5,.stack5{gap:12px}.shell .top{margin-bottom:10px}.shell nav button svg{height:17px;width:17px}form input,form textarea,form select{font-size:16px}}
+form input#report{height:auto;min-height:44px;font:14px monospace} .tile5 b{color:color-mix(in srgb,var(--ink) 82%,var(--fg))} .stack5 article,.stack5 small{overflow-wrap:anywhere} .stack5 .pills button{flex-wrap:wrap}</style>
 </head>
 <body>
 <div class="shell">
 <div class="top">
 <div class="brand"><span class="nyMark"><svg width="37" height="37" viewBox="0 0 44 44" aria-hidden="true" fill="none"><defs><linearGradient id="nyCover" x2="1" y2="1"><stop stop-color="#36c8b3"/><stop offset="1" stop-color="#00756d"/></linearGradient></defs><rect x="4" y="6" width="33" height="37" rx="10" fill="url(#nyCover)"/><path d="M4 16h4M4 24h4M4 32h4" stroke="#ffe8aa" stroke-width="3" stroke-linecap="round"/><path d="m14 25 5 5 10-12" stroke="white" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/><g transform="rotate(16 28 9)"><path d="M15 12Q18 0 28 1Q38 1 41 9L34 7L35 13Z" fill="#f74056"/><path d="M17 11Q18 4 25 3L22 11" fill="#fc767d"/><path d="M15 12Q23 10 35 12" stroke="#fafcff" stroke-width="5.4" stroke-linecap="round"/><circle cx="40" cy="9" r="3.5" fill="#fafcff"/></g></svg></span><svg width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><defs><linearGradient id="l" x1="0" x2="1" y2="1"><stop stop-color="#b58aff"/><stop offset="1" stop-color="#6333fd"/></linearGradient></defs><rect x="4" y="2" width="32" height="36" rx="10" fill="url(#l)"/><path d="M5 12h4M5 20h4M5 28h4" stroke="#dedaff" stroke-width="3" stroke-linecap="round"/><path d="m15 20 5 5 9-11" stroke="white" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/></svg>Ежедневник</div>
-<nav aria-label="Разделы" hidden><button class="on" aria-current="page">Задачи</button><button>Жалобы</button><button>История</button><button>Аналитика</button><button>Настройки</button></nav>
+<nav aria-label="Разделы" hidden><button data-p="6" class="on" aria-current="page">Главная</button><button data-p="0" >Задачи</button><button data-p="1" >Жалобы</button><button data-p="7" >Журнал</button><button data-p="8" >Отчёты</button><button data-p="2" >История</button><button data-p="3" >Аналитика</button><button data-p="4" >Настройки</button></nav>
 <div class="displayButtons"><button id="screenToggle" type="button" class="icon" aria-label="На весь экран" aria-pressed="false"></button><button id="theme" class="icon"></button></div>
 </div>
 <div id="screenNote" role="status" hidden></div>
@@ -500,7 +524,7 @@ html[data-season=winter][data-theme=light]{--bg:#eff5fc;--fg:#112c46;--muted:#50
     const tg = window.Telegram?.WebApp;
 
     tg?.expand();
-    let s, page = 0, busy = false;
+    let s, page = 6, busy = false;
     const esc = (x) =>
       String(x).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(
         ">",
@@ -652,7 +676,7 @@ async function copyReport(){
 
     const options = (a) => a.map((v) => "<option>" + esc(v) + "</option>").join("");
 
-const shapes={snowstar:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M4 14l4 1-1 4M20 10l-4-1 1-4M20 14l-4 1 1 4"/>', settings:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+const shapes={home5:'<path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/>',snowstar:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M4 14l4 1-1 4M20 10l-4-1 1-4M20 14l-4 1 1 4"/>', settings:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
  tasks:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="m7.5 12 3 3 6-6"/>',
  cases:'<path d="M5 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z M14 3v6h5 M9 13h6 M9 17h4"/>',
  history:'<path d="M3 11a9 9 0 1 1 1 5 M3 5v6h5 M12 7v5l3 2"/>',
@@ -785,11 +809,11 @@ paint();tg?.ready()
 })();
 let completed=false
 $("#from").value=$("#to").value=local(Date.now()).slice(0,10)
-document.querySelectorAll("nav button").forEach((b,i)=>{
- b.insertAdjacentHTML("afterbegin",icon(["tasks","cases","history","bars","settings"][i]))
+document.querySelectorAll("nav button").forEach((b)=>{const i=+b.dataset.p;
+ b.insertAdjacentHTML("afterbegin",icon(["tasks","cases","history","bars","settings","","home5","edit","cal"][i]))
  b.onclick=()=>{
   page=i;
-  document.querySelectorAll("nav button").forEach((e,j)=>{
+  document.querySelectorAll("nav button").forEach((e)=>{const j=+e.dataset.p;
     e.classList.toggle("on",i===j)
     if(i===j)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current")
   })
@@ -801,9 +825,9 @@ function heading(i){
  const shown=new Date(Date.now()+z()*MIN).toLocaleDateString("ru-RU",{timeZone:"UTC",weekday:innerWidth<=560?"short":"long",day:"numeric",month:"long"});
  $("#kicker").className=i===1?"game":""
  $("#kicker").innerHTML=i===1?"BLACK RUSSIA":i===2?icon("history",17)+"За всё время":icon("cal",17)+shown[0].toUpperCase()+shown.slice(1)
- $("h1").textContent=["Мои задачи","Жалобы","История","Аналитика","Настройки","Мой ежедневник"][i]
+ $("h1").textContent=["Мои задачи","Жалобы","История","Аналитика","Настройки","Мой ежедневник","Обзор дня","Наблюдения","Недельный отчёт"][i]
 }
-heading(0)
+heading(6)
     async function api(action = "read", data = {}) {
       if (!tg?.initData) return;
       if (busy) {
@@ -834,14 +858,14 @@ heading(0)
         if (r.status >= 500) {
           throw Error("Сервер пока недоступен. Проверьте настройки Supabase.");
         }
-        if(r.status===409)throw Error("Эта тема уже есть в журнале. Измени существующую жалобу.");if (!r.ok) {
+        if(r.status===412)throw Error("Данные изменились. Скопируй введённый текст и открой ежедневник заново.");if(r.status===409)throw Error("Эта тема уже есть в журнале. Измени существующую жалобу.");if (!r.ok) {
           throw Error(
             r.status === 403
               ? "Откройте приложение заново через личный чат с ботом."
               : "Проверьте даты и ссылку на тему forum.blackrussia.online.",
           );
         }
-        const next=await r.json();if(next.version!==4)throw Error("Обнови функцию diary в Supabase до версии 4.");if(!s||s.prefs.zone!==next.prefs.zone){s=next;$("#from").value=first=local(today()-6*DAY).slice(0,10);$("#to").value=last=local(today()).slice(0,10)}s=next;
+        const next=await r.json();if(next.hub!==5)throw Error("Сначала обнови функцию diary в Supabase до версии с журналом.");if(next.version!==4)throw Error("Обнови функцию diary в Supabase до версии 4.");if(!s||s.prefs.zone!==next.prefs.zone){s=next;$("#from").value=first=local(today()-6*DAY).slice(0,10);$("#to").value=last=local(today()).slice(0,10)}s=next;
         if(scope){const nick=norm(s.cases[scope-1].nick);scope=s.cases.find(c=>norm(c.nick)===nick).id}
         if (action !== "read") {
           dialog.close();
@@ -862,6 +886,7 @@ heading(0)
           el.value = a.includes(v) ? v : "";
         }
         render();
+        if(next.setup){const code=next.setup;delete next.setup;showSetup5(code)}
       } catch (e) {
         if (!s) main.innerHTML='<div class="notice"><button onclick="api()">Повторить</button></div>';
         (dialog.open ? $("#warn") : $("#error")).textContent =
@@ -942,11 +967,146 @@ function historyView(){
  s.history.slice().reverse().map(x=>'<article class="past"><h3>'+esc(x.title)+'</h3>'+meta("Срок",x.due,"clock")+reason(x)+'</article>').join("")||empty("Просрочек нет","Здесь будут задачи, которые не удалось завершить в срок.","history")
  return stats+'<section>'+tabs+'<div class="list">'+cards+'</div></section>'
 }
+const kinds5=["Нарушение","Недочёт","Обратить внимание","Хорошая работа","Беседа","К отчёту","Личная заметка"];
+const colors5=["pink","gold","violet","mint","cyan","mint","muted"];
+const allNotes=()=>s.observations||[];
+const roster5=()=>s.roster||{admins:[],support:[]};
+const uniq5=list=>[...new Map(list.map(n=>[norm(n),n])).values()].sort((a,b)=>a.localeCompare(b,"ru"));
+const adminNames5=()=>uniq5([...roster5().admins,...names()]);
+const allNames5=()=>uniq5([...adminNames5(),...roster5().support,...allNotes().map(n=>n.nick).filter(Boolean)]);
+const jump5=i=>$('nav [data-p="'+i+'"]').click();
+const weekStart5=t=>parse(local(t).slice(0,10))-((new Date(t+z()*MIN).getUTCDay()+6)%7)*DAY;
+const weekId5=t=>local(t).slice(0,10);
+const weekLabel5=lo=>day(lo)+" — "+day(lo+6*DAY);
+let chosen5="",kind5="-1",person5="",flag5="all";
+const pickWeek5=()=>chosen5?parse(chosen5):weekStart5(Date.now());
+const notesIn5=(lo,hi)=>allNotes().filter(n=>n.when>=lo&&n.when<hi).sort((a,b)=>a.when-b.when);
+function quick5(i){jump5(i);edit()}
+function forum5(){
+ jump5(1);
+ const box=$("#inbox5 details");
+ if(box){box.open=true;box.scrollIntoView({block:"start"})}
+}
+function home5(){
+ const now=Date.now(),lo=weekStart5(now),m=metrics(lo,now+1),t=today();
+ const open=s.tasks.filter(a=>!a.done).sort((a,b)=>Number(b.due<=now)-Number(a.due<=now)||Number(hot(b))-Number(hot(a))||a.due-b.due);
+ const late=open.filter(a=>a.due<=now),drafts=s.drafts68||[],notes=notesIn5(lo,now+1);
+ const tile=(num,name,action,color)=>'<button class="tile5" style="--ink:var(--'+color+')" onclick="'+action+'"><b>'+num+'</b><span>'+name+'</span></button>';
+ const tasks5=open.slice(0,3).map(a=>'<button class="next5" onclick="jump5(0);edit('+a.id+')"><span>'+esc(a.title)+'</span><small style="color:var(--'+(a.due<=now?"pink":"muted")+')">'+(a.due>=t&&a.due<t+DAY?"Сегодня · "+local(a.due).slice(-5):date(a.due))+'</small></button>').join("");
+ const n=notes.filter(x=>x.include).length;
+ return '<section class="hub5"><div class="tiles5">'+tile(late.length,"Просрочено","filter=1;jump5(0)","pink")+tile(drafts.length,"Входящие с форума","forum5()","gold")+tile(m.pending.length,"Жалобы на рассмотрении","pending5()","cyan")+tile(notes.length,"Наблюдения за неделю","journal5()","mint")+'</div>'+
+ '<div class="quick5">'+btn("Наблюдение","note5()","primary","plus")+btn("Задача","quick5(0)","","tasks")+btn("Жалоба","quick5(1)","","cases")+btn("Беседа","note5(0,4)","","edit")+'</div>'+
+ '<div class="grid"><article class="week5">'+cap("Эта неделя","cal")+'<p class="hint">'+weekLabel5(lo)+'</p><div class="pair5"><strong>'+m.closed.length+'</strong><span>решений по жалобам</span></div><p>Одобрено · '+m.out[1]+'<br>Частично · '+m.out[3]+'<br>Выполнено задач · '+m.done.length+'<br>Заметок в отчёте · '+n+'</p>'+btn("Собрать отчёт","chosen5='';jump5(8)","wide primary","cases")+'</article>'+
+ '<section class="stack5"><article>'+cap("Ближайшие задачи","clock")+(tasks5||'<p class="hint">Активных задач нет</p>')+btn("Все задачи · "+open.length,"filter=0;jump5(0)","wide")+'</article>'+
+ '<article>'+cap("Последние наблюдения","edit")+(allNotes().slice().sort((a,b)=>b.when-a.when).slice(0,2).map(x=>'<button class="next5" onclick="note5('+(allNotes().indexOf(x)+1)+')"><span>'+esc(x.nick||kinds5[x.kind])+'<br><small>'+esc(x.body.slice(0,75))+'</small></span><small>'+day(x.when)+'</small></button>').join("")||'<p class="hint">Запиши наблюдение, пока помнишь детали.</p>')+btn("Открыть журнал","journal5()","wide")+'</article></section></div></section>'
+}
+function pending5(){
+ const rows=s.cases.filter(c=>c.status===s.statuses[0]).sort((a,b)=>a.filed-b.filed);
+ modal("На рассмотрении · "+rows.length,'<div class="list">'+(rows.map(c=>'<article><h3>'+esc(c.nick)+'</h3><p>'+date(c.filed)+'</p>'+btn("Открыть","dialog.close();jump5(1);edit("+c.id+")")+'</article>').join("")||'<p>Все жалобы рассмотрены.</p>')+'</div>')
+}
+function journal5(){kind5="-1";flag5="all";person5="";jump5(7)}
+function lookup5(input){
+ const list=input.id==="nick5"?allNames5():adminNames5(),v=norm(input.value);
+ const found=list.filter(x=>norm(x).includes(v)).slice(0,6);
+ const area=$("#suggest5");
+ area.replaceChildren();
+ for(const x of found){
+   const b=document.createElement("button");b.type="button";b.textContent=x;
+   b.onclick=()=>{input.value=x;area.replaceChildren()};area.append(b)
+ }
+}
+function note5(pos=0,kind=6){
+ const x=pos?allNotes()[pos-1]:null;
+ if(pos&&!x)return;
+ const t=x?.when||Date.now();
+ modal(x?"Изменить наблюдение":"Новое наблюдение",
+ pick("Категория","kind",kinds5,x?.kind??kind)+
+ '<label>Когда · '+zoneName(z())+'<input type="datetime-local" required name="when" value="'+local(t)+'"></label>'+
+ '<label>Ник · необязательно<input id="nick5" name="nick" autocomplete="off" maxlength="80" onfocus="lookup5(this)" oninput="lookup5(this)" value="'+esc(x?.nick||"")+'" placeholder="Начни вводить ник"></label><div class="pills" id="suggest5"></div>'+
+ '<label>Что произошло<textarea name="body" maxlength="2400" rows="4" required placeholder="Коротко опиши ситуацию">'+esc(x?.body||"")+'</textarea></label>'+
+ '<label>Ссылка на тему или скриншот<input type="url" pattern="https://.*" maxlength="1500" name="link" value="'+esc(x?.link||"")+'" placeholder="https://"></label>'+
+ '<label class="opt5"><input type="checkbox" name="include" '+(x?.include?"checked":"")+'> Включить в недельный отчёт</label><p class="hint">В отчёт попадут текст, дата и ник. Ссылка останется в журнале.</p>',
+ p=>{if(!p.body.trim()){$("#warn").textContent="Добавь описание.";return}
+ api("note5",{id:x?.id||"",rev:x?.rev||0,when:local(t)===p.when?t:parse(p.when),kind:+p.kind,body:p.body,nick:p.nick.trim(),link:p.link.trim(),include:!!p.include})})
+}
+function remove5(pos){
+ const n=allNotes()[pos-1];if(!n)return;
+ modal("Удалить наблюдение?",'<p>'+esc(n.body.slice(0,120))+'</p><p class="hint">Уже сохранённые отчёты останутся прежними.</p>',()=>api("remove5",{id:n.id,rev:n.rev}));
+ form.querySelector("button.primary").textContent="Удалить"
+}
+function notes5(){
+ if(person5&&!allNotes().some(n=>norm(n.nick)===norm(person5)))person5="";
+ let ns=allNotes().map((n,i)=>({...n,pos:i+1})).filter(n=>(kind5==="-1"||n.kind===+kind5)&&(!person5||norm(n.nick)===norm(person5))&&(flag5==="all"||n.include===(flag5==="yes"))).sort((a,b)=>b.when-a.when);
+ const selector=pick("Категория","kindFilter",{"-1":"Все категории",...kinds5},kind5,"kind5=this.value;render()")+
+ pick("Включение в отчёт","incl",{all:"Все записи",yes:"Включены",no:"Не включены"},flag5,"flag5=this.value;render()")+
+ '<label>Сотрудник<select onchange="person5=this.value;render()"><option value="">Все сотрудники</option>'+uniq5(allNotes().map(n=>n.nick).filter(Boolean)).map(v=>'<option '+(norm(person5)===norm(v)?"selected":"")+'>'+esc(v)+'</option>').join("")+'</select></label>';
+ return '<article class="stack5">'+btn("Новое наблюдение","note5()","primary wide","plus")+selector+btn("Сбросить фильтры","journal5()","wide")+'</article><section>'+cap("Записи · "+ns.length,"edit")+'<div class="list">'+(ns.map(n=>'<article><div class="line">'+tag(kinds5[n.kind],colors5[n.kind])+'<small>'+date(n.when)+'</small></div><h3>'+esc(n.nick||"")+'</h3><p class="body5">'+esc(n.body)+'</p>'+(n.link?'<a class="link" href="'+esc(n.link)+'" rel="noopener noreferrer" target="_blank">Материалы ↗</a>':'')+'<div class="foot"><small>'+(n.include?"В отчёте":"Только в журнале")+'</small>'+btn("Изменить","note5("+n.pos+")")+btn("Удалить","remove5("+n.pos+")")+'</div></article>').join("")||empty("Записей нет","Добавь наблюдение или сбрось фильтры.","edit"))+'</div></section>'
+}
+function summary5(lo){
+ const hi=Math.min(lo+7*DAY,Date.now()+1),m=metrics(lo,hi),old=metrics(lo-7*DAY,hi-7*DAY);
+ const pending=s.cases.filter(c=>c.filed<hi&&(c.status===s.statuses[0]||c.decision>=hi)).length;
+ const notes=notesIn5(lo,hi).filter(n=>n.include);
+ const signed=n=>n>0?"+"+n:String(n);
+ const approved=m.closed.filter(c=>c.status===s.statuses[1]||c.status===s.statuses[3]).sort((a,b)=>a.decision-b.decision);
+ const details=approved.map(c=>"• "+day(c.decision)+" · "+c.nick+" · "+c.status+"\n  "+c.link);
+ const lines=["ЕЖЕНЕДЕЛЬНЫЙ ОТЧЁТ КУРАТОРА","Ярославль · №68",weekLabel5(lo)+(hi<lo+7*DAY?" · на "+date(hi-1):""),"",
+ "1. Жалобы на администрацию","Поступило за период — "+m.filed.length,"Вынесено решений — "+m.closed.length,
+ "Одобрено — "+m.out[1],"Частично одобрено — "+m.out[3],"Отклонено — "+m.out[2],"Осталось на рассмотрении — "+pending,"",
+ "2. Одобренные и частично одобренные жалобы",...(details.length?details:["Нет решений этой категории."]),"",
+ "3. Нарушения и недочёты"];
+ const printNotes=arr=>arr.length?arr.map(n=>"• "+day(n.when)+" · "+kinds5[n.kind]+(n.nick?" · "+n.nick:"")+" — "+n.body):["Нет отмеченных записей."];
+ lines.push(...printNotes(notes.filter(n=>n.kind<=1)),"","4. Работа с составом и дополнительные сведения",...printNotes(notes.filter(n=>n.kind>1)),"","5. Сравнение с тем же периодом предыдущей недели", "Изменение числа поступивших жалоб — "+signed(m.filed.length-old.filed.length),"Изменение числа одобренных жалоб — "+signed(m.out[1]-old.out[1]));
+ return lines.join("\n")
+}
+function showWeek5(value){
+ const t=parse(value);
+ if(!Number.isFinite(t)||t<1262304000000||t>today())return;
+ chosen5=weekId5(weekStart5(t));render()
+}
+function saved5(lo){return (s.weeks||[]).find(w=>w.week===weekId5(lo))}
+function status5(w){return !w?"Черновик":w.queued?"В очереди Google":w.sent?"Выгружен · "+date(w.sent):"Сохранён · "+date(w.updated)}
+function weeks5(){
+ const lo=pickWeek5(),w=saved5(lo),week=weekId5(lo),archive=(s.weeks||[]).slice().sort((a,b)=>b.week.localeCompare(a.week));
+ return '<section class="stack5"><article class="stack5">'+cap("Отчёт за неделю","cal")+
+ '<label>Любой день недели<input type="date" min="2010-01-01" max="'+weekId5(today())+'" value="'+week+'" onchange="showWeek5(this.value)"></label>'+
+ '<div class="pills">'+btn("Прошлая","showWeek5(weekId5(weekStart5(Date.now())-7*DAY))")+btn("Текущая","chosen5='';render()")+'</div><small>'+weekLabel5(lo)+' · '+zoneName(z())+'</small>'+
+ btn(w?"Открыть сохранённый":"Создать отчёт","editor5(false)","primary wide","edit")+(w?btn("Собрать заново","editor5(true)","wide"):"")+
+ '<small>Считаются оформленные жалобы, включая решения по старым темам. Ссылки на одобренные жалобы входят в текст. Задачи и неотмеченные записи остаются личными.</small></article>'+
+ sheetsCard5()+'</section><section class="stack5"><article><div class="line">'+tag(status5(w),w?.sent?"mint":"violet")+'</div><p class="body5">'+esc(w?w.text:summary5(lo))+'</p></article>'+
+ '<article>'+cap("Архив по неделям","history")+(archive.map(v=>'<button class="next5" onclick="showWeek5(this.dataset.start)" data-start="'+v.week+'"><span>'+weekLabel5(parse(v.week))+'</span><small>'+status5(v)+'</small></button>').join("")||'<p class="hint">Здесь появятся сохранённые отчёты.</p>')+'</article></section>'
+}
+function editor5(regenerate){
+ const lo=pickWeek5(),old=saved5(lo),text=old&&!regenerate?old.text:summary5(lo);
+ const connected=roster5().connected;
+ modal(weekLabel5(lo),'<label>Проверь текст перед сохранением<textarea id="report" class="report5" required name="text" rows="16">'+esc(text)+'</textarea></label><div class="pills">'+btn("Скопировать","copyReport()")+'</div><small id="copied" role="status"></small>'+
+ (connected?'<label class="opt5"><input type="checkbox" name="exporting"> Выгрузить в личную Google Таблицу</label>':'<small>Для выгрузки подключи Google Таблицы в настройках.</small>')+
+ '<small>Одна запись на неделю. Сохранение заменит предыдущий текст в архиве. С галочкой обновится и строка таблицы при следующей синхронизации. Без неё текущая заявка на выгрузку отменится.</small>',
+ p=>{if(!p.text.trim()||p.text.length>24000){$("#warn").textContent="Нужен текст до 24 000 символов. Сократи отчёт.";return}
+ api("weekly5",{week:weekId5(lo),text:p.text,rev:old?.rev||0,exporting:!!p.exporting})})
+}
+function sheetsCard5(){
+ const r=roster5();
+ return '<article class="stack5">'+cap("Google Таблицы","link")+
+ (r.connected?'<small>'+ (r.checked?"Последняя связь · "+date(r.checked):"Ожидаем первую синхронизацию")+'</small><div>Администрация · '+r.admins.length+'<br>Поддержка · '+r.support.length+'</div>'+
+ (r.issue?'<small>Ошибка чтения. Проверь диапазоны через preview. Сохранены предыдущие списки.</small>':'')+
+ ((!r.checked||Date.now()-r.checked>45*MIN)?'<small>Если нет связи, запусти syncDiary в Apps Script.</small>':'')+
+ (r.sheet?'<a class="link" href="https://docs.google.com/spreadsheets/d/'+esc(r.sheet)+'/edit" target="_blank" rel="noopener noreferrer">Открыть таблицу отчётов ↗</a>':'<small>Личная таблица появится после первой выгрузки.</small>'):
+ '<small>Ники для быстрого ввода и отдельная таблица для выбранных отчётов. Для подключения нужен личный проект Google Apps Script.</small>')+
+ (page===4?btn(r.connected?"Подключить заново":"Получить код подключения","api('pair5')","wide")+(r.connected?btn("Отключить","unlink5()","wide"):""):btn("Настройки подключения","jump5(4)","wide"))+'</article>'
+}
+function showSetup5(v){
+ modal("Подключить Google Таблицы",'<p>Скопируй код в свойство CODE личного проекта Apps Script и запусти connect. Код действует 10 минут. Никому его не пересылай.</p><input id="report" value="'+esc(v)+'" readonly>'+btn("Скопировать код","copyReport()","primary wide")+'<small id="copied"></small><p class="hint">После подключения прежний доступ к Таблицам и очередь выгрузки сбросятся. Форум останется подключён.</p>')
+}
+function unlink5(){
+ modal("Отключить Google Таблицы?",'<p>Уберём импортированные списки и отменим очередь выгрузки. Архив и уже созданные файлы сохранятся. Для остановки таймера запусти stopDiary в Apps Script.</p>',()=>api("disconnect5",{}));
+ form.querySelector("button.primary").textContent="Отключить"
+}
+
 function render(){
  if(!s)return
  heading(page)
  $("#filters").hidden=page!==1
- const content='<div class="'+(page===3?"analysis":"grid")+'">'+[tasks,complaints,historyView,analytics,prefsView][page]()+'</div>'
+ const content='<div class="'+(page===3?"analysis":page===6?"homeWrap5":"grid")+'">'+[tasks,complaints,historyView,analytics,()=>prefsView()+sheetsCard5(),null,home5,notes5,weeks5][page]()+'</div>'
  if(main._last!==content){main.innerHTML=content;main._last=content}
  
 }
@@ -964,7 +1124,7 @@ function render(){
         }"></label>`;
       form.innerHTML = '<h2 id="modalTitle">' + (page ? (id ? "Изменить жалобу" : "Новая жалоба") : (id ? "Изменить задачу" : "Новая задача")) + "</h2>" +
         (page
-          ? field("nick", "Ник администратора").replace("required",'list="nicks" required') + '<datalist id="nicks">'+options(names())+'</datalist><div class="pills">'+[...new Map(s.cases.slice().reverse().map(c=>[norm(c.nick),c.nick])).values()].slice(0,3).map(n=>btn(esc(n),"form.elements.nick.value=s.cases["+s.cases.findIndex(c=>c.nick===n)+"].nick","close")).join("")+'</div>' +
+          ? field("nick", "Ник администратора").replace("required",'autocomplete="off" onfocus="lookup5(this)" oninput="lookup5(this)" required') + '<div class="pills" id="suggest5"></div><div class="pills">'+[...new Map(s.cases.slice().reverse().map(c=>[norm(c.nick),c.nick])).values()].slice(0,3).map(n=>btn(esc(n),"form.elements.nick.value=s.cases["+s.cases.findIndex(c=>c.nick===n)+"].nick","close")).join("")+'</div>' +
             field("link", "Ссылка на тему", "url") +
             '<label>Содержание<textarea name="body" required>' + esc(x.body || "") +
             "</textarea></label>" + dt("filed", "Дата подачи") +
@@ -1008,7 +1168,7 @@ if(!tg?.initData){
 
 
 </script>
-<<!-- Жалобы №68 · даты и уведомления -->
+<!-- Жалобы №68 · даты и уведомления -->
 <script>
 ;(()=>{
  const params=new URLSearchParams(location.search);
@@ -1019,7 +1179,7 @@ if(!tg?.initData){
  }
  if(!tg?.initData)return;
  let focus=params.get("inbox68");
- const pane=document.createElement("section");pane.hidden=true;pane.style.marginBottom="16px";
+ const pane=document.createElement("section");pane.id="inbox5";pane.hidden=true;pane.style.marginBottom="16px";
  main.before(pane);
  const byId=n=>s?.drafts68?.find(d=>d.n===n);
  const topic=n=>"https://forum.blackrussia.online/threads/"+n+"/";
@@ -1064,7 +1224,7 @@ if(!tg?.initData){
    draw();paint68();
    if(s&&focus){
       const target=focus;focus="";
-      document.querySelectorAll("nav button")[1].click();
+      jump5(1);
       if(target==="all"){const box=pane.querySelector("details");if(box)box.open=true}
       else {
         if(byId(Number(target)))open68(Number(target));
@@ -1074,4 +1234,5 @@ if(!tg?.initData){
  };
  if(s)render()
 })();
-</script>/body></html>
+</script>
+</body></html>
