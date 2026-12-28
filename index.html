@@ -574,6 +574,29 @@ html[data-motion=off] #boot51,html[data-motion=off] :is(.shell,dialog,#diarySnow
 html[data-motion=off] #diarySnow{display:none!important}
 @media(prefers-reduced-motion:reduce){#boot51,html *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="desk6">
+.section6{display:grid;align-content:start;gap:8px;grid-column:1/-1}
+.section6 h2,.item6 p,.item6 h3{margin:4px 0}
+.pulse6{position:relative;overflow:hidden;background:linear-gradient(126deg,color-mix(in srgb,var(--mint) 10%,var(--panel)),var(--panel) 72%)!important}
+.top6{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top6 small{color:var(--muted);font-size:10px;letter-spacing:1.55px;font-weight:750}
+.top6 .tiny6{font-size:12px;padding:8px 11px;min-height:36px}
+.tools6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 0}
+.tools6 button{flex-wrap:wrap;padding:10px 4px;gap:5px;font-size:13px;line-height:1.25;min-height:44px}
+.tools6 svg{width:16px}
+.row6,.shell .row6,dialog .row6{display:grid;grid-template-columns:4px minmax(0,1fr) auto;align-items:center;justify-content:stretch;gap:12px;padding:12px 13px;border-radius:14px;width:100%;margin:0;text-align:left;background:var(--sub);color:var(--fg);font-size:14px;min-height:56px;white-space:normal;overflow-wrap:anywhere}
+.row6:before{content:"";height:26px;border-radius:4px;background:var(--tint)}
+.row6 small{display:block;color:var(--muted);line-height:1.35;font-size:12px;font-weight:500;margin-top:3px}
+.row6 b{font-size:18px;color:var(--fg);line-height:1.1}
+dialog .row6+ .row6{margin-top:7px}
+.clear6{color:var(--fg);font-size:14px;padding-block:6px;margin:0}
+.item6{padding:14px;margin:10px 0;border-radius:16px;border:1px solid var(--line);overflow-wrap:anywhere}
+.item6 .desc{white-space:pre-wrap;overflow-wrap:anywhere}
+.hints6{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.hints6 button{padding:7px 10px;font-size:12px;min-height:35px;white-space:normal}
+dialog .tools6{margin-bottom:12px}
+@media(max-width:450px){.tools6 button{font-size:12px;flex-direction:column}.section6 h2{font-size:19px}.top6 small{font-size:9px}.shell .row6,dialog .row6{padding:11px 9px;gap:9px}}
+</style>
 </head>
 <body>
 <section id="boot51" aria-labelledby="bootTitle51" aria-live="polite" aria-atomic="true">
@@ -657,6 +680,321 @@ window.watch51=setTimeout(()=>{const e=document.getElementById("boot51");if(!e.h
       dialog = $("dialog"),
       form = $("form");
     const tg = window.Telegram?.WebApp;
+const endpoint6="https://zpolkevoruitjjzwrpmw.supabase.co/functions/v1/diary";
+const types6=["Ожидается решение руководства","Беседа","Устное предупреждение","Выговор","Строгий выговор","Снятие с должности","Меры не требуются"];
+const reasons6=["Выдача наказания","Нарушение регламента","Общение с игроками","Халатность","Ошибки при рассмотрении жалоб","Превышение полномочий"];
+const base6={days:30,min:2,hours:24,offline:60,alerts:true};
+const key6=(v)=>String(v||"").normalize("NFKC").replace(/[\u200B-\u200D\u2060\uFEFF]/gu,"").trim().toLowerCase().replace(/\s+/gu,"_");
+function valid6(c,a){
+ return !!c && c.status==="Одобрена" && a.caseId===c.id && a.decision===c.decision && key6(a.nick)===key6(c.nick) && a.link===c.link;
+}
+function latest6(x){
+ const map=new Map();
+ for(const a of x.actions6||[]){
+   const c=x.cases[a.caseId-1];
+   if(valid6(c,a))map.set(c.id,a);
+ }
+ return map
+}
+function repeats6(x,lo,hi,min){
+ const last=latest6(x),groups=new Map();
+ for(const c of x.cases){
+  const a=last.get(c.id);
+  if(!a?.reason||c.decision<lo||c.decision>=hi)continue;
+  const k=JSON.stringify([key6(c.nick),key6(a.reason)]);
+  if(!groups.has(k))groups.set(k,{nick:c.nick,reason:a.reason,ids:[]});
+  groups.get(k).ids.push(c.id)
+ }
+ return [...groups.values()].filter(g=>g.ids.length>=min).sort((a,b)=>b.ids.length-a.ids.length)
+}
+function focus6(x,now){
+ const cfg={...base6,...x.rules6},last=latest6(x);
+ const pending=x.cases.filter((c)=>c.status==="Одобрена"&&!last.get(c.id)?.kind);
+ const overdue=pending.filter((c)=>c.decision&&now-c.decision>=cfg.hours*3600000);
+ const repeats=repeats6(x,now-cfg.days*86400000,now+1,cfg.min);
+ const f=x.state6||{},sheets=x.roster||{};
+ const forumLost=!!(f.connected&&cfg.offline&&now-(f.checked||0)>=cfg.offline*60000);
+ const sheetLost=!!(sheets.connected&&(sheets.issue||now-(sheets.checked||0)>=3600000));
+ return {pending,overdue,repeats,forumLost,sheetLost}
+}
+
+
+/* 6.0 · Рабочий стол */
+const local6=()=>Date.now(), cfg6=()=>({...base6,...s.rules6});
+const btn6=(label,fn,color="")=>btn(label,fn,"wide "+color);
+function row6(title,sub,fn,number="›",tone="violet"){
+ return '<button type="button" class="row6" onclick="'+fn+'" style="--tint:var(--'+tone+')"><span><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></span><b>'+esc(number)+'</b></button>'
+}
+function go6(i){dialog.close();jump5(i)}
+function openCase6(id){go6(1);edit(id)}
+const open6=()=>s.cases.filter(c=>c.status===s.statuses[0]).concat(s.drafts68||[]).filter(c=>c.filed+42*60*MIN<=local6());
+const hot6=()=>s.tasks.filter(a=>hot(a)&&!a.done);
+function focusPanel6(){
+ if(!s.release6)return '<article class="section6"><h2>Обнови функцию diary до 6.0</h2><p>Сейчас доступна версия 5.1. После обновления сервера открой ежедневник заново.</p></article>';
+ const now=local6(),m=focus6(s,now),cfg=cfg6(),list=[];
+ const urgent=open6().length, hotTasks=hot6().length,ms=m.pending.length;
+ if(urgent)list.push(row6("Сроки жалоб","До 6 часов или уже просрочены","dueList51(true)",urgent,"pink"));
+ if(ms)list.push(row6("Нужны меры",m.overdue.length?"Дольше "+cfg.hours+" ч без итога · "+m.overdue.length:"Одобрены, итог не записан","measures6(1)",ms,"gold"));
+ if(m.repeats.length)list.push(row6("Повторные нарушения","Группы по нику и категории · "+cfg.days+" дн.","groups6()",m.repeats.length,"pink"));
+ if(hotTasks)list.push(row6("Горящие задачи","С учётом срока и приоритета","filter=1;jump5(0)",hotTasks,"gold"));
+ const watch=allNotes().filter(n=>n.kind===2&&!n.closed6);
+ if(watch.length)list.push(row6("Заметки на контроле","Открытые пометки «Обратить внимание»","watch6()",watch.length,"cyan"));
+ const monday=weekStart5(now);
+ if(!saved5(monday-7*DAY)&&[...s.cases.map(c=>c.filed),...s.cases.map(c=>c.decision),...allNotes().map(n=>n.when),...(s.actions6||[]).map(a=>a.when)].some(t=>t>=monday-7*DAY&&t<monday))
+ list.push(row6("Отчёт за прошлую неделю","Есть записи, отчёт ещё не сохранён","chosen5=weekId5(weekStart5(Date.now())-7*DAY);jump5(8)","›","cyan"));
+ if(m.sheetLost||m.forumLost||now-(s.state6?.poll||0)>5*MIN)list.push(row6("Проверить связь",[m.sheetLost?"Таблицы":"",m.forumLost?"Форум":"",now-(s.state6?.poll||0)>5*MIN?"Telegram":""] .filter(Boolean).join(" · "),"health6()","!","pink"));
+ return '<article class="section6 pulse6" id="focusPanel6"><div class="top6"><div><small>ПУЛЬТ КУРАТОРА　/　6.0</small><h2>Центр внимания</h2></div>'+btn("Правила","rules6()","tiny6")+'</div>'+
+ (list.join("")||'<p class="clear6">✓ Сейчас всё под контролем</p>')+
+ '<div class="tools6">'+btn("Состав","people6()","","home5")+btn("Меры","measures6()","","cases")+btn("Повторы","groups6()","","bars")+'</div></article>'
+}
+function watch6(){
+ const a=allNotes().filter(n=>n.kind===2);
+ modal("Заметки на контроле",a.sort((a,b)=>Number(!!a.closed6)-Number(!!b.closed6)||b.when-a.when).map(n=>{
+ const i=allNotes().indexOf(n);
+ return '<article class="item6">'+row6(n.nick||"Заметка",date(n.when),"note5("+(i+1)+")")+'<p class="desc">'+esc(n.body)+'</p>'+btn6(n.closed6?"Вернуть на контроль":"Закрыть вопрос","toggleWatch6("+i+")")+'</article>'}).join("")||"Пока нет записей.")
+}
+function toggleWatch6(i){const n=allNotes()[i];api("watch6",{id:n.id,rev:n.rev})}
+function rules6(){
+ const x=cfg6(),sel=(k,t,values)=>pick(t,k,Object.fromEntries(values.map(v=>[v,v||"Не сообщать"])),x[k]);
+ modal("Правила контроля",sel("min","Одобрений по одной категории",[2,3,4,5])+sel("days","Период для повторов, дней",[7,14,30,60,90])+
+ sel("hours","Напомнить об отсутствии меры через, ч",[6,12,24,48])+sel("offline","Нет связи с расширением, мин",[0,30,60,120,360])+
+ '<label class="opt5"><input type="checkbox" name="alerts" '+(x.alerts?"checked":"")+'> Отправлять в Telegram новые повторы, пропущенные меры и сбои связи</label><p class="hint">Google Таблицы проверяются через час без синхронизации или при ошибке. Напоминания о задачах и 48-часовом сроке работают отдельно.</p>',
+ p=>api("rules6",{min:+p.min,days:+p.days,hours:+p.hours,offline:+p.offline,alerts:!!p.alerts}))
+}
+function health6(){
+ const f=s.state6||{},r=roster5(),now=Date.now();
+ const item=(t,status,sub,color)=>'<section class="item6"><div class="top6"><strong>'+t+'</strong>'+tag(status,color)+'</div><p class="hint">'+esc(sub)+'</p></section>';
+ const ts=t=>t?date(t):"пока нет данных", cfg=cfg6();
+ const session=f.now&&now-f.now<3*MIN,poll=f.poll&&now-f.poll<5*MIN;
+ const forum=!f.checked||now-f.checked>=(cfg.offline||60)*MIN;
+ const sheet=!r.checked||now-r.checked>=60*MIN||r.issue;
+ modal("Состояние системы",
+ item("Сервер и база",session?"Ответили":"Обнови данные","Последний ответ · "+ts(f.now),session?"mint":"gold")+
+ item("Telegram",poll?"Опрос работает":"Проверь таймер","Успешный опрос · "+ts(f.poll)+" · Отправка принята Telegram · "+ts(f.sent),poll?"mint":"gold")+
+ item("Расширение",!f.connected?"Не подключено":forum?"Нет связи":"На связи","Последний контакт · "+ts(f.checked),f.connected&&!forum?"mint":"gold")+
+ item("Google Таблицы",!r.connected?"Не подключены":r.issue?"Ошибка":sheet?"Нет связи":"На связи","Синхронизация · "+ts(r.checked)+" · В очереди "+(s.weeks||[]).filter(w=>w.queued).length,r.connected&&!sheet?"mint":"gold")+
+ '<p class="hint">Если сервер или таймер остановлен, бот сам о сбое предупредить не сможет. Для проверки отправь /test6 в личном чате.</p>'+
+ btn6("Обновить показания","refresh6()","primary")+btn6("Настроить контроль","rules6()"))
+}
+async function refresh6(){dialog.close();await api();if(!dialog.open&&!$("#error").textContent)health6()}
+function panel6(){
+ return !s.release6?"":'<article class="section6">'+cap("Управление · 6.0","settings")+row6("Состояние системы","Сервер, Telegram, форум и таблицы","health6()")+row6("Правила контроля","Периоды, пороги и оповещения","rules6()")+row6("Копии и экспорт","JSON, Excel и архив отчётов","backups6()")+row6("Корзина","Наблюдения и меры · 30 дней","trash6()",s.trash6?.length||0)+'</article>'
+}
+function groups6(){
+ const cfg=cfg6(),m=focus6(s,Date.now());
+ modal("Повторные нарушения",'<p class="hint">От '+cfg.min+' одобренных жалоб за '+cfg.days+' дн. по одной категории. Каждая тема учитывается один раз. В расчёт входят только размеченные решения.</p>'+
+ (m.repeats.map(g=>'<section class="item6">'+row6(g.nick,g.reason,"adminCard("+g.ids[0]+")",g.ids.length,"pink")+g.ids.map(id=>row6("Жалоба №"+id,date(s.cases[id-1].decision),"measure6("+id+")")).join("")+'</section>').join("")||'<p>Совпадений за этот период нет.</p>')+btn6("Изменить порог","rules6()"))
+}
+
+
+function measures6(which=0){
+ const map=latest6(s);
+ const rows=s.cases.filter(c=>c.status===s.statuses[1]&&(which!==1||!map.get(c.id)?.kind)).sort((a,b)=>b.decision-a.decision);
+ const log=(s.actions6||[]).slice().reverse();
+ const tabs='<div class="switch">'+["Все","Без итога","История"].map((n,i)=>btn(n,"measures6("+i+")",which===i?"selected":"")).join("")+'</div>';
+ modal("Журнал мер",tabs+(which===2?log.map(a=>actionCard6(a,map)).join(""):rows.map(c=>{
+  const m=map.get(c.id);
+  return row6(c.nick,date(c.decision)+" · "+(m?m.reason+" / "+types6[m.kind]:"Мера не записана"),"measure6("+c.id+")","›",m?.kind?"mint":"gold")
+ }).join(""))||"")
+ if(!(which===2?log:rows).length)$("#warn").textContent=which===1?"Все решения обработаны.":"Записей пока нет."
+}
+function actionCard6(a,map){
+ const i=s.actions6.indexOf(a),current=map.get(a.caseId)?.id===a.id;
+ return '<article class="item6"><small>'+date(a.when)+' · '+(current?"Текущая запись":"Архив")+'</small><h3>'+esc(a.nick)+'</h3><p class="desc">'+esc(a.reason)+' · '+types6[a.kind]+(a.note?"\n"+esc(a.note):"")+'</p><div class="foot"><a class="link" href="'+esc(a.link)+'" rel="noopener noreferrer" target="_blank">Тема ↗</a>'+btn("В корзину","drop6("+i+")")+'</div></article>'
+}
+function drop6(i){
+ const a=s.actions6[i];
+ modal("В корзину?",'<p>'+esc(a.nick)+' · '+types6[a.kind]+'</p><p class="hint">Предыдущая мера по этому решению снова станет текущей. Восстановить запись можно в течение 30 дней.</p>',()=>api("drop6",{id:a.id}))
+}
+function measure6(id){
+ const c=s.cases[id-1];if(!c||c.status!==s.statuses[1])return;
+ const map=latest6(s),old=map.get(id),hist=(s.actions6||[]).filter(a=>a.caseId===id).reverse();
+ const reasons=[...new Set([...reasons6,...(s.actions6||[]).map(a=>a.reason)])];
+ const t=Math.max(c.decision,Date.now());
+ modal("Меры · "+c.nick,'<p class="hint">Одобрено · '+date(c.decision)+'</p><p class="desc">'+esc(c.body.slice(0,350))+'</p><a class="link" href="'+esc(c.link)+'" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a>'+
+ (old?'<p>Сейчас · '+types6[old.kind]+'<br>'+esc(old.reason)+'</p>':"")+
+ '<label>Категория нарушения<input name="reason" type="text" list="labels6" maxlength="90" value="'+esc(old?.reason||"")+'" placeholder="Выбери или введи свою" required autocomplete="off"></label><datalist id="labels6">'+reasons.map(r=>'<option value="'+esc(r)+'"></option>').join("")+'</datalist>'+
+ '<div class="hints6">'+reasons6.map((r,i)=>btn(esc(r),"form.elements.reason.value=reasons6["+i+"]")).join("")+'</div>'+
+ pick("Новая запись","kind",types6,0)+
+ '<label>Дата и время · '+zoneName(z())+'<input type="datetime-local" name="when" required value="'+local(t)+'"></label>'+
+ '<label>Личный комментарий<textarea name="note" rows="3" maxlength="1600" placeholder="Что обсудили, о чём договорились"></textarea></label><p class="hint">Итогом считается последняя сохранённая запись по этому решению. Комментарий остаётся личным.</p>'+
+ (hist.length?'<details><summary>История · '+hist.length+'</summary>'+hist.map(a=>actionCard6(a,map)).join("")+'</details>':""),
+ p=>{
+ const when=p.when===local(t)?t:Math.max(parse(p.when),local(c.decision)===p.when?c.decision:0);
+ if(!p.reason.trim()||when<c.decision||when>Date.now()+MIN){$("#warn").textContent="Укажи категорию и время между решением и текущим моментом.";return}
+ api("act6",{caseId:id,decision:c.decision,nick:c.nick,link:c.link,before:old?.id||"",kind:+p.kind,reason:p.reason,when,note:p.note})})
+}
+let list6=[];
+function people6(){
+ const r=roster5(),all=[...r.admins||[],...r.support||[],...names(),...allNotes().map(n=>n.nick),...(s.profiles6||[]).map(p=>p.nick),...(s.actions6||[]).map(a=>a.nick)];
+ const unique=new Map();
+ for(const n of all)if(key6(n)&&!unique.has(key6(n)))unique.set(key6(n),n);
+ list6=[...unique.values()].sort((a,b)=>a.localeCompare(b,"ru"));
+ modal("Личные дела · "+list6.length,'<label>Поиск по нику<input autocomplete="off" type="search" oninput="find6(this.value)" placeholder="Введи ник"></label><div id="team6"></div>'+btn6("Создать карточку","profile6()"));find6("")
+}
+function find6(v){
+ const r=roster5(),admins=new Set((r.admins||[]).map(key6)),support=new Set((r.support||[]).map(key6));
+ $("#team6").innerHTML=list6.map((n,i)=>{
+ const k=key6(n);if(!k.includes(key6(v)))return "";
+ const p=(s.profiles6||[]).find(p=>key6(p.nick)===k);
+ return row6(n,p?.job||(admins.has(k)?"Администрация":support.has(k)?"Поддержка":"В журнале"),"person6(list6["+i+"])")
+ }).join("")||"<p>Совпадений нет.</p>"
+}
+function profile6(nick=""){
+ const x=(s.profiles6||[]).find(p=>key6(p.nick)===key6(nick));
+ const field=(k,l,sz,v="",extra="")=>'<label>'+l+'<input name="'+k+'" maxlength="'+sz+'" value="'+esc(v)+'" '+extra+'></label>';
+ modal("Личное дело",field("nick","Ник",80,nick,nick?"readonly":"required")+field("job","Должность",120,x?.job)+field("level","Уровень",32,x?.level)+
+ field("since","Дата назначения",10,x?.since,'type="date" max="'+local(Date.now()).slice(0,10)+'"')+
+ '<label>Личные заметки<textarea name="note" maxlength="3000" rows="5">'+esc(x?.note||"")+'</textarea></label><p class="hint">Таблицы передают ники. Должность и уровень заполняются здесь вручную. Эти данные не включаются в отчёт.</p>',
+ p=>{
+ if(!key6(p.nick))return $("#warn").textContent="Укажи ник.";
+ if(!nick&&s.profiles6?.some(a=>key6(a.nick)===key6(p.nick)))return $("#warn").textContent="Карточка уже есть. Найди её в составе.";
+ api("profile6",{...p,rev:x?.rev||0})
+ })
+}
+let current6="";
+function addNote6(k){note5(0,k);form.elements.nick.value=current6}
+function person6(nick){
+ current6=nick;
+ const same=v=>key6(v.nick)===key6(nick),p=(s.profiles6||[]).find(same),cs=s.cases.filter(same),m=metrics(0,Infinity,cs);
+ const now=Date.now()+1,recent=metrics(now-30*DAY,now,cs),before=metrics(now-60*DAY,now-30*DAY,cs);
+ const timeline=[];
+ for(const c of cs){
+  timeline.push([c.filed,"Жалоба подана",c.body,"openCase6("+c.id+")"]);
+  if(c.decision)timeline.push([c.decision,c.status,c.body,c.status===s.statuses[1]?"measure6("+c.id+")":"openCase6("+c.id+")"])
+ }
+ for(const a of (s.actions6||[]).filter(same))timeline.push([a.when,types6[a.kind],a.reason+(a.note?" · "+a.note:""),"measures6(2)"]);
+ for(const n of allNotes().filter(same))timeline.push([n.when,kinds5[n.kind],n.body,"note5("+(allNotes().indexOf(n)+1)+")"]);
+ modal(nick,(p?'<p class="desc">'+esc([p.job,p.level?"Уровень "+p.level:""].filter(Boolean).join(" · "))+(p.since?"<br>С "+day(parse(p.since))+" · "+Math.floor((today()-parse(p.since))/DAY)+" дн.":"")+'</p>'+(p.note?'<p class="desc">'+esc(p.note)+'</p>':""):"")+
+ '<div class="tools6">'+btn("Данные","profile6(current6)")+btn("Беседа","addNote6(4)")+btn("Отметить +","addNote6(3)")+'</div>'+
+ '<section class="item6"><strong>Всего жалоб · '+cs.length+'</strong><p>На рассмотрении · '+m.pending.length+'<br>Одобрено · '+m.out[1]+'　Отказано · '+m.out[2]+'<br>Доля одобрений · '+pct(m.out[1],m.closed.length)+'<br>Среднее время · '+avg(m.closed)+'</p><small>За 30 дней и предыдущие 30</small><p>Поступило · '+recent.filed.length+' / '+before.filed.length+'<br>Одобрено · '+recent.out[1]+' / '+before.out[1]+'</p></section>'+
+ '<h3>Хронология</h3>'+ (timeline.sort((a,b)=>b[0]-a[0]).map(([t,title,body,fn])=>row6(title,date(t)+" · "+body.slice(0,145),fn)).join("")||"<p>Событий пока нет.</p>"))
+}
+function trash6(){
+ const a=s.trash6||[];
+ modal("Корзина",'<p class="hint">Храним записи 30 дней. Восстановление вернёт запись в историю с исходной датой.</p>'+
+ (a.map((t,i)=>{const n=t.entry;return '<article class="item6"><small>До '+date(t.at+30*DAY)+'</small><h3>'+esc(n.nick||"Наблюдение")+'</h3><p>'+esc(n.body||n.reason+" · "+types6[n.kind])+'</p>'+btn6("Восстановить","api(\'undo6\',{id:s.trash6["+i+"].id})")+'</article>'}).join("")||"<p>Корзина пуста.</p>"))
+}
+
+
+function conclusions6(lo,hi,m,old){
+ const cfg=cfg6(),current=latest6(s);
+ const yes=m.closed.filter(c=>c.status===s.statuses[1]);
+ const valid=m.closed.filter(c=>c.decision>=c.filed);
+ const inTime=valid.filter(c=>c.decision-c.filed<=48*60*MIN).length;
+ const rows=yes.map(c=>current.get(c.id)).filter(Boolean);
+ const done=rows.filter(a=>a.kind>0);
+ const total=new Map();
+ for(const a of rows){const k=key6(a.reason);total.set(k,{label:a.reason,n:(total.get(k)?.n||0)+1})}
+ const sorted=[...total.values()].sort((a,b)=>b.n-a.n);
+ const groups=repeats6(s,lo,hi,cfg.min);
+ const lines=["","7. Меры по одобрениям недели на момент сводки","С итогом — "+done.length+" из "+yes.length,
+ "Ожидают итоговой меры — "+(yes.length-done.length),"Без категории — "+(yes.length-rows.length)];
+ types6.forEach((v,i)=>{const count=done.filter(a=>a.kind===i).length;if(count)lines.push("• "+v+" — "+count)});
+ const acts=(s.actions6||[]).filter(a=>a.when>=lo&&a.when<hi&&a.kind>0&&a.kind!==6&&valid6(s.cases[a.caseId-1],a));
+ lines.push("Записей о принятых мерах по дате действия за неделю — "+acts.length,"","8. Выводы");
+ const trend=(what,a,b)=>what+" — "+b+" → "+a+(a===b?" (без изменений)":!b?" (в прошлом периоде не было)": " ("+(a>b?"+":"")+Math.round((a-b)*100/b)+"%)");
+ lines.push("По сравнению с тем же отрезком прошлой недели",trend("Поступления",m.filed.length,old.filed.length),trend("Одобрения",m.out[1],old.out[1]));
+ if(valid.length)lines.push("В срок до 48 часов — "+inTime+" из "+valid.length+" ("+pct(inTime,valid.length)+"). Среднее время — "+avg(valid)+".");
+ else lines.push("Нет решений с корректными датами для расчёта срока.");
+ if(sorted.length)lines.push("Чаще всего среди размеченных одобрений — "+sorted.filter(x=>x.n===sorted[0].n).map(x=>x.label).join(", ")+" ("+sorted[0].n+").");
+ if(groups.length)lines.push("Повторы внутри недели от "+cfg.min+" подтверждённых решений одной категории",...groups.map(g=>"• "+g.nick+" · "+g.reason+" — "+g.ids.length),"Рекомендация — разобрать повторяющиеся случаи с администраторами.");
+ else if(rows.length)lines.push("По размеченным решениям недели повторов от "+cfg.min+" не выявлено.");
+ if(rows.length<yes.length)lines.push("До оценки повторов уточнить категории ещё у "+(yes.length-rows.length)+" одобрений.");
+ if(valid.length>inTime)lines.push("Разобрать причины пропуска 48-часового срока по "+(valid.length-inTime)+" решениям.");
+ return lines
+}
+
+
+function workbook6(){
+ const utf=t=>new TextEncoder().encode(t),u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)];
+ const xml='<'+'?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const rel="http://schemas.openxmlformats.org/officeDocument/2006/relationships",ss="http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+ const map=latest6(s);
+ const rows=[["Тема","Администратор","Содержание","Подача","Статус","Решение","Срок (48 ч)","Категория","Итог","Дата записи","Часовой пояс"],
+ ...s.cases.map(c=>{const a=map.get(c.id);return [c.link,c.nick,c.body,local(c.filed).replace("T"," "),c.status,c.decision?local(c.decision).replace("T"," "):"",local(c.filed+48*60*MIN).replace("T"," "),a?.reason||"",a?types6[a.kind]:"",a?local(a.when).replace("T"," "):"",zoneName(z())]})];
+ const cells=rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,k)=>'<c r="'+String.fromCharCode(65+k)+(i+1)+'" t="inlineStr"><is><t xml:space="preserve">'+esc(String(v).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g,""))+'</t></is></c>').join("")+'</row>').join("");
+ const link=(type,path)=>'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/'+type+'" Target="'+path+'"/></Relationships>';
+ const files={
+ "[Content_Types].xml":'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+ "_rels/.rels":link("officeDocument","xl/workbook.xml"),
+ "xl/workbook.xml":'<workbook xmlns="'+ss+'" xmlns:r="'+rel+'"><sheets><sheet name="Жалобы" sheetId="1" r:id="rId1"/></sheets></workbook>',
+ "xl/_rels/workbook.xml.rels":link("worksheet","worksheets/sheet1.xml"),
+ "xl/worksheets/sheet1.xml":'<worksheet xmlns="'+ss+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="2" width="28" customWidth="1"/><col min="3" max="3" width="55" customWidth="1"/><col min="4" max="11" width="24" customWidth="1"/></cols><sheetData>'+cells+'</sheetData><autoFilter ref="A1:K'+rows.length+'"/></worksheet>'
+ };
+ const filesOut=[],central=[];let offset=0;
+ for(const [name,src] of Object.entries(files)){
+  const content=utf(xml+src),fn=utf(name),n=content.length;let crc=-1;
+  for(const ch of content){crc^=ch;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  const base=[20,0,0,0,0,0,0,0,33,0,...u32(~crc),...u32(n),...u32(n),...u16(fn.length),0,0];
+  const header=new Uint8Array([80,75,3,4,...base,...fn]);
+  filesOut.push(header,content);
+  central.push(80,75,1,2,20,0,...base,0,0,0,0,0,0,0,0,0,0,...u32(offset),...fn);
+  offset+=header.length+n
+ }
+ const count=Object.keys(files).length;
+ return new Blob([...filesOut,new Uint8Array(central),new Uint8Array([80,75,5,6,0,0,0,0,...u16(count),...u16(count),...u32(central.length),...u32(offset),0,0])],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})
+}
+
+
+let pack6=null,import6=null;
+function download6(file,blob){
+ const href=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=href;a.download=file;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(href),60000)
+}
+function export6(k){
+ const stamp=local(Date.now()).replace(/[:T]/g,"-");
+ if(k==="excel")return download6("complaints-"+stamp+".xlsx",workbook6());
+ if(k==="reports")return download6("reports-"+stamp+".txt",new Blob(["\ufeff"+s.weeks.slice().sort((a,b)=>b.week.localeCompare(a.week)).map(w=>w.week+"\n\n"+w.text).join("\n\n————————\n\n")],{type:"text/plain;charset=utf-8"}));
+ if(pack6)download6("diary-"+stamp+".json",new Blob([JSON.stringify(pack6.file)],{type:"application/json"}))
+}
+function backups6(){
+ pack6=import6=null;
+ modal("Копии и экспорт",'<p class="hint">Последняя подготовка · '+(s.state6?.backup?date(s.state6.backup):"ещё не было")+'. Сохрани файл в личное хранилище. Он содержит незашифрованные личные данные. Для загрузки копии нужны тот же аккаунт и токен бота.</p>'+
+ btn6("Подготовить копию JSON","prepare6()","primary")+btn6("Все жалобы · Excel","export6('excel')")+
+ (s.weeks.length?btn6("Сохранённые отчёты · TXT","export6('reports')"):"")+
+ '<hr><p>Восстановление из JSON</p><label>Выбрать файл<input type="file" id="file6" accept=".json,application/json"></label><label>Или вставить текст<textarea rows="2" id="raw6"></textarea></label>'+btn6("Проверить и сравнить","readBackup6()"))
+}
+async function request6(){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),20000);
+ try{
+ const r=await fetch(endpoint6,{method:"POST",headers:{"Content-Type":"application/json","X-Init":tg.initData},credentials:"omit",redirect:"error",signal:c.signal,body:JSON.stringify({action:"backup6"})});
+ if(!r.ok)throw Error();
+ const v=await r.json();if(!v.file?.signature)throw Error();return v
+ }finally{clearTimeout(timer)}
+}
+function fileTools6(){
+ return btn6("Скачать текущую копию JSON","export6('json')","primary")+'<details><summary>Если скачивание недоступно</summary><p class="hint">Скопируй текст в личный файл .json. Не отправляй его в чаты.</p><textarea id="report" readonly rows="3">'+esc(JSON.stringify(pack6.file))+'</textarea>'+btn6("Копировать","copyReport()")+'<small id="copied"></small></details>'
+}
+async function prepare6(){
+ const warning=$("#warn");warning.textContent="Готовлю копию…";
+ try{
+ const v=await request6();if(!dialog.open||warning!==$("#warn"))return;
+ pack6=v;s.state6.backup=Date.now();
+ modal("Копия подготовлена",'<p>Сохрани файл перед закрытием. Ключи подключений в него не входят.</p>'+fileTools6())
+ }catch{warning.textContent="Не удалось получить копию. Проверь связь и открой ежедневник заново."}
+}
+async function readBackup6(){
+ const warning=$("#warn");warning.textContent="Проверяю файл…";
+ try{
+ const file=$("#file6").files?.[0];if(file&&file.size>11000000)throw Error();
+ const v=JSON.parse(file?await file.text():$("#raw6").value.trim()),box=JSON.parse(v.payload);
+ if(!/^[a-f0-9]{64}$/.test(v.signature)||box.format!=="curator-6"||!Number.isFinite(box.at))throw Error();
+ const names={tasks:"Задачи",cases:"Жалобы",actions6:"Меры",observations:"Наблюдения",weeks:"Отчёты",profiles6:"Профили",history:"Просрочки",drafts:"Входящие"};
+ const before=await request6(),old=JSON.parse(before.file.payload).data;
+ if(!dialog.open||warning!==$("#warn"))return;
+ const lines=Object.entries(names).map(([k,t])=>{if(!Array.isArray(box.data[k]))throw Error();return '<p>'+t+' · '+old[k].length+' → '+box.data[k].length+'</p>'}).join("");
+ pack6=before;import6={payload:v.payload,signature:v.signature};
+ modal("Замена данных",'<p>Дата копии · '+date(box.at)+'</p><section class="item6"><small>Сейчас → в файле</small>'+lines+'</section>'+
+ '<p>Заменятся все записи и личные настройки, включая более свежие. Внешние таблицы и подключения сохранятся. Сервер проверит подпись перед записью.</p>'+fileTools6()+
+ '<label class="opt5"><input type="checkbox" required> Я сохранил текущую копию и хочу заменить данные</label><label>Введи ВЕРНУТЬ<input required name="confirm" autocomplete="off"></label>',
+ p=>{if(p.confirm!=="ВЕРНУТЬ")return $("#warn").textContent="Для подтверждения введи ВЕРНУТЬ.";
+ api("restore6",{file:import6,guard:pack6.guard,epoch:pack6.epoch})});
+ form.querySelector('button.primary:last-child').textContent="Заменить данные"
+ }catch{warning.textContent="Проверь JSON версии 6.0 и доступ к серверу. Ничего не изменено."}
+}
+
 
     try{tg?.expand()}catch{}
 // 5.1.0 · Анимации не участвуют в логике сохранения.
@@ -721,7 +1059,7 @@ function enter51(){
  const order=[6,0,1,7,8,2,3,4],dx=old<0?0:order.indexOf(page)>order.indexOf(old)?10:-10;
  const appear=[{opacity:0,transform:"translate("+dx+"px,9px)"},{opacity:1,transform:"translate(0,0)"}];
  for(const el of [$("#kicker"),$("h1"),main,...(page===1?[$("#filters"),$("#inbox5")]:[])])anim51(el,appear,290);
- const cards=main.querySelectorAll(".tile5,.quick5 button,.list>article,.analysis article,.stack5>article,.grid>article");
+ const cards=main.querySelectorAll(".tile5,.pulse6,.quick5 button,.list>article,.analysis article,.stack5>article,.grid>article");
  for(let i=0;i<Math.min(8,cards.length);i++)anim51(cards[i],[{opacity:.08,transform:"translateY(12px) scale(.986)"},{opacity:1,transform:"none"}],340,40+i*32);
  for(const [i,bar] of [...main.querySelectorAll(".bar i")].slice(0,62).entries()){
    bar.style.transformOrigin="bottom";anim51(bar,[{transform:"scaleY(0)"},{transform:"scaleY(1)"}],540,90+Math.min(i*15,250))
@@ -736,7 +1074,7 @@ function confirm51(action){
  if(action==="pair5"||dialog.open)return;
  clearTimeout(toastTimer51);
  toast51.querySelectorAll("i").forEach(i=>i.remove());
- toast51.querySelector("span").textContent=({done:"Задача выполнена",postpone:"Срок перенесён",tasks:"Задача сохранена",cases:"Жалоба сохранена",prefs:"Настройки сохранены",reason:"Причина записана",ignore68:"Тема пропущена"})[action]||"Готово";
+ toast51.querySelector("span").textContent=({restore6:"Копия восстановлена",profile6:"Карточка сохранена",act6:"Мера записана",undo6:"Запись восстановлена",drop6:"В корзине",done:"Задача выполнена",postpone:"Срок перенесён",tasks:"Задача сохранена",cases:"Жалоба сохранена",prefs:"Настройки сохранены",reason:"Причина записана",ignore68:"Тема пропущена"})[action]||"Готово";
  toast51.hidden=false;
  anim51(toast51,[{opacity:0,transform:"translate(-50%,14px) scale(.89)"},{opacity:1,transform:"translate(-50%,-3px) scale(1.03)"},{opacity:1,transform:"translate(-50%,0) scale(1)"}],365);
  if(action==="done"&&motion51()&&toast51.animate){
@@ -870,6 +1208,7 @@ function ranking(m){
  return [...map.values()].sort((a,b)=>b[sortBy]-a[sortBy]||b.closed-a.closed||a.nick.localeCompare(b.nick,"ru"))
 }
 function adminCard(id){
+ if(s.release6)return person6(s.cases[id-1].nick);
  const c=s.cases[id-1],cs=byNick(c).sort((a,b)=>b.filed-a.filed);
  const m=metrics(0,Infinity,cs);
  modal(c.nick,'<p class="hint">Вся история · '+cs.length+' жалоб · '+m.closed.length+' решений</p>'+s.statuses.map((st,i)=>'<div class="stat">'+tag(st,statusColors[i])+'<b>'+m.entry[i]+'</b></div>').join("")+'<p>Одобрено · '+pct(m.out[1],m.closed.length)+'<br>Среднее время до решения · '+avg(m.closed)+'</p>'+cs.map(x=>'<details><summary>'+day(x.filed)+' · '+esc(x.status)+'</summary><p class="desc">'+esc(x.body)+'</p>'+meta("Подача",x.filed)+(x.decision?meta("Решение",x.decision):"")+'<a class="link" href="'+esc(x.link)+'" rel="noopener noreferrer" target="_blank">Открыть тему ↗</a></details>').join(""))
@@ -1085,6 +1424,8 @@ heading(6)
     async function api(action = "read", data = {}) {
       if (!tg?.initData) return;
       const firstLoad=!s,reading=action==="read";
+      if(!reading)data={...data,epoch6:s?.epoch6||0};
+      const propose6=action==="cases"&&data.status==="Одобрена"&&(!data.id||s.cases[data.id-1]?.status!==data.status||data.decision!==s.cases[data.id-1]?.decision);
       if(busy&&!reading&&flight51?.reading&&!firstLoad){
         flight51.controller.abort();busy=false;
       }
@@ -1118,6 +1459,9 @@ heading(6)
           },
         );
         if(flight51!==ticket)return;
+        if(r.status===422)throw Error("Подпись копии не совпала. Нужен оригинальный файл от этого бота и владельца.");
+        if(r.status===423)throw Error("Подожди завершения выгрузки отчётов в Таблицы.");
+        if(r.status===400&&action.endsWith("6"))throw Error("Проверь поля формы, даты и версию сервера.");
         if(r.status===403)throw Object.assign(Error("Открой ежедневник заново из личного чата с ботом."),{expired:true});
         if(r.status===429)throw Error("Достигнут лимит. Проверь очередь выгрузки и количество записей.");
         if(r.status===413)throw Error("Слишком большой объём данных. Сократи текст.");
@@ -1162,6 +1506,12 @@ heading(6)
         if(firstLoad)shell51.inert=false;
         render();
         if(firstLoad)reveal51();
+        if(action==="restore6"){pack6=import6=null;scope=0;filter=0;chosen5="";jump5(6)}
+        if(firstLoad&&s.release6&&new URLSearchParams(location.search).get("focus6")==="1")document.querySelector("#focusPanel6")?.scrollIntoView?.({block:"start"});
+        if(propose6&&s.release6&&!dialog.open){
+          const c=data.id?s.cases[data.id-1]:s.cases.at(-1);
+          if(c&&c.status==="Одобрена")measure6(c.id)
+        }
         if(!reading)confirm51(action);
         if(next.setup){const code=next.setup;delete next.setup;showSetup5(code)}
       } catch (e) {
@@ -1224,9 +1574,9 @@ function clock51(filed){
  const label=left<=0?"Срок истёк"+(mins?" · "+amount.trim()+" назад":""):"Осталось "+amount.trim();
  return '<span class="deadline51" style="--deadline:var(--'+shade+')"><strong>'+label+'</strong><small>Срок до '+date(end)+'</small><span><i style="width:'+Math.min(100,Math.max(0,100-100*left/(48*60*MIN)))+'%"></i></span></span>'
 }
-function dueList51(){
+function dueList51(urgent=false){
  const all=[...s.cases.filter(c=>c.status===s.statuses[0]).map(c=>({name:c.nick,at:c.filed,go:"dialog.close();jump5(1);edit("+c.id+")"})),
- ...(s.drafts68||[]).map(d=>({name:"Входящие · №"+d.n,at:d.filed,go:"dialog.close();jump5(1);openDraft51("+d.n+")"}))].sort((a,b)=>a.at-b.at);
+ ...(s.drafts68||[]).map(d=>({name:"Входящие · №"+d.n,at:d.filed,go:"dialog.close();jump5(1);openDraft51("+d.n+")"}))].filter(x=>!urgent||x.at+42*60*MIN<=Date.now()).sort((a,b)=>a.at-b.at);
  modal("Сроки жалоб · "+all.length,'<p class="hint">48 часов с подачи. Бот напоминает за 6 часов. Входящие не входят в статистику до заполнения.</p><div class="list">'+
  (all.map(d=>'<article><h3>'+esc(d.name)+'</h3>'+clock51(d.at)+btn("Открыть",d.go,"wide")+'</article>').join("")||'<p>Открытых жалоб нет.</p>')+'</div>')
 }
@@ -1240,7 +1590,7 @@ function dueHome51(){
 function complaint(c){
  const url=new URL(c.link)
  const link=url.origin==="https://forum.blackrussia.online"?'<a class="link" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">Тема на форуме'+icon("link",16)+'</a>':""
- return '<article><div class="line">'+btn(esc(c.nick),'adminCard('+c.id+')','nick')+''+tag(c.status,statusColors[s.statuses.indexOf(c.status)])+'</div><p class="desc">'+esc(c.body)+'</p>'+reviewHint(c)+meta("Подана",c.filed)+(c.status===s.statuses[0]?clock51(c.filed):"")+(c.decision?meta("Решение",c.decision,"check"):"")+'<div class="foot">'+link+(!c.decision?btn('Решение','resolveCase('+c.id+')'):'')+btn("Изменить","edit("+c.id+")","","edit")+'</div></article>'
+ return '<article><div class="line">'+btn(esc(c.nick),'adminCard('+c.id+')','nick')+''+tag(c.status,statusColors[s.statuses.indexOf(c.status)])+'</div><p class="desc">'+esc(c.body)+'</p>'+reviewHint(c)+meta("Подана",c.filed)+(c.status===s.statuses[0]?clock51(c.filed):"")+(c.decision?meta("Решение",c.decision,"check"):"")+'<div class="foot">'+link+(!c.decision?btn('Решение','resolveCase('+c.id+')'):'')+(s.release6&&c.status===s.statuses[1]?btn("Меры","measure6("+c.id+")","primary"):"")+btn("Изменить","edit("+c.id+")","","edit")+'</div></article>'
 }
 function complaints(){
  const n=+$("#period").value,now=Date.now(),lo=n?now-n*DAY:parse($("#from").value),hi=n?now+1:parse($("#to").value)+DAY;$("#dates").hidden=!!n
@@ -1294,7 +1644,7 @@ function home5(){
  const tasks5=open.slice(0,3).map(a=>'<button class="next5" onclick="jump5(0);edit('+a.id+')"><span>'+esc(a.title)+'</span><small style="color:var(--'+(a.due<=now?"pink":"muted")+')">'+(a.due>=t&&a.due<t+DAY?"Сегодня · "+local(a.due).slice(-5):date(a.due))+'</small></button>').join("");
  const n=notes.filter(x=>x.include).length;
  return '<section class="hub5"><div class="tiles5">'+tile(late.length,"Просрочено","filter=4;jump5(0)","pink")+tile(drafts.length,"Входящие с форума","forum5()","gold")+tile(m.pending.length,"Жалобы на рассмотрении","pending5()","cyan")+tile(notes.length,"Наблюдения за неделю","journal5()","mint")+'</div>'+
- dueHome51()+'<div class="quick5">'+btn("Наблюдение","note5()","primary","plus")+btn("Задача","quick5(0)","","tasks")+btn("Жалоба","quick5(1)","","cases")+btn("Беседа","note5(0,4)","","edit")+'</div>'+
+ focusPanel6()+dueHome51()+'<div class="quick5">'+btn("Наблюдение","note5()","primary","plus")+btn("Задача","quick5(0)","","tasks")+btn("Жалоба","quick5(1)","","cases")+btn("Беседа","note5(0,4)","","edit")+'</div>'+
  '<div class="grid"><article class="week5">'+cap("Эта неделя","cal")+'<p class="hint">'+weekLabel5(lo)+'</p><div class="pair5"><strong>'+m.closed.length+'</strong><span>решений по жалобам</span></div><p>Одобрено · '+m.out[1]+'<br>Отказано · '+m.out[2]+'<br>Выполнено задач · '+m.done.length+'<br>Заметок в отчёте · '+n+'</p>'+btn("Собрать отчёт","chosen5='';jump5(8)","wide primary","cases")+'</article>'+
  '<section class="stack5"><article>'+cap("Ближайшие задачи","clock")+(tasks5||'<p class="hint">Активных задач нет</p>')+btn("Все задачи · "+open.length,"filter=0;jump5(0)","wide")+'</article>'+
  '<article>'+cap("Последние наблюдения","edit")+(allNotes().slice().sort((a,b)=>b.when-a.when).slice(0,2).map(x=>'<button class="next5" onclick="note5('+(allNotes().indexOf(x)+1)+')"><span>'+esc(x.nick||kinds5[x.kind])+'<br><small>'+esc(x.body.slice(0,75))+'</small></span><small>'+day(x.when)+'</small></button>').join("")||'<p class="hint">Запиши наблюдение, пока помнишь детали.</p>')+btn("Открыть журнал","journal5()","wide")+'</article></section></div></section>'
@@ -1355,7 +1705,7 @@ function note5(pos=0,kind=6){
 }
 function remove5(pos){
  const n=allNotes()[pos-1];if(!n)return;
- modal("Удалить наблюдение?",'<p>'+esc(n.body.slice(0,120))+'</p><p class="hint">Уже сохранённые отчёты останутся прежними.</p>',()=>api("remove5",{id:n.id,rev:n.rev}));
+ modal("Удалить наблюдение?",'<p>'+esc(n.body.slice(0,120))+'</p><p class="hint">Копия останется в корзине 30 дней. Сохранённые отчёты останутся прежними.</p>',()=>api("remove5",{id:n.id,rev:n.rev}));
  form.querySelector("button.primary").textContent="Удалить"
 }
 function notes5(){
@@ -1364,7 +1714,7 @@ function notes5(){
  const selector=pick("Категория","kindFilter",{"-1":"Все категории",...kinds5},kind5,"kind5=this.value;render()")+
  pick("Включение в отчёт","incl",{all:"Все записи",yes:"Включены",no:"Не включены"},flag5,"flag5=this.value;render()")+
  '<label>Сотрудник<select onchange="person5=this.value;render()"><option value="">Все сотрудники</option>'+uniq5(allNotes().map(n=>n.nick).filter(Boolean)).map(v=>'<option '+(norm(person5)===norm(v)?"selected":"")+'>'+esc(v)+'</option>').join("")+'</select></label>';
- return '<article class="stack5">'+btn("Новое наблюдение","note5()","primary wide","plus")+selector+btn("Сбросить фильтры","journal5()","wide")+'</article><section>'+cap("Записи · "+ns.length,"edit")+'<div class="list">'+(ns.map(n=>'<article><div class="line">'+tag(kinds5[n.kind],colors5[n.kind])+'<small>'+date(n.when)+'</small></div><h3>'+esc(n.nick||"")+'</h3><p class="body5">'+esc(n.body)+'</p>'+(n.link?'<a class="link" href="'+esc(n.link)+'" rel="noopener noreferrer" target="_blank">Материалы ↗</a>':'')+'<div class="foot"><small>'+(n.include?"В отчёте":"Только в журнале")+'</small>'+btn("Изменить","note5("+n.pos+")")+btn("Удалить","remove5("+n.pos+")")+'</div></article>').join("")||empty("Записей нет","Добавь наблюдение или сбрось фильтры.","edit"))+'</div></section>'
+ return '<article class="stack5">'+btn("Новое наблюдение","note5()","primary wide","plus")+(s.release6?btn6("Заметки на контроле","watch6()")+btn6("Журнал мер","measures6()"):"")+selector+btn("Сбросить фильтры","journal5()","wide")+'</article><section>'+cap("Записи · "+ns.length,"edit")+'<div class="list">'+(ns.map(n=>'<article><div class="line">'+tag(kinds5[n.kind],colors5[n.kind])+'<small>'+date(n.when)+'</small></div><h3>'+esc(n.nick||"")+'</h3><p class="body5">'+esc(n.body)+'</p>'+(n.link?'<a class="link" href="'+esc(n.link)+'" rel="noopener noreferrer" target="_blank">Материалы ↗</a>':'')+'<div class="foot"><small>'+(n.include?"В отчёте":"Только в журнале")+'</small>'+btn("Изменить","note5("+n.pos+")")+btn("Удалить","remove5("+n.pos+")")+'</div></article>').join("")||empty("Записей нет","Добавь наблюдение или сбрось фильтры.","edit"))+'</div></section>'
 }
 // 5.0.4. Текущие статусы недельных подач и решения по дате вердикта.
 function summary5(lo){
@@ -1403,6 +1753,7 @@ function summary5(lo){
  "Изменение числа поступивших жалоб — "+signed(m.filed.length-old.filed.length),
  "Изменение числа вынесенных решений — "+signed(m.closed.length-old.closed.length),
  "Изменение числа одобрений по дате решения — "+signed(m.out[1]-old.out[1]));
+ if(s.release6)lines.push(...conclusions6(lo,hi,m,old));
  return lines.join("\n")
 }
 function showWeek5(value){
@@ -1454,7 +1805,7 @@ function render(){
  if(!s)return
  heading(page)
  $("#filters").hidden=page!==1
- const content='<div class="'+(page===3?"analysis":page===6?"homeWrap5":"grid")+'">'+[tasks,complaints,historyView,analytics,()=>prefsView()+sheetsCard5(),null,home5,notes5,weeks5][page]()+'</div>'
+ const content='<div class="'+(page===3?"analysis":page===6?"homeWrap5":"grid")+'">'+[tasks,complaints,historyView,analytics,()=>panel6()+prefsView()+sheetsCard5(),null,home5,notes5,weeks5][page]()+'</div>'
  if(main._last!==content){main.innerHTML=content;main._last=content}
  enter51()
  
