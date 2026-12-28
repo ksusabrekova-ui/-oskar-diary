@@ -607,6 +607,11 @@ dialog .tools6{margin-bottom:12px}
 .stamp61{display:block;color:var(--muted);font-size:12px;line-height:1.45;padding:8px 0 10px;border-top:1px solid var(--line)}
 dialog input[aria-readonly=true]{background:var(--sub);opacity:1;color:var(--fg)}
 </style>
+<style id="talk611">
+.talk611{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:12px 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--sub);color:var(--muted);font-size:13px;line-height:1.45}
+.talk611 svg{flex:none;color:var(--focus)}
+dialog form textarea[name=outcome]{min-height:90px}
+</style>
 </head>
 <body>
 <section id="boot51" aria-labelledby="bootTitle51" aria-live="polite" aria-atomic="true">
@@ -748,18 +753,18 @@ function focusPanel6(){
  if(m.repeats.length)list.push(row6("Повторные нарушения","Группы по нику и категории · "+cfg.days+" дн.","groups6()",m.repeats.length,"pink"));
  if(hotTasks)list.push(row6("Горящие задачи","С учётом срока и приоритета","filter=1;jump5(0)",hotTasks,"gold"));
  const watch=allNotes().filter(n=>n.kind===2&&!n.closed6);
- if(watch.length)list.push(row6("Заметки на контроле","Открытые пометки «Обратить внимание»","watch6()",watch.length,"cyan"));
+ if(watch.length)list.push(row6("Заметки на контроле","Открытые пометки «Обратить внимание»","watch6(true)",watch.length,"cyan"));
  const monday=weekStart5(now);
  if(!saved5(monday-7*DAY)&&[...s.cases.map(c=>c.filed),...s.cases.map(c=>c.decision),...allNotes().map(n=>n.when),...(s.actions6||[]).map(a=>a.when)].some(t=>t>=monday-7*DAY&&t<monday))
  list.push(row6("Отчёт за прошлую неделю","Есть записи, отчёт ещё не сохранён","chosen5=weekId5(weekStart5(Date.now())-7*DAY);jump5(8)","›","cyan"));
  if(m.sheetLost||m.forumLost||now-(s.state6?.poll||0)>5*MIN)list.push(row6("Проверить связь",[m.sheetLost?"Таблицы":"",m.forumLost?"Форум":"",now-(s.state6?.poll||0)>5*MIN?"Telegram":""] .filter(Boolean).join(" · "),"health6()","!","pink"));
- return '<article class="section6 pulse6" id="focusPanel6"><div class="top6"><div><small>ПУЛЬТ КУРАТОРА　/　6.1</small><h2>Центр внимания</h2></div>'+btn("Правила","rules6()","tiny6")+'</div>'+
+ return '<article class="section6 pulse6" id="focusPanel6"><div class="top6"><div><small>ПУЛЬТ КУРАТОРА　/　6.1.1</small><h2>Центр внимания</h2></div>'+btn("Правила","rules6()","tiny6")+'</div>'+
  (list.join("")||'<p class="clear6">✓ Сейчас всё под контролем</p>')+
  '<div class="tools6">'+btn("Состав","people6()","","home5")+btn("Меры","measures6()","","cases")+btn("Повторы","groups6()","","bars")+'</div></article>'
 }
-function watch6(){
- const a=allNotes().filter(n=>n.kind===2);
- modal("Заметки на контроле",a.sort((a,b)=>Number(!!a.closed6)-Number(!!b.closed6)||b.when-a.when).map(n=>{
+function watch6(onlyOpen=false){
+ const a=allNotes().filter(n=>n.kind===2&&(!onlyOpen||!n.closed6));
+ modal(onlyOpen?"Открытые вопросы · "+a.length:"Заметки на контроле",a.sort((a,b)=>Number(!!a.closed6)-Number(!!b.closed6)||b.when-a.when).map(n=>{
  const i=allNotes().indexOf(n);
  return '<article class="item6">'+row6(n.nick||"Заметка",date(n.when),"note5("+(i+1)+")")+'<p class="desc">'+esc(n.body)+'</p>'+btn6(n.closed6?"Вернуть на контроль":"Закрыть вопрос","toggleWatch6("+i+")")+'</article>'}).join("")||"Пока нет записей.")
 }
@@ -788,7 +793,7 @@ function health6(){
 }
 async function refresh6(){dialog.close();await api();if(!dialog.open&&!$("#error").textContent)health6()}
 function panel6(){
- return !s.release6?"":'<article class="section6">'+cap("Управление · 6.1","settings")+row6("Состояние системы","Сервер, Telegram, форум и таблицы","health6()")+row6("Правила контроля","Периоды, пороги и оповещения","rules6()")+row6("Копии и экспорт","JSON, Excel и архив отчётов","backups6()")+row6("Корзина","Наблюдения и меры · 30 дней","trash6()",s.trash6?.length||0)+'</article>'
+ return !s.release6?"":'<article class="section6">'+cap("Управление · 6.1.1","settings")+row6("Состояние системы","Сервер, Telegram, форум и таблицы","health6()")+row6("Правила контроля","Периоды, пороги и оповещения","rules6()")+row6("Копии и экспорт","JSON, Excel и архив отчётов","backups6()")+row6("Корзина","Наблюдения и меры · 30 дней","trash6()",s.trash6?.length||0)+'</article>'
 }
 function groups6(){
  const cfg=cfg6(),m=focus6(s,Date.now());
@@ -887,7 +892,7 @@ function stats61(r){
  return '<p class="hint">Обновление карточек · '+date(r.updated61)+'<br>Должность · '+n("job")+'　Уровень · '+n("level")+'<br>Дата назначения · '+n("since")+'</p>'
 }
 let current6="";
-function addNote6(k){note5(0,k);form.elements.nick.value=current6}
+function addNote6(k){return k===4?talk611(0,current6):note5(0,k,current6)}
 function person6(nick){
  current6=nick;
  const same=v=>key6(v.nick)===key6(nick),p=profileData61(nick),cs=s.cases.filter(same),m=metrics(0,Infinity,cs);
@@ -897,17 +902,17 @@ function person6(nick){
   timeline.push([c.filed,"Жалоба подана",c.body,"openCase6("+c.id+")"]);
   if(c.decision)timeline.push([c.decision,c.status,c.body,c.status===s.statuses[1]?"measure6("+c.id+")":"openCase6("+c.id+")"])
  }
- for(const a of (s.actions6||[]).filter(same))timeline.push([a.when,types6[a.kind],a.reason+(a.note?" · "+a.note:""),"measures6(2)"]);
+ for(const a of (s.actions6||[]).filter(same))timeline.push([a.when,types6[a.kind],a.reason+(a.note?" · "+a.note:""),"openAction611("+s.actions6.indexOf(a)+")"]);
  for(const n of allNotes().filter(same))timeline.push([n.when,kinds5[n.kind],n.body,"note5("+(allNotes().indexOf(n)+1)+")"]);
  modal(nick,details61(p)+
- '<div class="tools6">'+btn("Данные","profile6(current6)")+btn("Беседа","addNote6(4)")+btn("Отметить +","addNote6(3)")+'</div>'+
+ '<div class="tools6">'+btn("Данные","profile6(current6)")+btn("Беседа","addNote6(4)")+btn("Похвалить","addNote6(3)")+'</div>'+
  '<section class="item6"><strong>Всего жалоб · '+cs.length+'</strong><p>На рассмотрении · '+m.pending.length+'<br>Одобрено · '+m.out[1]+'　Отказано · '+m.out[2]+'<br>Доля одобрений · '+pct(m.out[1],m.closed.length)+'<br>Среднее время · '+avg(m.closed)+'</p><small>За 30 дней и предыдущие 30</small><p>Поступило · '+recent.filed.length+' / '+before.filed.length+'<br>Одобрено · '+recent.out[1]+' / '+before.out[1]+'</p></section>'+
  '<h3>Хронология</h3>'+ (timeline.sort((a,b)=>b[0]-a[0]).map(([t,title,body,fn])=>row6(title,date(t)+" · "+body.slice(0,145),fn)).join("")||"<p>Событий пока нет.</p>"))
 }
 function trash6(){
  const a=s.trash6||[];
  modal("Корзина",'<p class="hint">Храним записи 30 дней. Восстановление вернёт запись в историю с исходной датой.</p>'+
- (a.map((t,i)=>{const n=t.entry;return '<article class="item6"><small>До '+date(t.at+30*DAY)+'</small><h3>'+esc(n.nick||"Наблюдение")+'</h3><p>'+esc(n.body||n.reason+" · "+types6[n.kind])+'</p>'+btn6("Восстановить","api(\'undo6\',{id:s.trash6["+i+"].id})")+'</article>'}).join("")||"<p>Корзина пуста.</p>"))
+ (a.map((t,i)=>{const n=t.entry;return '<article class="item6"><small>До '+date(t.at+30*DAY)+'</small><h3>'+esc(n.nick||kinds5[n.kind]||"Запись")+'</h3><p>'+esc(n.body||n.reason+" · "+types6[n.kind])+'</p>'+btn6("Восстановить","api(\'undo6\',{id:s.trash6["+i+"].id})")+'</article>'}).join("")||"<p>Корзина пуста.</p>"))
 }
 
 
@@ -1104,11 +1109,11 @@ function enter51(){
  for(const ring of main.querySelectorAll(".donut circle[stroke-dasharray]"))
    anim51(ring,[{strokeDasharray:"0 100"},{strokeDasharray:ring.getAttribute("stroke-dasharray")}],720,140)
 }
-function confirm51(action){
+function confirm51(action,data={}){
  if(action==="pair5"||dialog.open)return;
  clearTimeout(toastTimer51);
  toast51.querySelectorAll("i").forEach(i=>i.remove());
- toast51.querySelector("span").textContent=({restore6:"Копия восстановлена",profile6:"Карточка сохранена",act6:"Мера записана",undo6:"Запись восстановлена",drop6:"В корзине",done:"Задача выполнена",postpone:"Срок перенесён",tasks:"Задача сохранена",cases:"Жалоба сохранена",prefs:"Настройки сохранены",reason:"Причина записана",ignore68:"Тема пропущена"})[action]||"Готово";
+ toast51.querySelector("span").textContent=({note5:data.kind===4?"Беседа записана":data.kind===3?"Работа отмечена":"Наблюдение сохранено",remove5:"Запись в корзине",restore6:"Копия восстановлена",profile6:"Карточка сохранена",act6:"Мера записана",undo6:"Запись восстановлена",drop6:"В корзине",done:"Задача выполнена",postpone:"Срок перенесён",tasks:"Задача сохранена",cases:"Жалоба сохранена",prefs:"Настройки сохранены",reason:"Причина записана",ignore68:"Тема пропущена"})[action]||"Готово";
  toast51.hidden=false;
  anim51(toast51,[{opacity:0,transform:"translate(-50%,14px) scale(.89)"},{opacity:1,transform:"translate(-50%,-3px) scale(1.03)"},{opacity:1,transform:"translate(-50%,0) scale(1)"}],365);
  if(action==="done"&&motion51()&&toast51.animate){
@@ -1297,7 +1302,7 @@ async function copyReport(){
 
     const options = (a) => a.map((v) => "<option>" + esc(v) + "</option>").join("");
 
-const shapes={home5:'<path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/>',snowstar:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M4 14l4 1-1 4M20 10l-4-1 1-4M20 14l-4 1 1 4"/>', settings:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+const shapes={talk611:'<path d="M20 10a7 7 0 0 1-7 7H8l-5 4 1.4-6.2A7 7 0 0 1 10 3h3a7 7 0 0 1 7 7Z"/><path d="M8 9h8m-8 3h5"/>',home5:'<path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/>',snowstar:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M4 14l4 1-1 4M20 10l-4-1 1-4M20 14l-4 1 1 4"/>', settings:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
  tasks:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="m7.5 12 3 3 6-6"/>',
  cases:'<path d="M5 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z M14 3v6h5 M9 13h6 M9 17h4"/>',
  history:'<path d="M3 11a9 9 0 1 1 1 5 M3 5v6h5 M12 7v5l3 2"/>',
@@ -1452,7 +1457,7 @@ function heading(i){
  const shown=new Date(Date.now()+z()*MIN).toLocaleDateString("ru-RU",{timeZone:"UTC",weekday:innerWidth<=560?"short":"long",day:"numeric",month:"long"});
  $("#kicker").className=i===1?"game":""
  $("#kicker").innerHTML=i===1?"BLACK RUSSIA":i===2?icon("history",17)+"За всё время":icon("cal",17)+shown[0].toUpperCase()+shown.slice(1)
- $("h1").textContent=["Мои задачи","Жалобы","История","Аналитика","Настройки","Мой ежедневник","Обзор дня","Наблюдения","Недельный отчёт"][i]
+ $("h1").textContent=["Мои задачи","Жалобы","История","Аналитика","Настройки","Мой ежедневник","Обзор дня","Журнал","Недельный отчёт"][i]
 }
 heading(6)
     async function api(action = "read", data = {}) {
@@ -1540,13 +1545,13 @@ heading(6)
         if(firstLoad)shell51.inert=false;
         render();
         if(firstLoad)reveal51();
-        if(action==="restore6"){pack6=import6=null;scope=0;filter=0;chosen5="";jump5(6)}
+        if(action==="restore6"){pack6=import6=null;scope=0;filter=0;chosen5="";journalWeek611=false;kind5="-1";flag5="all";person5="";jump5(6)}
         if(firstLoad&&s.release6&&new URLSearchParams(location.search).get("focus6")==="1")document.querySelector("#focusPanel6")?.scrollIntoView?.({block:"start"});
         if(propose6&&s.release6&&!dialog.open){
           const c=data.id?s.cases[data.id-1]:s.cases.at(-1);
           if(c&&c.status==="Одобрена")measure6(c.id)
         }
-        if(!reading)confirm51(action);
+        if(!reading)confirm51(action,data);
         if(next.setup){const code=next.setup;delete next.setup;showSetup5(code)}
       } catch (e) {
         if(flight51!==ticket)return;
@@ -1661,11 +1666,35 @@ const jump5=i=>$('nav [data-p="'+i+'"]').click();
 const weekStart5=t=>parse(local(t).slice(0,10))-((new Date(t+z()*MIN).getUTCDay()+6)%7)*DAY;
 const weekId5=t=>local(t).slice(0,10);
 const weekLabel5=lo=>day(lo)+" — "+day(lo+6*DAY);
-let chosen5="",kind5="-1",person5="",flag5="all";
+let chosen5="",kind5="-1",person5="",flag5="all",journalWeek611=false;
 const pickWeek5=()=>chosen5?parse(chosen5):weekStart5(Date.now());
 const notesIn5=(lo,hi)=>allNotes().filter(n=>n.when>=lo&&n.when<hi).sort((a,b)=>a.when-b.when);
-function quick5(i){jump5(i);edit()}
+function openAction611(i){
+ const a=s.actions6?.[i];if(!a)return;
+ const linked=valid6(s.cases[a.caseId-1],a);
+ modal("Мера · "+a.nick,actionCard6(a,latest6(s))+
+ (linked?btn6("Все меры по этой жалобе","measure6("+a.caseId+")"):""))
+}
+function weekJournal611(){
+ journalWeek611=true;kind5="-1";flag5="all";person5="";jump5(7)
+}
+function weekNow611(n,now){
+ return n.when>=weekStart5(now)&&n.when<=now
+}
+function reportHome611(){
+ chosen5="";jump5(8);editor5(false)
+}
+function recentTask611(id){filter=0;jump5(0);edit(id)}
+function quick5(i){
+ if(i===0)filter=0;
+ else{
+  $("#dateMode").value="filed";$("#period").value="7";$("#admin").value="";$("#result").value="";
+ }
+ jump5(i);edit()
+}
+
 function forum5(){
+ if(!s.drafts68?.length)return modal("Входящие с форума","<p>Новых тем для заполнения нет.</p>");
  jump5(1);
  const box=$("#inbox5 details");
  if(box){box.open=true;box.scrollIntoView({block:"start"})}
@@ -1675,19 +1704,19 @@ function home5(){
  const open=s.tasks.filter(a=>!a.done).sort((a,b)=>Number(b.due<=now)-Number(a.due<=now)||Number(hot(b))-Number(hot(a))||a.due-b.due);
  const late=open.filter(a=>a.due<=now),drafts=s.drafts68||[],notes=notesIn5(lo,now+1);
  const tile=(num,name,action,color)=>'<button class="tile5" style="--ink:var(--'+color+')" onclick="'+action+'"><b>'+num+'</b><span>'+name+'</span></button>';
- const tasks5=open.slice(0,3).map(a=>'<button class="next5" onclick="jump5(0);edit('+a.id+')"><span>'+esc(a.title)+'</span><small style="color:var(--'+(a.due<=now?"pink":"muted")+')">'+(a.due>=t&&a.due<t+DAY?"Сегодня · "+local(a.due).slice(-5):date(a.due))+'</small></button>').join("");
+ const tasks5=open.slice(0,3).map(a=>'<button class="next5" onclick="recentTask611('+a.id+')"><span>'+esc(a.title)+'</span><small style="color:var(--'+(a.due<=now?"pink":"muted")+')">'+(a.due>=t&&a.due<t+DAY?"Сегодня · "+local(a.due).slice(-5):date(a.due))+'</small></button>').join("");
  const n=notes.filter(x=>x.include).length;
- return '<section class="hub5"><div class="tiles5">'+tile(late.length,"Просрочено","filter=4;jump5(0)","pink")+tile(drafts.length,"Входящие с форума","forum5()","gold")+tile(m.pending.length,"Жалобы на рассмотрении","pending5()","cyan")+tile(notes.length,"Наблюдения за неделю","journal5()","mint")+'</div>'+
- focusPanel6()+dueHome51()+'<div class="quick5">'+btn("Наблюдение","note5()","primary","plus")+btn("Задача","quick5(0)","","tasks")+btn("Жалоба","quick5(1)","","cases")+btn("Беседа","note5(0,4)","","edit")+'</div>'+
- '<div class="grid"><article class="week5">'+cap("Эта неделя","cal")+'<p class="hint">'+weekLabel5(lo)+'</p><div class="pair5"><strong>'+m.closed.length+'</strong><span>решений по жалобам</span></div><p>Одобрено · '+m.out[1]+'<br>Отказано · '+m.out[2]+'<br>Выполнено задач · '+m.done.length+'<br>Заметок в отчёте · '+n+'</p>'+btn("Собрать отчёт","chosen5='';jump5(8)","wide primary","cases")+'</article>'+
+ return '<section class="hub5"><div class="tiles5">'+tile(late.length,"Просрочено","filter=4;jump5(0)","pink")+tile(drafts.length,"Входящие с форума","forum5()","gold")+tile(m.pending.length,"Жалобы на рассмотрении","pending5()","cyan")+tile(notes.length,"Записи за неделю","weekJournal611()","mint")+'</div>'+
+ focusPanel6()+dueHome51()+'<div class="quick5">'+btn("Наблюдение","note5()","primary","plus")+btn("Задача","quick5(0)","","tasks")+btn("Жалоба","quick5(1)","","cases")+btn("Беседа","talk611()","","talk611")+'</div>'+
+ '<div class="grid"><article class="week5">'+cap("Эта неделя","cal")+'<p class="hint">'+weekLabel5(lo)+'</p><div class="pair5"><strong>'+m.closed.length+'</strong><span>решений по жалобам</span></div><p>Одобрено · '+m.out[1]+'<br>Отказано · '+m.out[2]+'<br>Выполнено задач · '+m.done.length+'<br>Заметок в отчёте · '+n+'</p>'+btn(saved5(lo)?"Открыть отчёт":"Собрать отчёт","reportHome611()","wide primary","cases")+'</article>'+
  '<section class="stack5"><article>'+cap("Ближайшие задачи","clock")+(tasks5||'<p class="hint">Активных задач нет</p>')+btn("Все задачи · "+open.length,"filter=0;jump5(0)","wide")+'</article>'+
- '<article>'+cap("Последние наблюдения","edit")+(allNotes().slice().sort((a,b)=>b.when-a.when).slice(0,2).map(x=>'<button class="next5" onclick="note5('+(allNotes().indexOf(x)+1)+')"><span>'+esc(x.nick||kinds5[x.kind])+'<br><small>'+esc(x.body.slice(0,75))+'</small></span><small>'+day(x.when)+'</small></button>').join("")||'<p class="hint">Запиши наблюдение, пока помнишь детали.</p>')+btn("Открыть журнал","journal5()","wide")+'</article></section></div></section>'
+ '<article>'+cap("Последние записи","edit")+(allNotes().slice().sort((a,b)=>b.when-a.when).slice(0,2).map(x=>'<button class="next5" onclick="note5('+(allNotes().indexOf(x)+1)+')"><span>'+esc(x.nick?kinds5[x.kind]+" · "+x.nick:kinds5[x.kind])+'<br><small>'+esc(x.body.slice(0,75))+'</small></span><small>'+day(x.when)+'</small></button>').join("")||'<p class="hint">Запиши наблюдение, пока помнишь детали.</p>')+btn("Открыть журнал","journal5()","wide")+'</article></section></div></section>'
 }
 function pending5(){
  const rows=s.cases.filter(c=>c.status===s.statuses[0]).sort((a,b)=>a.filed-b.filed);
  modal("На рассмотрении · "+rows.length,'<div class="list">'+(rows.map(c=>'<article><h3>'+esc(c.nick)+'</h3><p>'+date(c.filed)+'</p>'+clock51(c.filed)+btn("Открыть","dialog.close();jump5(1);edit("+c.id+")")+'</article>').join("")||'<p>Все жалобы рассмотрены.</p>')+'</div>')
 }
-function journal5(){kind5="-1";flag5="all";person5="";jump5(7)}
+function journal5(){journalWeek611=false;kind5="-1";flag5="all";person5="";jump5(7)}
 // Никнеймы в форме берём из текущего состава. Исторические ники нужны фильтрам.
 const cleanNick51=v=>String(v||"").normalize("NFKC").replace(/[\u200B-\u200D\u2060\uFEFF]/gu,"").trim();
 const nickKey51=v=>cleanNick51(v).toLowerCase().replace(/\s+/gu,"_");
@@ -1723,32 +1752,80 @@ function hideNicks51(e){
 }
 document.addEventListener("click",hideNicks51);
 form.addEventListener("focusin",hideNicks51);
-function note5(pos=0,kind=6){
+// 6.1.1 · Отдельные формы используют существующий формат записей журнала.
+function nick611(value,label,required=false){
+ return '<label>'+label+'<input id="nick5" name="nick" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-controls="suggest5" maxlength="80" onfocus="lookup5(this)" oninput="lookup5(this)" value="'+esc(value||"")+'" placeholder="Начни вводить ник" '+(required?"required":"")+'></label><div id="suggest5" role="group" aria-label="Подсказки ников"></div>'
+}
+function time611(t,title="Когда"){
+ return '<label>'+title+' · '+zoneName(z())+'<input type="datetime-local" required name="when" value="'+local(t)+'"></label>'
+}
+function tail611(x){
+ return '<label>Ссылка на материалы · необязательно<input type="url" pattern="https://.*" maxlength="1500" name="link" value="'+esc(x?.link||"")+'" placeholder="https://"></label>'+
+ '<label class="opt5"><input type="checkbox" name="include" '+(x?.include?"checked":"")+'> Включить в недельный отчёт</label><p class="hint">В отчёт войдут дата, ник и текст. Ссылка останется в журнале.</p>'
+}
+function saveEntry611(x,t,p,kind,body){
+ const warn=$("#warn"),when=local(t)===p.when?t:parse(p.when);
+ if(!Number.isFinite(when)||when<1262304000000||when>=4102444800000){warn.textContent="Проверь дату записи.";return}
+ if(!body.trim()){warn.textContent="Добавь описание.";return}
+ if(body.length>2400){warn.textContent="Сократи текст на "+(body.length-2400)+" симв. Лимит записи вместе с темой — 2400.";return}
+ return api("note5",{id:x?.id||"",rev:x?.rev||0,when,kind,body,nick:p.nick.trim(),link:p.link.trim(),include:!!p.include})
+}
+function splitTalk611(body){
+ const m=/^Тема · ([^\r\n]+)(?:\nИтог · ([\s\S]*))?$/.exec(body);
+ return m?{topic:m[1],outcome:m[2]||""}:{topic:"",outcome:body}
+}
+function talk611(pos=0,who=""){
+ const x=pos?allNotes()[pos-1]:null;
+ if(pos&&x?.kind!==4)return;
+ const t=x?.when||Date.now(),parts=splitTalk611(x?.body||"");
+ modal(x?"Изменить беседу":"Новая беседа",
+ '<div class="talk611">'+icon("talk611",22)+'<span>Запись в журнале и личном деле. Меры по жалобам отмечаются отдельно.</span></div>'+
+ nick611(x?.nick||who,"С кем провёл беседу",!x||!!x.nick)+time611(t,"Дата беседы")+
+ '<label>Тема беседы<input name="topic" maxlength="180" '+(!x||parts.topic?"required":"")+' placeholder="Например, разбор жалобы" value="'+esc(parts.topic)+'"></label>'+
+ '<label>Итог и договорённости<textarea name="outcome" rows="4" maxlength="2400" placeholder="Что обсудили и о чём договорились">'+esc(parts.outcome)+'</textarea></label>'+
+ tail611(x),p=>{
+   const topic=p.topic.trim(),result=p.outcome.trim();
+   if((!x||x.nick)&&!key6(p.nick))return $("#warn").textContent="Укажи ник участника беседы.";
+   if((!x||parts.topic)&&!topic)return $("#warn").textContent="Укажи тему беседы.";
+   const body=topic?"Тема · "+topic+(result?"\nИтог · "+result:""):result;
+   return saveEntry611(x,t,p,4,body)
+ });
+ form.querySelector('button.primary:last-child').textContent=x?"Сохранить изменения":"Записать беседу"
+}
+function note5(pos=0,kind=6,who=""){
  const x=pos?allNotes()[pos-1]:null;
  if(pos&&!x)return;
+ const selected=x?.kind??kind;
+ if(selected===4)return talk611(pos,who);
+ const praise=!x&&selected===3&&!!who;
  const t=x?.when||Date.now();
- modal(x?"Изменить наблюдение":"Новое наблюдение",
- pick("Категория","kind",kinds5,x?.kind??kind)+
- '<label>Когда · '+zoneName(z())+'<input type="datetime-local" required name="when" value="'+local(t)+'"></label>'+
- '<label>Ник · необязательно<input id="nick5" name="nick" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-controls="suggest5" maxlength="80" onfocus="lookup5(this)" oninput="lookup5(this)" value="'+esc(x?.nick||"")+'" placeholder="Начни вводить ник"></label><div id="suggest5" role="group" aria-label="Подсказки ников"></div>'+
- '<label>Что произошло<textarea name="body" maxlength="2400" rows="4" required placeholder="Коротко опиши ситуацию">'+esc(x?.body||"")+'</textarea></label>'+
- '<label>Ссылка на тему или скриншот<input type="url" pattern="https://.*" maxlength="1500" name="link" value="'+esc(x?.link||"")+'" placeholder="https://"></label>'+
- '<label class="opt5"><input type="checkbox" name="include" '+(x?.include?"checked":"")+'> Включить в недельный отчёт</label><p class="hint">В отчёт попадут текст, дата и ник. Ссылка останется в журнале.</p>',
- p=>{if(!p.body.trim()){$("#warn").textContent="Добавь описание.";return}
- api("note5",{id:x?.id||"",rev:x?.rev||0,when:local(t)===p.when?t:parse(p.when),kind:+p.kind,body:p.body,nick:p.nick.trim(),link:p.link.trim(),include:!!p.include})})
+ const options=Object.fromEntries(kinds5.map((name,i)=>[i,name]).filter(([i])=>i!==4));
+ modal(x?"Изменить наблюдение":praise?"Отметить хорошую работу":"Новое наблюдение",
+ (praise?"":pick("Категория","kind",options,selected))+
+ time611(t)+nick611(x?.nick||who,praise?"Сотрудник":"Ник · необязательно",praise)+
+ '<label>'+(praise?"За что отметить":"Что произошло")+'<textarea name="body" maxlength="2400" rows="4" required placeholder="'+(praise?"Как сотрудник помог или отличился":"Коротко опиши ситуацию")+'">'+esc(x?.body||"")+'</textarea></label>'+
+ tail611(x),p=>{
+   const selectedKind=praise?3:Number(p.kind);
+   if(!Number.isInteger(selectedKind)||!(selectedKind in options))return $("#warn").textContent="Выбери категорию наблюдения.";
+   if(praise&&!key6(p.nick))return $("#warn").textContent="Укажи ник сотрудника.";
+   return saveEntry611(x,t,p,selectedKind,p.body.trim())
+ });
+ form.querySelector('button.primary:last-child').textContent=x?"Сохранить изменения":praise?"Отметить сотрудника":"Записать наблюдение"
 }
 function remove5(pos){
  const n=allNotes()[pos-1];if(!n)return;
- modal("Удалить наблюдение?",'<p>'+esc(n.body.slice(0,120))+'</p><p class="hint">Копия останется в корзине 30 дней. Сохранённые отчёты останутся прежними.</p>',()=>api("remove5",{id:n.id,rev:n.rev}));
+ modal(n.kind===4?"Удалить беседу?":"Удалить наблюдение?",'<p>'+esc(n.body.slice(0,120))+'</p><p class="hint">Копия останется в корзине 30 дней. Сохранённые отчёты останутся прежними.</p>',()=>api("remove5",{id:n.id,rev:n.rev}));
  form.querySelector("button.primary").textContent="Удалить"
 }
 function notes5(){
+ const journalNow611=Date.now();
  if(person5&&!allNotes().some(n=>norm(n.nick)===norm(person5)))person5="";
- let ns=allNotes().map((n,i)=>({...n,pos:i+1})).filter(n=>(kind5==="-1"||n.kind===+kind5)&&(!person5||norm(n.nick)===norm(person5))&&(flag5==="all"||n.include===(flag5==="yes"))).sort((a,b)=>b.when-a.when);
- const selector=pick("Категория","kindFilter",{"-1":"Все категории",...kinds5},kind5,"kind5=this.value;render()")+
+ let ns=allNotes().map((n,i)=>({...n,pos:i+1})).filter(n=>(!journalWeek611||weekNow611(n,journalNow611))&&(kind5==="-1"||n.kind===+kind5)&&(!person5||norm(n.nick)===norm(person5))&&(flag5==="all"||n.include===(flag5==="yes"))).sort((a,b)=>b.when-a.when);
+ const selector=pick("Период","notesRange",{all:"За всё время",week:"Эта неделя"},journalWeek611?"week":"all","journalWeek611=this.value==='week';render()")+
+ pick("Категория","kindFilter",{"-1":"Все категории",...kinds5},kind5,"kind5=this.value;render()")+
  pick("Включение в отчёт","incl",{all:"Все записи",yes:"Включены",no:"Не включены"},flag5,"flag5=this.value;render()")+
  '<label>Сотрудник<select onchange="person5=this.value;render()"><option value="">Все сотрудники</option>'+uniq5(allNotes().map(n=>n.nick).filter(Boolean)).map(v=>'<option '+(norm(person5)===norm(v)?"selected":"")+'>'+esc(v)+'</option>').join("")+'</select></label>';
- return '<article class="stack5">'+btn("Новое наблюдение","note5()","primary wide","plus")+(s.release6?btn6("Заметки на контроле","watch6()")+btn6("Журнал мер","measures6()"):"")+selector+btn("Сбросить фильтры","journal5()","wide")+'</article><section>'+cap("Записи · "+ns.length,"edit")+'<div class="list">'+(ns.map(n=>'<article><div class="line">'+tag(kinds5[n.kind],colors5[n.kind])+'<small>'+date(n.when)+'</small></div><h3>'+esc(n.nick||"")+'</h3><p class="body5">'+esc(n.body)+'</p>'+(n.link?'<a class="link" href="'+esc(n.link)+'" rel="noopener noreferrer" target="_blank">Материалы ↗</a>':'')+'<div class="foot"><small>'+(n.include?"В отчёте":"Только в журнале")+'</small>'+btn("Изменить","note5("+n.pos+")")+btn("Удалить","remove5("+n.pos+")")+'</div></article>').join("")||empty("Записей нет","Добавь наблюдение или сбрось фильтры.","edit"))+'</div></section>'
+ return '<article class="stack5">'+btn("Новое наблюдение","note5()","primary wide","plus")+btn("Новая беседа","talk611()","wide","talk611")+(s.release6?btn6("Заметки на контроле","watch6()")+btn6("Журнал мер","measures6()"):"")+selector+btn("Сбросить фильтры","journal5()","wide")+'</article><section>'+cap((journalWeek611?"На этой неделе · ":"Записи · ")+ns.length,"edit")+'<div class="list">'+(ns.map(n=>'<article><div class="line">'+tag(kinds5[n.kind],colors5[n.kind])+'<small>'+date(n.when)+'</small></div><h3>'+esc(n.nick||"")+'</h3><p class="body5">'+esc(n.body)+'</p>'+(n.link?'<a class="link" href="'+esc(n.link)+'" rel="noopener noreferrer" target="_blank">Материалы ↗</a>':'')+'<div class="foot"><small>'+(n.include?"Для отчёта":"Без выгрузки")+'</small>'+btn("Изменить","note5("+n.pos+")")+btn("Удалить","remove5("+n.pos+")")+'</div></article>').join("")||empty("Записей нет","Добавь наблюдение или сбрось фильтры.","edit"))+'</div></section>'
 }
 // 5.0.4. Текущие статусы недельных подач и решения по дате вердикта.
 function summary5(lo){
