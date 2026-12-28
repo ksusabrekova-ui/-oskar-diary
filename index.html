@@ -597,6 +597,16 @@ dialog .row6+ .row6{margin-top:7px}
 dialog .tools6{margin-bottom:12px}
 @media(max-width:450px){.tools6 button{font-size:12px;flex-direction:column}.section6 h2{font-size:19px}.top6 small{font-size:9px}.shell .row6,dialog .row6{padding:11px 9px;gap:9px}}
 </style>
+<style id="cards61">
+.card61{background:var(--sub);padding:4px 14px;border:1px solid var(--line);border-radius:16px;margin:12px 0}
+.card61 .info61{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:5px;padding:12px 0;align-items:center}
+.card61 .info61+.info61{border-top:1px solid var(--line)}
+.card61 .info61 small{font-size:12px;margin:0;color:var(--muted)}
+.card61 .info61 strong{grid-column:1/-1;font-size:15px;line-height:1.35;overflow-wrap:anywhere;white-space:normal}
+.card61 .info61 span{grid-row:1;grid-column:2;font-size:11px;font-weight:650;color:var(--focus);text-align:right}
+.stamp61{display:block;color:var(--muted);font-size:12px;line-height:1.45;padding:8px 0 10px;border-top:1px solid var(--line)}
+dialog input[aria-readonly=true]{background:var(--sub);opacity:1;color:var(--fg)}
+</style>
 </head>
 <body>
 <section id="boot51" aria-labelledby="bootTitle51" aria-live="polite" aria-atomic="true">
@@ -743,7 +753,7 @@ function focusPanel6(){
  if(!saved5(monday-7*DAY)&&[...s.cases.map(c=>c.filed),...s.cases.map(c=>c.decision),...allNotes().map(n=>n.when),...(s.actions6||[]).map(a=>a.when)].some(t=>t>=monday-7*DAY&&t<monday))
  list.push(row6("Отчёт за прошлую неделю","Есть записи, отчёт ещё не сохранён","chosen5=weekId5(weekStart5(Date.now())-7*DAY);jump5(8)","›","cyan"));
  if(m.sheetLost||m.forumLost||now-(s.state6?.poll||0)>5*MIN)list.push(row6("Проверить связь",[m.sheetLost?"Таблицы":"",m.forumLost?"Форум":"",now-(s.state6?.poll||0)>5*MIN?"Telegram":""] .filter(Boolean).join(" · "),"health6()","!","pink"));
- return '<article class="section6 pulse6" id="focusPanel6"><div class="top6"><div><small>ПУЛЬТ КУРАТОРА　/　6.0</small><h2>Центр внимания</h2></div>'+btn("Правила","rules6()","tiny6")+'</div>'+
+ return '<article class="section6 pulse6" id="focusPanel6"><div class="top6"><div><small>ПУЛЬТ КУРАТОРА　/　6.1</small><h2>Центр внимания</h2></div>'+btn("Правила","rules6()","tiny6")+'</div>'+
  (list.join("")||'<p class="clear6">✓ Сейчас всё под контролем</p>')+
  '<div class="tools6">'+btn("Состав","people6()","","home5")+btn("Меры","measures6()","","cases")+btn("Повторы","groups6()","","bars")+'</div></article>'
 }
@@ -778,7 +788,7 @@ function health6(){
 }
 async function refresh6(){dialog.close();await api();if(!dialog.open&&!$("#error").textContent)health6()}
 function panel6(){
- return !s.release6?"":'<article class="section6">'+cap("Управление · 6.0","settings")+row6("Состояние системы","Сервер, Telegram, форум и таблицы","health6()")+row6("Правила контроля","Периоды, пороги и оповещения","rules6()")+row6("Копии и экспорт","JSON, Excel и архив отчётов","backups6()")+row6("Корзина","Наблюдения и меры · 30 дней","trash6()",s.trash6?.length||0)+'</article>'
+ return !s.release6?"":'<article class="section6">'+cap("Управление · 6.1","settings")+row6("Состояние системы","Сервер, Telegram, форум и таблицы","health6()")+row6("Правила контроля","Периоды, пороги и оповещения","rules6()")+row6("Копии и экспорт","JSON, Excel и архив отчётов","backups6()")+row6("Корзина","Наблюдения и меры · 30 дней","trash6()",s.trash6?.length||0)+'</article>'
 }
 function groups6(){
  const cfg=cfg6(),m=focus6(s,Date.now());
@@ -836,27 +846,51 @@ function find6(v){
  const r=roster5(),admins=new Set((r.admins||[]).map(key6)),support=new Set((r.support||[]).map(key6));
  $("#team6").innerHTML=list6.map((n,i)=>{
  const k=key6(n);if(!k.includes(key6(v)))return "";
- const p=(s.profiles6||[]).find(p=>key6(p.nick)===k);
+ const p=profileData61(n);
  return row6(n,p?.job||(admins.has(k)?"Администрация":support.has(k)?"Поддержка":"В журнале"),"person6(list6["+i+"])")
  }).join("")||"<p>Совпадений нет.</p>"
 }
+function profileData61(nick){
+ const match=v=>key6(v.nick)===key6(nick);
+ const manual=(s.profiles6||[]).find(match)||{},auto=(roster5().cards61||[]).find(match)||{};
+ const record={nick,manual,auto,note:manual.note||"",rev:manual.rev||0};
+ for(const k of ["job","level","since"])record[k]=auto[k]||manual[k]||"";
+ return record
+}
+function details61(p){
+ const r=roster5();
+ const line=(field,label,value)=>'<div class="info61"><small>'+label+'</small><strong>'+esc(value||"Не указано")+'</strong>'+(p.auto[field]?'<span>Из таблицы</span>':p.manual[field]?'<span>Вручную</span>':"")+'</div>';
+ const start=p.since?parse(p.since):null;
+ const days=start!=null?Math.floor((today()-start)/DAY):0;
+ const source=["job","level","since"].some(k=>p.auto[k]);
+ return '<section class="card61">'+line("job","Должность",p.job)+line("level","Уровень",p.level)+line("since","Дата назначения",p.since?p.since.split("-").reverse().join(".")+(days>=0?" · "+days+" дн.":""):"")+
+ (source?'<small class="stamp61">'+(r.updated61?"Синхронизация · "+date(r.updated61):"Из копии · ожидает обновления")+(r.issue?" · последняя проверка не удалась":"")+'</small>':"")+'</section>'+
+ (p.note?'<p class="desc">'+esc(p.note)+'</p>':"")
+}
 function profile6(nick=""){
- const x=(s.profiles6||[]).find(p=>key6(p.nick)===key6(nick));
- const field=(k,l,sz,v="",extra="")=>'<label>'+l+'<input name="'+k+'" maxlength="'+sz+'" value="'+esc(v)+'" '+extra+'></label>';
- modal("Личное дело",field("nick","Ник",80,nick,nick?"readonly":"required")+field("job","Должность",120,x?.job)+field("level","Уровень",32,x?.level)+
- field("since","Дата назначения",10,x?.since,'type="date" max="'+local(Date.now()).slice(0,10)+'"')+
- '<label>Личные заметки<textarea name="note" maxlength="3000" rows="5">'+esc(x?.note||"")+'</textarea></label><p class="hint">Таблицы передают ники. Должность и уровень заполняются здесь вручную. Эти данные не включаются в отчёт.</p>',
+ const x=profileData61(nick);
+ const field=(k,l,sz,v="",extra="")=>'<label>'+l+(k!=="nick"&&x.auto[k]?" · из таблицы":"")+'<input name="'+k+'" maxlength="'+sz+'" value="'+esc(v)+'" '+extra+(k!=="nick"&&x.auto[k]?' readonly aria-readonly="true"':"")+'></label>';
+ modal("Личное дело",field("nick","Ник",80,nick,nick?"readonly":"required")+field("job","Должность",120,x.job)+field("level","Уровень",32,x.level)+
+ field("since","Дата назначения",10,x.since,'type="date" max="'+local(Date.now()).slice(0,10)+'"')+
+ '<label>Личные заметки<textarea name="note" maxlength="3000" rows="5">'+esc(x.note)+'</textarea></label><p class="hint">Поля с пометкой «из таблицы» меняются в исходном списке. Остальные можно заполнить здесь. Личные заметки в таблицу не отправляются.</p>',
  p=>{
  if(!key6(p.nick))return $("#warn").textContent="Укажи ник.";
- if(!nick&&s.profiles6?.some(a=>key6(a.nick)===key6(p.nick)))return $("#warn").textContent="Карточка уже есть. Найди её в составе.";
- api("profile6",{...p,rev:x?.rev||0})
+ if(!nick&&[...(s.profiles6||[]),...(roster5().cards61||[])].some(a=>key6(a.nick)===key6(p.nick)))return $("#warn").textContent="Карточка уже есть. Найди её в составе.";
+ for(const k of ["job","level","since"])if(x.auto[k])p[k]=x.manual[k]||"";
+ api("profile6",{...p,rev:x.rev})
  })
+}
+function stats61(r){
+ if(!s.sheets61)return '<p class="hint">Обнови функцию diary до версии 6.1.</p>';
+ if(!r.updated61)return '<p class="hint">Нужна синхронизация из Code.gs 6.1. В таблице отчётов нажми «Ежедневник → Обновить сейчас».</p>';
+ const cards=r.cards61||[],n=k=>cards.filter(x=>x[k]).length;
+ return '<p class="hint">Обновление карточек · '+date(r.updated61)+'<br>Должность · '+n("job")+'　Уровень · '+n("level")+'<br>Дата назначения · '+n("since")+'</p>'
 }
 let current6="";
 function addNote6(k){note5(0,k);form.elements.nick.value=current6}
 function person6(nick){
  current6=nick;
- const same=v=>key6(v.nick)===key6(nick),p=(s.profiles6||[]).find(same),cs=s.cases.filter(same),m=metrics(0,Infinity,cs);
+ const same=v=>key6(v.nick)===key6(nick),p=profileData61(nick),cs=s.cases.filter(same),m=metrics(0,Infinity,cs);
  const now=Date.now()+1,recent=metrics(now-30*DAY,now,cs),before=metrics(now-60*DAY,now-30*DAY,cs);
  const timeline=[];
  for(const c of cs){
@@ -865,7 +899,7 @@ function person6(nick){
  }
  for(const a of (s.actions6||[]).filter(same))timeline.push([a.when,types6[a.kind],a.reason+(a.note?" · "+a.note:""),"measures6(2)"]);
  for(const n of allNotes().filter(same))timeline.push([n.when,kinds5[n.kind],n.body,"note5("+(allNotes().indexOf(n)+1)+")"]);
- modal(nick,(p?'<p class="desc">'+esc([p.job,p.level?"Уровень "+p.level:""].filter(Boolean).join(" · "))+(p.since?"<br>С "+day(parse(p.since))+" · "+Math.floor((today()-parse(p.since))/DAY)+" дн.":"")+'</p>'+(p.note?'<p class="desc">'+esc(p.note)+'</p>':""):"")+
+ modal(nick,details61(p)+
  '<div class="tools6">'+btn("Данные","profile6(current6)")+btn("Беседа","addNote6(4)")+btn("Отметить +","addNote6(3)")+'</div>'+
  '<section class="item6"><strong>Всего жалоб · '+cs.length+'</strong><p>На рассмотрении · '+m.pending.length+'<br>Одобрено · '+m.out[1]+'　Отказано · '+m.out[2]+'<br>Доля одобрений · '+pct(m.out[1],m.closed.length)+'<br>Среднее время · '+avg(m.closed)+'</p><small>За 30 дней и предыдущие 30</small><p>Поступило · '+recent.filed.length+' / '+before.filed.length+'<br>Одобрено · '+recent.out[1]+' / '+before.out[1]+'</p></section>'+
  '<h3>Хронология</h3>'+ (timeline.sort((a,b)=>b[0]-a[0]).map(([t,title,body,fn])=>row6(title,date(t)+" · "+body.slice(0,145),fn)).join("")||"<p>Событий пока нет.</p>"))
@@ -992,7 +1026,7 @@ async function readBackup6(){
  p=>{if(p.confirm!=="ВЕРНУТЬ")return $("#warn").textContent="Для подтверждения введи ВЕРНУТЬ.";
  api("restore6",{file:import6,guard:pack6.guard,epoch:pack6.epoch})});
  form.querySelector('button.primary:last-child').textContent="Заменить данные"
- }catch{warning.textContent="Проверь JSON версии 6.0 и доступ к серверу. Ничего не изменено."}
+ }catch{warning.textContent="Проверь JSON версии 6 и доступ к серверу. Ничего не изменено."}
 }
 
 
@@ -1787,10 +1821,10 @@ function sheetsCard5(){
  const r=roster5();
  return '<article class="stack5">'+cap("Google Таблицы","link")+
  (r.connected?'<small>'+ (r.checked?"Последняя связь · "+date(r.checked):"Ожидаем первую синхронизацию")+'</small><div>Администрация · '+r.admins.length+'<br>Поддержка · '+r.support.length+'</div>'+
- (r.issue?'<small>Ошибка чтения. Проверь диапазоны через preview. Сохранены предыдущие списки.</small>':'')+
+ stats61(r)+(r.issue?'<small>Ошибка чтения. Проверь диапазоны через «Проверить состав». Сохранены предыдущие списки.</small>':'')+
  ((!r.checked||Date.now()-r.checked>45*MIN)?'<small>Если нет связи, запусти syncDiary в Apps Script.</small>':'')+
  (r.sheet?'<a class="link" href="https://docs.google.com/spreadsheets/d/'+esc(r.sheet)+'/edit" target="_blank" rel="noopener noreferrer">Открыть таблицу отчётов ↗</a>':'<small>Личная таблица появится после первой выгрузки.</small>'):
- '<small>Ники для быстрого ввода и отдельная таблица для выбранных отчётов. Для подключения нужен личный проект Google Apps Script.</small>')+
+ '<small>Ники, данные личных дел и отдельная таблица для выбранных отчётов. Для подключения нужен личный проект Google Apps Script.</small>')+
  (page===4?btn(r.connected?"Подключить заново":"Получить код подключения","api('pair5')","wide")+(r.connected?btn("Отключить","unlink5()","wide"):""):btn("Настройки подключения","jump5(4)","wide"))+'</article>'
 }
 function showSetup5(v){
