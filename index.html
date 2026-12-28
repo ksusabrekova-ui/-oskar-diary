@@ -470,6 +470,12 @@ form .report5{height:42dvh;min-height:200px;resize:vertical;line-height:1.45}
 @media(max-width:940px){.shell .top nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.tiles5,.quick5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shell nav button{font-size:clamp(11px,3vw,13px);padding:6px 0;gap:4px;flex-direction:column}.tile5{padding:14px;gap:5px}.tile5 span{font-size:13px}.quick5 button{font-size:13px;padding:9px 5px}.hub5,.stack5{gap:12px}.shell .top{margin-bottom:10px}.shell nav button svg{height:17px;width:17px}form input,form textarea,form select{font-size:16px}}
 form input#report{height:auto;min-height:44px;font:14px monospace} .tile5 b{color:color-mix(in srgb,var(--ink) 82%,var(--fg))} .stack5 article,.stack5 small{overflow-wrap:anywhere} .stack5 .pills button{flex-wrap:wrap}</style>
+<style>/* 5.0.2 · подсказки ников */
+form #suggest5{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-items:stretch;width:100%;max-width:100%;max-height:min(200px,33dvh);overflow-y:auto;overscroll-behavior:contain;gap:5px;padding:4px;margin:0 0 12px}
+form #suggest5:empty{display:none}
+form #suggest5 button{display:block;position:static;width:100%;height:auto;min-height:44px;max-width:100%;text-align:left;white-space:normal;word-break:normal;overflow-wrap:anywhere;line-height:1.35;padding:10px 12px;margin:0;background:var(--slot);color:var(--fg);font-size:15px}
+form #suggest5 button:active{background:var(--panel);color:var(--focus)}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -583,11 +589,29 @@ function settings(){
  const field=(k,l)=>'<label>'+l+'<input type="time" name="'+k+'" value="'+p[k]+'"></label>'+btn("Выключить","form.elements."+k+".value=''","close");
  modal("Настройки",field("morning","Утренний план")+field("evening","Вечерние итоги")+'<p class="hint">Чтобы включить сводку, укажи время.</p>'+pick("Часовой пояс · фиксированное смещение","zone",zones,p.zone)+pick("Включать в горящие за","hot",{60:"1 час",120:"2 часа",240:"4 часа",1440:"Сутки"},p.hot)+pick("Напоминания для новых задач","alarm",alarms,p.alarm),a=>api("prefs",{...a,hot:+a.hot,alarm:+a.alarm,zone:+a.zone}))
 }
+function threeStatuses(next){
+ const labels=["На рассмотрении","Одобрена","Отказано"];
+ // Совместимость, пока обновляется сервер.
+ const old=next.statuses;
+ next.cases=next.cases.map(c=>{
+   if(old[3]&&c.status===old[3])return {...c,status:labels[0],reviewDate:c.decision,decision:null};
+   return c.status===old[2]?{...c,status:labels[2]}:c;
+ });
+ next.wireRefusal=old[2];next.statuses=labels;
+ return next
+}
+function reviewHint(c){
+ return c.reviewDate?'<p class="hint">Уточни решение по этой жалобе. Прежняя дата · '+date(c.reviewDate)+'</p>':""
+}
+function savedDate(c,value){
+ const t=c.decision||c.reviewDate;
+ return t&&local(t)===value?t:parse(value)
+}
 function resolveCase(id){
  const c=s.cases[id-1];
- modal("Внести решение","<p>"+esc(c.nick)+" · "+esc(c.body.slice(0,160))+"</p>"+pick("Решение","status",Object.fromEntries(s.statuses.slice(1).map(v=>[v,v])),"")+'<label>Когда принято<input type="datetime-local" required name="decision" value="'+local(Date.now())+'"></label>',a=>{
- if(parse(a.decision)<c.filed)return $("#warn").textContent="Решение раньше даты подачи.";
- api("cases",{...c,status:a.status,decision:parse(a.decision)})
+ modal("Внести решение","<p>"+esc(c.nick)+" · "+esc(c.body.slice(0,160))+"</p>"+reviewHint(c)+pick("Решение","status",Object.fromEntries(s.statuses.slice(1).map(v=>[v,v])),"")+'<label>Когда принято<input type="datetime-local" required name="decision" value="'+local(c.reviewDate||Date.now())+'"></label>',a=>{
+ if(savedDate(c,a.decision)<c.filed)return $("#warn").textContent="Решение раньше даты подачи.";
+ api("cases",{...c,status:a.status,decision:savedDate(c,a.decision)})
  })
 }
 
@@ -614,9 +638,9 @@ function ranking(m){
  for(const kind of ["filed","closed"]){
    for(const c of m[kind]){
     const k=norm(c.nick);
-    if(!map.has(k))map.set(k,{nick:c.nick,id:c.id,filed:0,closed:0,yes:0,part:0,no:0,rate:-1});
+    if(!map.has(k))map.set(k,{nick:c.nick,id:c.id,filed:0,closed:0,yes:0,no:0,rate:-1});
     const a=map.get(k);a[kind]++;
-    if(kind==="closed"){a[["","yes","no","part"][s.statuses.indexOf(c.status)]]++;a.rate=a.yes/a.closed}
+    if(kind==="closed"){a[["","yes","no"][s.statuses.indexOf(c.status)]]++;a.rate=a.yes/a.closed}
    }
  }
  return [...map.values()].sort((a,b)=>b[sortBy]-a[sortBy]||b.closed-a.closed||a.nick.localeCompare(b.nick,"ru"))
@@ -624,7 +648,7 @@ function ranking(m){
 function adminCard(id){
  const c=s.cases[id-1],cs=byNick(c).sort((a,b)=>b.filed-a.filed);
  const m=metrics(0,Infinity,cs);
- modal(c.nick,'<p class="hint">Вся история · '+cs.length+' жалоб · '+m.closed.length+' решений</p>'+s.statuses.map((st,i)=>'<div class="stat">'+tag(st,statusColors[i])+'<b>'+m.entry[i]+'</b></div>').join("")+'<p>Полностью одобрено · '+pct(m.out[1],m.closed.length)+'<br>Среднее время до решения · '+avg(m.closed)+'</p>'+cs.map(x=>'<details><summary>'+day(x.filed)+' · '+esc(x.status)+'</summary><p class="desc">'+esc(x.body)+'</p>'+meta("Подача",x.filed)+(x.decision?meta("Решение",x.decision):"")+'<a class="link" href="'+esc(x.link)+'" rel="noopener noreferrer" target="_blank">Открыть тему ↗</a></details>').join(""))
+ modal(c.nick,'<p class="hint">Вся история · '+cs.length+' жалоб · '+m.closed.length+' решений</p>'+s.statuses.map((st,i)=>'<div class="stat">'+tag(st,statusColors[i])+'<b>'+m.entry[i]+'</b></div>').join("")+'<p>Одобрено · '+pct(m.out[1],m.closed.length)+'<br>Среднее время до решения · '+avg(m.closed)+'</p>'+cs.map(x=>'<details><summary>'+day(x.filed)+' · '+esc(x.status)+'</summary><p class="desc">'+esc(x.body)+'</p>'+meta("Подача",x.filed)+(x.decision?meta("Решение",x.decision):"")+'<a class="link" href="'+esc(x.link)+'" rel="noopener noreferrer" target="_blank">Открыть тему ↗</a></details>').join(""))
 }
 const change=(v,old)=>v===old?"без изменений":(v>old?"+":"−")+Math.abs(v-old);
 function trend(lo,hi,m){
@@ -644,18 +668,18 @@ function analytics(){
  if(!(lo<hi))return picker+empty("Проверь даты","Выбери начало и конец периода.","cal");
  const cs=scope?byNick(s.cases[scope-1]):s.cases,m=metrics(lo,hi,cs),before=metrics(lo-(hi-lo),lo,cs);
  const rank=ranking(m),kpis=[["Подано",m.filed.length,before.filed.length],["Решений",m.closed.length,before.closed.length],["Закрыто задач",m.done.length,before.done.length],["Просрочек",m.late.length,before.late.length]];
- return picker+'<div class="hint">'+day(lo)+' — '+day(hi-DAY)+' · '+zoneName(z())+'<br>Изменения к предыдущему периоду той же длины. Задачи всегда личные.</div><div class="kpis">'+kpis.map(([name,v,b])=>'<article><span>'+name+'</span><b>'+v+'</b><small>'+change(v,b)+'</small></article>').join("")+'</div><div class="columns"><div class="list">'+trend(lo,hi,m)+donut("Решения",s.statuses.slice(1).map((st,i)=>[st,m.out[i+1],statusColors[i+1]]))+'<article>'+cap("Сроки и задачи","clock")+'<p>Ждут решения сейчас · '+m.pending.length+'<br>В среднем до решения · '+avg(m.closed)+'</p><p>Задач в срок · '+m.ontime+' из '+m.done.length+' ('+pct(m.ontime,m.done.length)+')</p>'+m.why.map(([name,v])=>'<div class="stat">'+name+'<b>'+v+'</b></div>').join("")+'</article></div><article>'+cap("Рейтинг администраторов","bars")+pick("Сортировка","sortBy",{filed:"По числу жалоб",closed:"По числу решений",yes:"По полным одобрениям",rate:"По доле полных одобрений"},sortBy,"sortBy=this.value;render()")+'<p class="hint">Доля = полностью одобренные / все решения. Чем меньше решений, тем сильнее влияет одна жалоба. Нажми на ник, чтобы открыть карточку.</p>'+(rank.map((a,i)=>'<button class="rank" onclick="adminCard('+a.id+')"><span>'+(i+1)+'</span><span>'+esc(a.nick)+'<small>Подано · '+a.filed+'　Решений · '+a.closed+'<br>Одобрено · '+a.yes+'　Частично · '+a.part+'<br>Отклонено · '+a.no+'</small></span><b>'+pct(a.yes,a.closed)+'</b></button>').join("")||'<p>За период нет подач и решений.</p>')+'</article></div>'
+ return picker+'<div class="hint">'+day(lo)+' — '+day(hi-DAY)+' · '+zoneName(z())+'<br>Изменения к предыдущему периоду той же длины. Задачи всегда личные.</div><div class="kpis">'+kpis.map(([name,v,b])=>'<article><span>'+name+'</span><b>'+v+'</b><small>'+change(v,b)+'</small></article>').join("")+'</div><div class="columns"><div class="list">'+trend(lo,hi,m)+donut("Решения",s.statuses.slice(1).map((st,i)=>[st,m.out[i+1],statusColors[i+1]]))+'<article>'+cap("Сроки и задачи","clock")+'<p>Ждут решения сейчас · '+m.pending.length+'<br>В среднем до решения · '+avg(m.closed)+'</p><p>Задач в срок · '+m.ontime+' из '+m.done.length+' ('+pct(m.ontime,m.done.length)+')</p>'+m.why.map(([name,v])=>'<div class="stat">'+name+'<b>'+v+'</b></div>').join("")+'</article></div><article>'+cap("Рейтинг администраторов","bars")+pick("Сортировка","sortBy",{filed:"По числу жалоб",closed:"По числу решений",yes:"По числу одобрений",rate:"По доле одобрений"},sortBy,"sortBy=this.value;render()")+'<p class="hint">Доля одобрений считается от всех решений. Чем меньше решений, тем сильнее влияет одна жалоба. Нажми на ник, чтобы открыть карточку.</p>'+(rank.map((a,i)=>'<button class="rank" onclick="adminCard('+a.id+')"><span>'+(i+1)+'</span><span>'+esc(a.nick)+'<small>Подано · '+a.filed+'　Решений · '+a.closed+'<br>Одобрено · '+a.yes+'　Отказано · '+a.no+'</small></span><b>'+pct(a.yes,a.closed)+'</b></button>').join("")||'<p>За период нет подач и решений.</p>')+'</article></div>'
 }
 function reportText(personal=false,links=false){
  const {lo,hi}=period(),cs=scope?byNick(s.cases[scope-1]):s.cases,m=metrics(lo,hi,cs);
  const clean=t=>t.replace(/[\r\n\t]+/g," ").replaceAll("@","＠");
  const lines=["BLACK RUSSIA · №68","ОТЧЁТ ПО ЖАЛОБАМ НА АДМИНИСТРАЦИЮ",day(lo)+" — "+day(hi-DAY)+" · "+zoneName(z()),scope?"Администратор · "+clean(s.cases[scope-1].nick):"Все администраторы","Сформирован · "+date(Date.now()),"",
  "1. Поступило за период · "+m.filed.length,"Текущий статус этих жалоб",...s.statuses.map((st,i)=>"• "+st+" — "+m.entry[i]),"",
- "2. Решения за период · "+m.closed.length,"В том числе по жалобам прошлых периодов · "+m.closed.filter(c=>c.filed<lo).length,...s.statuses.slice(1).map((st,i)=>"• "+st+" — "+m.out[i+1]),"Доля полных одобрений · "+pct(m.out[1],m.closed.length),"Средний срок рассмотрения · "+avg(m.closed),"",
+ "2. Решения за период · "+m.closed.length,"В том числе по жалобам прошлых периодов · "+m.closed.filter(c=>c.filed<lo).length,...s.statuses.slice(1).map((st,i)=>"• "+st+" — "+m.out[i+1]),"Доля одобрений · "+pct(m.out[1],m.closed.length),"Средний срок рассмотрения · "+avg(m.closed),"",
  "3. На рассмотрении сейчас · "+m.pending.length+" (за всё время)","",
- "4. По администраторам","Ник — подано / решений / одобрено / частично / отклонено"];
+ "4. По администраторам","Ник — подано / решений / одобрено / отказано"];
  const rank=ranking(m);if(!rank.length)lines.push("За период записей нет.");
- for(const a of rank)lines.push(clean(a.nick)+" — "+[a.filed,a.closed,a.yes,a.part,a.no].join(" / "));
+ for(const a of rank)lines.push(clean(a.nick)+" — "+[a.filed,a.closed,a.yes,a.no].join(" / "));
  if(links){
  lines.push("","Темы с подачей или решением за период");
  for(const c of new Set([...m.filed,...m.closed]))lines.push(clean(c.nick)+" · "+c.status+" · "+c.link)
@@ -849,7 +873,7 @@ heading(6)
               "Content-Type": "application/json",
               "X-Init": tg?.initData || "",
             },
-            body: JSON.stringify({ action, ...data }),
+            body: JSON.stringify(action==="cases"&&data.status==="Отказано"?{action,...data,status:s.wireRefusal||data.status}:{action,...data}),
           },
         );
         if (r.status === 401) {
@@ -865,7 +889,7 @@ heading(6)
               : "Проверьте даты и ссылку на тему forum.blackrussia.online.",
           );
         }
-        const next=await r.json();if(next.hub!==5)throw Error("Сначала обнови функцию diary в Supabase до версии с журналом.");if(next.version!==4)throw Error("Обнови функцию diary в Supabase до версии 4.");if(!s||s.prefs.zone!==next.prefs.zone){s=next;$("#from").value=first=local(today()-6*DAY).slice(0,10);$("#to").value=last=local(today()).slice(0,10)}s=next;
+        const next=threeStatuses(await r.json());if(next.hub!==5)throw Error("Сначала обнови функцию diary в Supabase до версии с журналом.");if(next.version!==4)throw Error("Обнови функцию diary в Supabase до версии 4.");if(!s||s.prefs.zone!==next.prefs.zone){s=next;$("#from").value=first=local(today()-6*DAY).slice(0,10);$("#to").value=last=local(today()).slice(0,10)}s=next;
         if(scope){const nick=norm(s.cases[scope-1].nick);scope=s.cases.find(c=>norm(c.nick)===nick).id}
         if (action !== "read") {
           dialog.close();
@@ -935,11 +959,11 @@ function meta(name,t,sym="cal"){
 function list(title,action,cards){
  return '<section><div class="sectionHead"><h2>'+title+'</h2>'+btn(action,"edit()","primary","plus")+'</div><div class="list">'+cards+'</div></section>'
 }
-const statusColors=["gold","mint","pink","violet"]
+const statusColors=["gold","mint","pink"]
 function complaint(c){
  const url=new URL(c.link)
  const link=url.origin==="https://forum.blackrussia.online"?'<a class="link" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">Тема на форуме'+icon("link",16)+'</a>':""
- return '<article><div class="line">'+btn(esc(c.nick),'adminCard('+c.id+')','nick')+''+tag(c.status,statusColors[s.statuses.indexOf(c.status)])+'</div><p class="desc">'+esc(c.body)+'</p>'+meta("Подана",c.filed)+(c.decision?meta("Решение",c.decision,"check"):"")+'<div class="foot">'+link+(!c.decision?btn('Решение','resolveCase('+c.id+')'):'')+btn("Изменить","edit("+c.id+")","","edit")+'</div></article>'
+ return '<article><div class="line">'+btn(esc(c.nick),'adminCard('+c.id+')','nick')+''+tag(c.status,statusColors[s.statuses.indexOf(c.status)])+'</div><p class="desc">'+esc(c.body)+'</p>'+reviewHint(c)+meta("Подана",c.filed)+(c.decision?meta("Решение",c.decision,"check"):"")+'<div class="foot">'+link+(!c.decision?btn('Решение','resolveCase('+c.id+')'):'')+btn("Изменить","edit("+c.id+")","","edit")+'</div></article>'
 }
 function complaints(){
  const n=+$("#period").value,now=Date.now(),lo=n?now-n*DAY:parse($("#from").value),hi=n?now+1:parse($("#to").value)+DAY;$("#dates").hidden=!!n
@@ -972,8 +996,6 @@ const colors5=["pink","gold","violet","mint","cyan","mint","muted"];
 const allNotes=()=>s.observations||[];
 const roster5=()=>s.roster||{admins:[],support:[]};
 const uniq5=list=>[...new Map(list.map(n=>[norm(n),n])).values()].sort((a,b)=>a.localeCompare(b,"ru"));
-const adminNames5=()=>uniq5([...roster5().admins,...names()]);
-const allNames5=()=>uniq5([...adminNames5(),...roster5().support,...allNotes().map(n=>n.nick).filter(Boolean)]);
 const jump5=i=>$('nav [data-p="'+i+'"]').click();
 const weekStart5=t=>parse(local(t).slice(0,10))-((new Date(t+z()*MIN).getUTCDay()+6)%7)*DAY;
 const weekId5=t=>local(t).slice(0,10);
@@ -996,7 +1018,7 @@ function home5(){
  const n=notes.filter(x=>x.include).length;
  return '<section class="hub5"><div class="tiles5">'+tile(late.length,"Просрочено","filter=1;jump5(0)","pink")+tile(drafts.length,"Входящие с форума","forum5()","gold")+tile(m.pending.length,"Жалобы на рассмотрении","pending5()","cyan")+tile(notes.length,"Наблюдения за неделю","journal5()","mint")+'</div>'+
  '<div class="quick5">'+btn("Наблюдение","note5()","primary","plus")+btn("Задача","quick5(0)","","tasks")+btn("Жалоба","quick5(1)","","cases")+btn("Беседа","note5(0,4)","","edit")+'</div>'+
- '<div class="grid"><article class="week5">'+cap("Эта неделя","cal")+'<p class="hint">'+weekLabel5(lo)+'</p><div class="pair5"><strong>'+m.closed.length+'</strong><span>решений по жалобам</span></div><p>Одобрено · '+m.out[1]+'<br>Частично · '+m.out[3]+'<br>Выполнено задач · '+m.done.length+'<br>Заметок в отчёте · '+n+'</p>'+btn("Собрать отчёт","chosen5='';jump5(8)","wide primary","cases")+'</article>'+
+ '<div class="grid"><article class="week5">'+cap("Эта неделя","cal")+'<p class="hint">'+weekLabel5(lo)+'</p><div class="pair5"><strong>'+m.closed.length+'</strong><span>решений по жалобам</span></div><p>Одобрено · '+m.out[1]+'<br>Отказано · '+m.out[2]+'<br>Выполнено задач · '+m.done.length+'<br>Заметок в отчёте · '+n+'</p>'+btn("Собрать отчёт","chosen5='';jump5(8)","wide primary","cases")+'</article>'+
  '<section class="stack5"><article>'+cap("Ближайшие задачи","clock")+(tasks5||'<p class="hint">Активных задач нет</p>')+btn("Все задачи · "+open.length,"filter=0;jump5(0)","wide")+'</article>'+
  '<article>'+cap("Последние наблюдения","edit")+(allNotes().slice().sort((a,b)=>b.when-a.when).slice(0,2).map(x=>'<button class="next5" onclick="note5('+(allNotes().indexOf(x)+1)+')"><span>'+esc(x.nick||kinds5[x.kind])+'<br><small>'+esc(x.body.slice(0,75))+'</small></span><small>'+day(x.when)+'</small></button>').join("")||'<p class="hint">Запиши наблюдение, пока помнишь детали.</p>')+btn("Открыть журнал","journal5()","wide")+'</article></section></div></section>'
 }
@@ -1005,16 +1027,41 @@ function pending5(){
  modal("На рассмотрении · "+rows.length,'<div class="list">'+(rows.map(c=>'<article><h3>'+esc(c.nick)+'</h3><p>'+date(c.filed)+'</p>'+btn("Открыть","dialog.close();jump5(1);edit("+c.id+")")+'</article>').join("")||'<p>Все жалобы рассмотрены.</p>')+'</div>')
 }
 function journal5(){kind5="-1";flag5="all";person5="";jump5(7)}
+// Никнеймы в форме берём из текущего состава. Исторические ники нужны фильтрам.
+const cleanNick51=v=>String(v||"").normalize("NFKC").replace(/[\u200B-\u200D\u2060\uFEFF]/gu,"").trim();
+const nickKey51=v=>cleanNick51(v).toLowerCase().replace(/\s+/gu,"_");
+function suggestions51(journal,query){
+ const r=roster5(),admins=r.admins||[],support=r.support||[];
+ const active=r.connected||admins.length||support.length;
+ const src=active?(journal?[...admins,...support]:admins):
+  (journal?[...names(),...allNotes().map(n=>n.nick)]:names());
+ const q=nickKey51(query),seen=new Set(),hits=[];
+ for(const raw of src){
+  const nick=cleanNick51(raw),k=nickKey51(nick);
+  if(!k||seen.has(k)||!k.includes(q))continue;
+  seen.add(k);
+  hits.push({nick,rank:k===q?0:k.startsWith(q)?1:2})
+ }
+ return hits.sort((a,b)=>a.rank-b.rank||a.nick.localeCompare(b.nick,"ru")).slice(0,6).map(t=>t.nick)
+}
 function lookup5(input){
- const list=input.id==="nick5"?allNames5():adminNames5(),v=norm(input.value);
- const found=list.filter(x=>norm(x).includes(v)).slice(0,6);
  const area=$("#suggest5");
+ if(!area)return;
  area.replaceChildren();
- for(const x of found){
-   const b=document.createElement("button");b.type="button";b.textContent=x;
-   b.onclick=()=>{input.value=x;area.replaceChildren()};area.append(b)
+ area.scrollTop=0;
+ for(const x of suggestions51(input.id==="nick5",input.value)){
+  const b=document.createElement("button");
+  b.type="button";b.textContent=x;
+  b.onclick=()=>{input.value=x;area.replaceChildren()};
+  area.append(b)
  }
 }
+function hideNicks51(e){
+ const area=$("#suggest5");
+ if(area&&e.target!==form.elements.nick&&!area.contains(e.target))area.replaceChildren()
+}
+document.addEventListener("click",hideNicks51);
+form.addEventListener("focusin",hideNicks51);
 function note5(pos=0,kind=6){
  const x=pos?allNotes()[pos-1]:null;
  if(pos&&!x)return;
@@ -1022,7 +1069,7 @@ function note5(pos=0,kind=6){
  modal(x?"Изменить наблюдение":"Новое наблюдение",
  pick("Категория","kind",kinds5,x?.kind??kind)+
  '<label>Когда · '+zoneName(z())+'<input type="datetime-local" required name="when" value="'+local(t)+'"></label>'+
- '<label>Ник · необязательно<input id="nick5" name="nick" autocomplete="off" maxlength="80" onfocus="lookup5(this)" oninput="lookup5(this)" value="'+esc(x?.nick||"")+'" placeholder="Начни вводить ник"></label><div class="pills" id="suggest5"></div>'+
+ '<label>Ник · необязательно<input id="nick5" name="nick" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-controls="suggest5" maxlength="80" onfocus="lookup5(this)" oninput="lookup5(this)" value="'+esc(x?.nick||"")+'" placeholder="Начни вводить ник"></label><div id="suggest5" role="group" aria-label="Подсказки ников"></div>'+
  '<label>Что произошло<textarea name="body" maxlength="2400" rows="4" required placeholder="Коротко опиши ситуацию">'+esc(x?.body||"")+'</textarea></label>'+
  '<label>Ссылка на тему или скриншот<input type="url" pattern="https://.*" maxlength="1500" name="link" value="'+esc(x?.link||"")+'" placeholder="https://"></label>'+
  '<label class="opt5"><input type="checkbox" name="include" '+(x?.include?"checked":"")+'> Включить в недельный отчёт</label><p class="hint">В отчёт попадут текст, дата и ник. Ссылка останется в журнале.</p>',
@@ -1047,12 +1094,12 @@ function summary5(lo){
  const pending=s.cases.filter(c=>c.filed<hi&&(c.status===s.statuses[0]||c.decision>=hi)).length;
  const notes=notesIn5(lo,hi).filter(n=>n.include);
  const signed=n=>n>0?"+"+n:String(n);
- const approved=m.closed.filter(c=>c.status===s.statuses[1]||c.status===s.statuses[3]).sort((a,b)=>a.decision-b.decision);
+ const approved=m.closed.filter(c=>c.status===s.statuses[1]).sort((a,b)=>a.decision-b.decision);
  const details=approved.map(c=>"• "+day(c.decision)+" · "+c.nick+" · "+c.status+"\n  "+c.link);
  const lines=["ЕЖЕНЕДЕЛЬНЫЙ ОТЧЁТ КУРАТОРА","Ярославль · №68",weekLabel5(lo)+(hi<lo+7*DAY?" · на "+date(hi-1):""),"",
  "1. Жалобы на администрацию","Поступило за период — "+m.filed.length,"Вынесено решений — "+m.closed.length,
- "Одобрено — "+m.out[1],"Частично одобрено — "+m.out[3],"Отклонено — "+m.out[2],"Осталось на рассмотрении — "+pending,"",
- "2. Одобренные и частично одобренные жалобы",...(details.length?details:["Нет решений этой категории."]),"",
+ "Одобрено — "+m.out[1],"Отказано — "+m.out[2],"Осталось на рассмотрении — "+pending,"",
+ "2. Одобренные жалобы",...(details.length?details:["Нет решений этой категории."]),"",
  "3. Нарушения и недочёты"];
  const printNotes=arr=>arr.length?arr.map(n=>"• "+day(n.when)+" · "+kinds5[n.kind]+(n.nick?" · "+n.nick:"")+" — "+n.body):["Нет отмеченных записей."];
  lines.push(...printNotes(notes.filter(n=>n.kind<=1)),"","4. Работа с составом и дополнительные сведения",...printNotes(notes.filter(n=>n.kind>1)),"","5. Сравнение с тем же периодом предыдущей недели", "Изменение числа поступивших жалоб — "+signed(m.filed.length-old.filed.length),"Изменение числа одобренных жалоб — "+signed(m.out[1]-old.out[1]));
@@ -1124,12 +1171,12 @@ function render(){
         }"></label>`;
       form.innerHTML = '<h2 id="modalTitle">' + (page ? (id ? "Изменить жалобу" : "Новая жалоба") : (id ? "Изменить задачу" : "Новая задача")) + "</h2>" +
         (page
-          ? field("nick", "Ник администратора").replace("required",'autocomplete="off" onfocus="lookup5(this)" oninput="lookup5(this)" required') + '<div class="pills" id="suggest5"></div><div class="pills">'+[...new Map(s.cases.slice().reverse().map(c=>[norm(c.nick),c.nick])).values()].slice(0,3).map(n=>btn(esc(n),"form.elements.nick.value=s.cases["+s.cases.findIndex(c=>c.nick===n)+"].nick","close")).join("")+'</div>' +
+          ? field("nick", "Ник администратора").replace("required",'autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-controls="suggest5" onfocus="lookup5(this)" oninput="lookup5(this)" required') + '<div id="suggest5" role="group" aria-label="Подсказки ников"></div>' +
             field("link", "Ссылка на тему", "url") +
             '<label>Содержание<textarea name="body" required>' + esc(x.body || "") +
-            "</textarea></label>" + dt("filed", "Дата подачи") +
+            "</textarea></label>" + dt("filed", "Дата подачи") + reviewHint(x) +
             '<label>Статус<select name="status">' + options(s.statuses) +
-            "</select></label>" + dt("decision", "Дата решения")
+            "</select></label>" + dt("decision", "Дата решения",x.reviewDate||now)
           : field("title", "Что сделать?") + dt("start", "Начало") +
             dt("due", "Выполнить до", now + 3600000)+pick("Приоритет","priority",priority,x.priority??1)+pick("Повтор после выполнения","repeat",repeats,x.repeat||"none")+pick("Напоминания","alarm",alarms,x.alarm??(id?0:s.prefs.alarm)))+'<div class="hint">Время · '+zoneName(z())+'</div>' +
         '<p id="warn" role="alert"></p><div class="row"><button type="button" onclick="dialog.close()">Отмена</button><button class="primary">Сохранить</button></div>';
@@ -1144,7 +1191,7 @@ function render(){
         e.preventDefault();
         const data = Object.fromEntries(new FormData(form));
         for (const k of ["start", "due", "filed", "decision"]) {
-          if (data[k]) data[k] = x[k] && local(x[k])===data[k]?x[k]:parse(data[k]);
+          if (data[k]) data[k] = k==="decision"?savedDate(x,data[k]):x[k] && local(x[k])===data[k]?x[k]:parse(data[k]);
         }
         if(data.start>data.due || data.filed>data.decision){
           $("#warn").textContent=page?"Решение должно быть не раньше подачи.":"Срок должен быть не раньше начала задачи.";
