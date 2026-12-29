@@ -632,6 +632,93 @@ dialog form textarea[name=outcome]{min-height:90px}
 .move62{display:flex;gap:10px}.move62 button{flex:1}
 .saveBox62{border-top:1px solid var(--line);padding-top:14px;gap:9px}
 </style>
+<style>
+/* 7.0 */
+:root{--bottom7:calc(10px + var(--space-bottom,env(safe-area-inset-bottom,0px)))}
+html{scroll-padding-bottom:calc(100px + var(--bottom7))}
+body .shell,html.diaryFull body .shell{padding-bottom:calc(102px + var(--bottom7))}
+#dock7{position:fixed;z-index:1000;bottom:var(--bottom7);left:var(--space-left,0px);right:var(--space-right,0px);margin-inline:auto;width:calc(100% - var(--space-left,0px) - var(--space-right,0px) - 16px);max-width:770px;display:grid;align-items:center;grid-template-columns:1fr 56px;gap:12px}
+#dock7 nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:21px;padding:5px;gap:2px;box-shadow:0 6px 26px #05092135,0 1px 5px #05112026;background:var(--panel)}
+#dock7 nav button{gap:7px;min-height:48px;line-height:1.15;padding:6px 1px;font-size:14px;border-radius:16px;flex-direction:row;white-space:nowrap;letter-spacing:-.3px}
+#dock7 nav button svg{width:21px;height:21px;flex:none}
+#fab7{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;box-shadow:0 7px 20px color-mix(in srgb,var(--primary) 36%,transparent),inset 0 1px 0 #ffffff66;padding:0}
+#fab7 svg{width:27px;height:27px}
+#toast51{bottom:calc(78px + var(--bottom7))}
+#extra7{display:flex;gap:4px;justify-content:center;align-items:center}
+#extra7 button{color:var(--muted);background:none;padding:9px 13px}
+#extra7 button[aria-pressed=true],#more7.extra7{background:var(--slot);color:var(--focus)}
+#search7,#more7{color:var(--fg)}#search7 span{display:none}
+.shell .top{grid-template-columns:1fr auto 1fr}
+.gridAdd7{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.gridAdd7 button{padding:18px 4px;flex-direction:column;min-height:94px}
+.gridAdd7 svg{color:var(--focus);width:26px;height:26px}
+.gridAdd7 button:nth-child(2) svg{color:var(--gold)}
+.gridAdd7 button:nth-child(3) svg{color:var(--cyan)}
+.gridAdd7 button:nth-child(4) svg{color:var(--mint)}
+.more7{display:grid;gap:8px;margin-top:16px}
+.more7 button{margin:0;justify-content:start;min-height:50px}
+.more7 svg:first-child{color:var(--focus)}
+.more7 svg:last-child{margin-left:auto;color:var(--muted)}
+#searchBox7{margin-top:17px}
+#found7 .row6{margin-top:8px}
+.homeTop7,.sort7{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.homeTop7{margin:-6px 0 10px}.homeTop7 strong{font:700 18px Manrope,system-ui}
+.homeTop7 button{padding:6px 10px;background:transparent;color:var(--focus);font-size:13px}
+.sort7{border-bottom:1px solid var(--line);padding:4px 0}
+.sort7 button{font-size:19px;width:42px;padding:3px}.sort7 button:disabled{opacity:.25}
+.sort7 label{display:flex;align-items:center;gap:9px;flex:1;margin:7px 0;min-height:40px}
+.sort7 label input{width:20px;min-height:20px;margin:0;flex-shrink:0;accent-color:var(--focus)}
+.hub5.board7{grid-template-columns:repeat(2,minmax(0,1fr))}
+.board7 .b7_counts,.board7 .b7_due,.board7 .b7_focus,.board7 .block7:last-child:nth-child(odd){grid-column:1/-1}
+.board7 .block7>article{height:100%;margin:0}
+.board7 .tile5{min-height:102px;align-content:center}
+.board7 .dueHome51{margin:0}
+.mini7 details{margin:12px 0}
+.mini7 details summary{color:var(--muted);font-size:13px}
+.spark7{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto 34%;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.spark7 svg{width:100%;max-height:48px;color:var(--spark)}
+.spark7 b{font:700 21px Manrope,system-ui;font-variant-numeric:tabular-nums}
+dialog:has(.stamp7){width:min(94%,560px)}
+dialog .stamp7{border:1px solid var(--line);padding:9px 12px 11px;background:var(--sub);margin:16px 0 12px;border-radius:17px;min-inline-size:0}
+.stamp7 legend{font-size:13px;padding:0 6px;color:var(--fg);font-weight:700}
+.inputs7{display:grid;grid-template-columns:minmax(0,1fr) 92px 46px;gap:7px;align-items:center}
+.inputs7:not(:has(input[type=date])){grid-template-columns:1fr 46px}
+.inputs7.fixed7{grid-template-columns:1fr 92px}
+.inputs7 input{font-size:16px;line-height:1.25;min-width:0;height:46px;background:var(--panel);margin:0;padding:7px 9px;min-inline-size:0}
+.inputs7 input[type=date]{-webkit-appearance:none;appearance:none;font-variant-numeric:tabular-nums}
+.inputs7 input[type=date]::-webkit-date-and-time-value{text-align:left}
+.inputs7 .hour7{font-weight:700;text-align:center;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.stamp7 button{font-weight:600;min-height:36px;font-size:13px;padding:7px 6px;border-radius:10px}
+.inputs7 button{min-height:46px;color:var(--focus)}
+.chips7{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.chips7 button{flex:1 0 auto;white-space:nowrap}
+.stamp7 button[aria-pressed=true],.stamp7 button[aria-expanded=true]{background:var(--focus);color:var(--bg)}
+.dial7>div{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.dial7 small,.bad7:not(:empty){display:block;font-size:13px;margin:9px 0 4px}
+.bad7:empty{display:none}.stamp7:not(.locked7) .bad7{color:var(--pink)}
+.stamp7:not(.locked7) input:invalid:not(:focus){border-color:var(--pink)}
+.stamp7.locked7 input{color:var(--muted)}
+#clockHint7{margin:10px 0;font-size:13px;color:var(--muted)}
+html[data-holiday=no] .nyWish{display:none}
+html[data-season=spring]{--tint7:#bb4676;--glow7:#ffafd2;--hue7:74deg}
+html[data-season=summer]{--tint7:#007975;--glow7:#66edce;--hue7:-80deg}
+html[data-season=autumn]{--tint7:#ae4821;--glow7:#ffc391;--hue7:134deg}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn]){--focus:var(--glow7);--primary:var(--tint7);--halo:color-mix(in srgb,var(--tint7) 24%,transparent);--violet:var(--focus)}
+html[data-theme=light]:is([data-season=spring],[data-season=summer],[data-season=autumn]){--focus:var(--tint7)}
+.art,.brand>svg{filter:hue-rotate(var(--hue7,0deg))}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn]) :is(.primary,nav .on){background:linear-gradient(120deg,var(--tint7),color-mix(in srgb,var(--tint7) 78%,#121e42));color:white}
+@media(min-width:1000px){#search7{width:auto;padding:0 13px;border:1px solid var(--line);background:var(--panel)}#search7 span{display:inline;font-size:13px}#search7 svg{width:18px}}
+@media(max-width:899px){.shell .top{grid-template-columns:minmax(0,1fr) auto;gap:4px}#extra7{display:none}.displayButtons{grid-column:2}}
+@media(max-width:800px){.hub5.board7{grid-template-columns:minmax(0,1fr)}#dock7{max-width:620px;grid-template-columns:1fr 50px;gap:7px}#dock7 nav{padding:4px;gap:1px}#dock7 nav button{font-size:clamp(10px,2.95vw,13px);flex-direction:column;gap:4px;min-height:50px;padding:5px 0}#fab7{width:50px;height:50px}}
+@media(max-width:480px){.displayButtons{gap:1px}.brand{gap:5px;font-size:18px}.brand svg{width:29px;height:32px}.displayButtons button.icon{width:41px;min-height:42px}.inputs7{grid-template-columns:minmax(0,1fr) 74px 41px;gap:5px}.inputs7 input{padding:6px 4px}.stamp7 button{font-size:12px}.chips7 button{padding:6px 4px;min-height:39px}.dial7 button{min-height:40px}.board7 .tile5{min-height:94px}.spark7{gap:9px;font-size:13px}.homeTop7 strong{font-size:16px}}
+@media(max-width:375px){.brand{font-size:16px}.brand svg{width:24px}.displayButtons button.icon{width:38px}#dock7{width:calc(100% - 10px);grid-template-columns:1fr 44px;gap:4px}#dock7 nav button{font-size:10px;letter-spacing:-.55px}#fab7{width:44px;height:44px}#dock7 nav{padding:3px}dialog .stamp7{padding-inline:7px}.inputs7{grid-template-columns:minmax(0,1fr) 68px 36px}.chips7{gap:4px}.chips7 button{font-size:11px}}
+@media(max-width:345px){.brand>svg,.brand .nyMark{display:none}.stamp7 .inputs7:has(input[type=date]){grid-template-columns:1fr 46px}.inputs7 input[type=date]{grid-column:1/-1}.inputs7.fixed7 input.hour7{grid-column:1/-1}#dock7 nav button{font-size:9.6px}}
+@media(hover:hover){.stamp7 button:hover,.sort7 button:hover,.more7 button:hover,.gridAdd7 button:hover{outline:1px solid var(--focus);outline-offset:-1px}}
+.dial7 .fine7{grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;margin-top:8px;text-align:center;font-variant-numeric:tabular-nums}
+.dial7 .fine7 button{padding-inline:1px}
+.dial7 .fine7 button:last-child{background:var(--focus);color:var(--bg)}
+@media(max-width:375px){.dial7 .fine7 button{font-size:11px}}
+</style>
 </head>
 <body>
 <section id="boot51" aria-labelledby="bootTitle51" aria-live="polite" aria-atomic="true">
@@ -668,8 +755,8 @@ window.watch51=setTimeout(()=>{const e=document.getElementById("boot51");if(!e.h
 <div class="shell" inert>
 <div class="top">
 <div class="brand"><span class="nyMark"><svg width="37" height="37" viewBox="0 0 44 44" aria-hidden="true" fill="none"><defs><linearGradient id="nyCover" x2="1" y2="1"><stop stop-color="#36c8b3"/><stop offset="1" stop-color="#00756d"/></linearGradient></defs><rect x="4" y="6" width="33" height="37" rx="10" fill="url(#nyCover)"/><path d="M4 16h4M4 24h4M4 32h4" stroke="#ffe8aa" stroke-width="3" stroke-linecap="round"/><path d="m14 25 5 5 10-12" stroke="white" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/><g transform="rotate(16 28 9)"><path d="M15 12Q18 0 28 1Q38 1 41 9L34 7L35 13Z" fill="#f74056"/><path d="M17 11Q18 4 25 3L22 11" fill="#fc767d"/><path d="M15 12Q23 10 35 12" stroke="#fafcff" stroke-width="5.4" stroke-linecap="round"/><circle cx="40" cy="9" r="3.5" fill="#fafcff"/></g></svg></span><svg width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><defs><linearGradient id="l" x1="0" x2="1" y2="1"><stop stop-color="#b58aff"/><stop offset="1" stop-color="#6333fd"/></linearGradient></defs><rect x="4" y="2" width="32" height="36" rx="10" fill="url(#l)"/><path d="M5 12h4M5 20h4M5 28h4" stroke="#dedaff" stroke-width="3" stroke-linecap="round"/><path d="m15 20 5 5 9-11" stroke="white" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/></svg>Ежедневник</div>
-<nav aria-label="Разделы" hidden><button data-p="6" class="on" aria-current="page">Главная</button><button data-p="0" >Задачи</button><button data-p="1" >Жалобы</button><button data-p="7" >Журнал</button><button data-p="8" >Доклад</button><button data-p="2" >История</button><button data-p="3" >Аналитика</button><button data-p="4" >Настройки</button></nav>
-<div class="displayButtons"><button id="screenToggle" type="button" class="icon" aria-label="На весь экран" aria-pressed="false"></button><button id="theme" class="icon"></button></div>
+<div id="extra7" hidden><button data-go="3" onclick="jump5(3)">Аналитика</button><button data-go="2" onclick="jump5(2)">История</button><button data-go="4" onclick="jump5(4)">Настройки</button></div>
+<div class="displayButtons"><button hidden class="icon" type="button" aria-label="Поиск" title="Поиск · Ctrl+K" id="search7" onclick="search7()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>Поиск</span></button><button id="screenToggle" type="button" class="icon" aria-label="На весь экран" aria-pressed="false"></button><button id="theme" class="icon"></button><button hidden class="icon" aria-label="Ещё разделы" type="button" id="more7" onclick="more7()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 </div>
 <div id="screenNote" role="status" hidden></div>
 <header><div class="nyScene" aria-hidden="true"><div class="nyView"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="nySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10173d" stop-opacity="1"/><stop offset="0.3" stop-color="#173e6b" stop-opacity="1"/><stop offset="0.5" stop-color="#3288a3" stop-opacity="1"/><stop offset="0.8" stop-color="#9be5df" stop-opacity="1"/><stop offset="1" stop-color="#edfeff" stop-opacity="1"/></linearGradient><linearGradient id="nyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#626bae" stop-opacity="1"/><stop offset="0.3" stop-color="#abb1e8" stop-opacity="1"/><stop offset="0.5" stop-color="#feb5b2" stop-opacity="1"/><stop offset="0.8" stop-color="#ffe2ba" stop-opacity="1"/><stop offset="1" stop-color="#fffbdd" stop-opacity="1"/></linearGradient><linearGradient id="nyAura" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40ece9" stop-opacity="0"/><stop offset="0.5" stop-color="#28ffc8" stop-opacity="0.22"/><stop offset="1" stop-color="#69ffe0" stop-opacity="0.85"/></linearGradient><linearGradient id="nyBlush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b183ff" stop-opacity="0"/><stop offset="0.5" stop-color="#d597fc" stop-opacity="0.17"/><stop offset="1" stop-color="#ffc9df" stop-opacity="0.66"/></linearGradient><linearGradient id="nyBank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f7ff" stop-opacity="1"/><stop offset="0.5" stop-color="#8db6de" stop-opacity="1"/><stop offset="1" stop-color="#5372ae" stop-opacity="1"/></linearGradient><linearGradient id="nyNeedle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#129894" stop-opacity="1"/><stop offset="0.5" stop-color="#086365" stop-opacity="1"/><stop offset="1" stop-color="#073656" stop-opacity="1"/></linearGradient><radialGradient id="nyHalo"><stop offset="0" stop-color="#ffebc5" stop-opacity="0.84"/><stop offset="0.5" stop-color="#fbe6cc" stop-opacity="0.23"/><stop offset="1" stop-color="#fceed2" stop-opacity="0"/></radialGradient><radialGradient id="nyWarm"><stop offset="0" stop-color="#ffba51" stop-opacity="0.9"/><stop offset="0.5" stop-color="#ff982b" stop-opacity="0.35"/><stop offset="1" stop-color="#ff7839" stop-opacity="0"/></radialGradient><radialGradient id="nyAir"><stop offset="0" stop-color="#94ffdf" stop-opacity="0.35"/><stop offset="1" stop-color="#38f0e2" stop-opacity="0"/></radialGradient><g id="nyFir"><path d="M0 -100L-10 -69L-5 -71L-18 -47L-10 -50L-23 -29L-12 -31L-30 -8L-5 -12L-4 0H4L5 -12L29 -8L14 -31L23 -29L10 -50L18 -47L5 -71L10 -69Z"/></g><g id="nyFrost"><use xlink:href="#nyFir" transform="translate(0 0) scale(1)"/><path d="M0 -101L-10 -69L-3 -74L0 -71L4 -78L10 -69ZM-4 -70L-19 -46L-9 -50L-6 -54L-4 -51L4 -59L16 -49L4 -66L-1 -60ZM-9 -50L-24 -28L-14 -30L-8 -35L-6 -31L3 -40L12 -34L23 -29L11 -48L4 -44L-2 -39ZM-11 -31L-30 -8L-16 -12L-11 -17L-8 -14L-2 -23L6 -18L14 -21L28 -9L13 -31L6 -27L0 -31L-9 -24Z" fill="#c6ecff" opacity=".8"/></g><g id="nyWindow"><rect x="-2" y="-2" width="18" height="22" rx="1" fill="#472e47"/><rect width="14" height="18" fill="#ffb24c"/><rect x="1" y="1" width="12" height="12" fill="#ffeb96"/><path d="M7 0v18M0 8h14" stroke="#794037" stroke-width="1.8"/><path d="M-3 19H17" stroke="#d3edf9" stroke-width="3" stroke-linecap="round"/><circle cx="7" cy="8" r="21" fill="url(#nyWarm)" opacity="0.47"/></g></defs><path d="M0 0H1200V260H0Z" fill="url(#nySky)" opacity="1"/><g class="nyDawn"><path d="M0 0H1200V260H0Z" fill="url(#nyDay)" opacity="1"/></g><g class="nyLights"><path d="M0 0H800C670 43 677 91 568 76S342 41 168 85L0 122Z" fill="url(#nyBlush)" opacity="0.7"/><path d="M-50 -5H1016C869 45 794 131 641 99S348 93 -40 161Z" fill="url(#nyAura)" opacity="0.75"/><path d="M-50 -10H1132C985 8 931 22 857 75C745 155 615 55 -30 129Z" fill="url(#nyAura)" opacity="0.8"/><path d="M463 -30H1009C846 31 846 101 715 84Q620 75 463 -30Z" fill="url(#nyAura)" opacity="0.37"/><path d="M1210 -10H1080Q967 5 862 71Q1020 -4 1210 86Z" fill="url(#nyBlush)" opacity="0.54"/></g><circle cx="794.6" cy="32.2" r="0.9" fill="#eaffff" opacity="0.6"/><circle cx="1020" cy="113.6" r="1.3" fill="#eaffff" opacity="0.9"/><circle cx="1111" cy="2.6" r="0.5" fill="#eaffff" opacity="0.6"/><circle cx="473.3" cy="85.3" r="1.5" fill="#eaffff" opacity="0.6"/><circle cx="1058" cy="133.6" r="0.8" fill="#eaffff" opacity="0.5"/><circle cx="488.4" cy="133.7" r="0.6" fill="#eaffff" opacity="0.5"/><circle cx="863.4" cy="127" r="1.4" fill="#eaffff" opacity="0.8"/><circle cx="93.6" cy="111.1" r="0.5" fill="#eaffff" opacity="0.7"/><circle cx="966" cy="19.4" r="0.9" fill="#eaffff" opacity="0.5"/><circle cx="838.6" cy="62.3" r="0.5" fill="#eaffff" opacity="0.4"/><circle cx="67.1" cy="24.6" r="1.2" fill="#eaffff" opacity="0.5"/><circle cx="398.7" cy="86.1" r="0.9" fill="#eaffff" opacity="0.5"/><circle cx="870.6" cy="19" r="0.6" fill="#eaffff" opacity="0.9"/><circle cx="563.1" cy="131.7" r="1.2" fill="#eaffff" opacity="0.6"/><circle cx="367.2" cy="119.7" r="0.8" fill="#eaffff" opacity="0.8"/><circle cx="1025.1" cy="47" r="0.5" fill="#eaffff" opacity="0.7"/><circle cx="950.8" cy="46.6" r="0.7" fill="#eaffff" opacity="0.9"/><circle cx="560.1" cy="26.8" r="1" fill="#eaffff" opacity="0.5"/><circle cx="56.3" cy="123.8" r="1.2" fill="#eaffff" opacity="0.7"/><circle cx="958.4" cy="6.8" r="0.9" fill="#eaffff" opacity="0.5"/><circle cx="1105.1" cy="137.7" r="1.3" fill="#eaffff" opacity="0.5"/><circle cx="308.1" cy="77.1" r="1" fill="#eaffff" opacity="0.8"/><circle cx="858.4" cy="134.4" r="1.2" fill="#eaffff" opacity="0.9"/><circle cx="1010.1" cy="112" r="0.8" fill="#eaffff" opacity="0.9"/><circle cx="384.8" cy="39.7" r="0.7" fill="#eaffff" opacity="0.7"/><circle cx="908.6" cy="50.5" r="1.5" fill="#eaffff" opacity="0.7"/><circle cx="733.1" cy="25.4" r="1.1" fill="#eaffff" opacity="0.4"/><circle cx="164.4" cy="16.9" r="1.4" fill="#eaffff" opacity="0.6"/><circle cx="1101.3" cy="16.2" r="0.8" fill="#eaffff" opacity="0.6"/><circle cx="853.2" cy="143.9" r="0.8" fill="#eaffff" opacity="0.5"/><circle cx="800.3" cy="68.1" r="0.7" fill="#eaffff" opacity="0.8"/><circle cx="698.1" cy="122" r="0.5" fill="#eaffff" opacity="0.9"/><circle cx="143.4" cy="120.3" r="0.9" fill="#eaffff" opacity="0.5"/><circle cx="844.2" cy="80.3" r="0.6" fill="#eaffff" opacity="0.9"/><circle cx="944.7" cy="55.6" r="0.7" fill="#eaffff" opacity="0.9"/><circle cx="739.6" cy="31.6" r="1.2" fill="#eaffff" opacity="0.4"/><circle cx="28.6" cy="125.6" r="0.5" fill="#eaffff" opacity="0.6"/><circle cx="1129.6" cy="135.7" r="1.3" fill="#eaffff" opacity="0.6"/><circle cx="569" cy="93.8" r="0.6" fill="#eaffff" opacity="0.9"/><circle cx="779.8" cy="55.7" r="1.4" fill="#eaffff" opacity="0.6"/><circle cx="307.2" cy="141.4" r="0.9" fill="#eaffff" opacity="0.5"/><circle cx="75.1" cy="51.2" r="1.1" fill="#eaffff" opacity="0.7"/><circle cx="1094" cy="134.5" r="0.5" fill="#eaffff" opacity="0.5"/><circle cx="626.2" cy="141.1" r="1.3" fill="#eaffff" opacity="0.7"/><circle cx="324.2" cy="82.6" r="0.5" fill="#eaffff" opacity="0.6"/><circle cx="1169.7" cy="124.6" r="0.8" fill="#eaffff" opacity="0.7"/><circle cx="858.4" cy="80.4" r="0.8" fill="#eaffff" opacity="0.9"/><circle cx="965.2" cy="22.6" r="1.5" fill="#eaffff" opacity="0.6"/><circle cx="355.7" cy="62.7" r="1" fill="#eaffff" opacity="0.6"/><circle cx="1031" cy="47.2" r="1.2" fill="#eaffff" opacity="0.5"/><circle cx="118.7" cy="24.1" r="0.7" fill="#eaffff" opacity="0.5"/><circle cx="528.8" cy="35.6" r="0.5" fill="#eaffff" opacity="0.4"/><circle cx="137.1" cy="130.1" r="0.8" fill="#eaffff" opacity="0.5"/><circle cx="249.1" cy="59.4" r="0.8" fill="#eaffff" opacity="0.6"/><circle cx="1070.3" cy="56.1" r="1.5" fill="#eaffff" opacity="0.9"/><circle cx="934" cy="19.9" r="1.5" fill="#eaffff" opacity="0.5"/><circle cx="785" cy="14.7" r="1" fill="#eaffff" opacity="0.6"/><circle cx="846.5" cy="138.1" r="0.6" fill="#eaffff" opacity="0.8"/><circle cx="755.4" cy="80.4" r="0.5" fill="#eaffff" opacity="0.6"/><circle cx="807.1" cy="116.1" r="1.3" fill="#eaffff" opacity="0.7"/><circle cx="1074.6" cy="97" r="0.8" fill="#eaffff" opacity="0.6"/><circle cx="109.2" cy="48.1" r="0.9" fill="#eaffff" opacity="0.4"/><circle cx="14.1" cy="118.7" r="1.1" fill="#eaffff" opacity="0.5"/><circle cx="1054.2" cy="112.3" r="0.6" fill="#eaffff" opacity="0.9"/><circle cx="1028.2" cy="54.1" r="1" fill="#eaffff" opacity="0.6"/><circle cx="1190.3" cy="71.6" r="1.4" fill="#eaffff" opacity="0.7"/><circle cx="215.9" cy="89.1" r="1.4" fill="#eaffff" opacity="0.9"/><circle cx="1182.7" cy="50" r="1.4" fill="#eaffff" opacity="0.9"/><circle cx="446.1" cy="92.4" r="1.5" fill="#eaffff" opacity="0.6"/><circle cx="1088.3" cy="17.8" r="1.5" fill="#eaffff" opacity="0.6"/><circle cx="1009.3" cy="92.9" r="0.9" fill="#eaffff" opacity="0.7"/><circle cx="383.2" cy="113.4" r="1.3" fill="#eaffff" opacity="0.4"/><circle cx="294.8" cy="96.6" r="0.9" fill="#eaffff" opacity="0.8"/><circle cx="502.8" cy="134.9" r="1.4" fill="#eaffff" opacity="0.5"/><circle cx="170.7" cy="31.1" r="1.2" fill="#eaffff" opacity="0.7"/><circle cx="479.5" cy="56.9" r="0.5" fill="#eaffff" opacity="0.8"/><circle cx="935.4" cy="75.6" r="0.7" fill="#eaffff" opacity="0.8"/><circle cx="606.4" cy="110.6" r="1.2" fill="#eaffff" opacity="0.6"/><circle cx="802.1" cy="102.6" r="0.7" fill="#eaffff" opacity="0.7"/><circle cx="1149.3" cy="46" r="0.9" fill="#eaffff" opacity="0.5"/><circle cx="13.6" cy="13.6" r="1.4" fill="#eaffff" opacity="0.5"/><circle cx="825" cy="37.4" r="1.5" fill="#eaffff" opacity="0.7"/><circle cx="1079.8" cy="68.2" r="1.2" fill="#eaffff" opacity="0.5"/><circle cx="676.8" cy="136.3" r="1.3" fill="#eaffff" opacity="0.7"/><circle cx="1177" cy="26.7" r="0.8" fill="#eaffff" opacity="0.4"/><circle cx="653.7" cy="113.8" r="1.4" fill="#eaffff" opacity="0.9"/><circle cx="198.5" cy="95.5" r="1.3" fill="#eaffff" opacity="0.6"/><circle cx="570.9" cy="120.7" r="1" fill="#eaffff" opacity="0.8"/><circle cx="773.3" cy="114.5" r="1.2" fill="#eaffff" opacity="0.6"/><circle cx="446.4" cy="117.3" r="1" fill="#eaffff" opacity="0.5"/><circle cx="891.5" cy="70" r="0.8" fill="#eaffff" opacity="0.7"/><circle cx="269.6" cy="73.7" r="0.5" fill="#eaffff" opacity="1"/><circle cx="719" cy="21.8" r="1.2" fill="#eaffff" opacity="0.9"/><circle cx="407.9" cy="116.7" r="0.8" fill="#eaffff" opacity="0.4"/><circle cx="1191.3" cy="61.7" r="1.4" fill="#eaffff" opacity="0.7"/><circle cx="1153.8" cy="76.4" r="1.5" fill="#eaffff" opacity="0.4"/><circle cx="1027.7" cy="109" r="1.4" fill="#eaffff" opacity="0.8"/><circle cx="587.5" cy="120.2" r="0.6" fill="#eaffff" opacity="0.6"/><circle cx="885.5" cy="36.3" r="1.5" fill="#eaffff" opacity="0.6"/><circle cx="618.6" cy="71.3" r="1" fill="#eaffff" opacity="0.7"/><circle cx="254" cy="53.3" r="1" fill="#eaffff" opacity="0.9"/><circle cx="542.3" cy="66.6" r="1.5" fill="#eaffff" opacity="0.6"/><circle cx="523.7" cy="49.7" r="0.6" fill="#eaffff" opacity="0.8"/><g transform="translate(121 120) scale(0.7)"><path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffde1" opacity="1"/></g><g transform="translate(284 43) scale(0.48)"><path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffde1" opacity="1"/></g><g transform="translate(442 99) scale(0.9)"><path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffde1" opacity="1"/></g><g transform="translate(512 48) scale(0.65)"><path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffde1" opacity="1"/></g><g transform="translate(608 31) scale(0.7)"><path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffde1" opacity="1"/></g><g transform="translate(741 78) scale(0.6)"><path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffde1" opacity="1"/></g><g transform="translate(855 48) scale(0.7)"><path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffde1" opacity="1"/></g><g transform="translate(935 71) scale(0.95)"><path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffde1" opacity="1"/></g><g transform="translate(1038 22) scale(0.55)"><path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffde1" opacity="1"/></g><g transform="translate(1161 99) scale(0.72)"><path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffde1" opacity="1"/></g><g transform="translate(1185 43) scale(0.55)"><path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffde1" opacity="1"/></g><circle cx="992" cy="58" r="87" fill="url(#nyHalo)" opacity="1"/><circle cx="992" cy="58" r="22" fill="#fff5cf" opacity="1"/><circle cx="985" cy="65" r="5" fill="#ffdea6" opacity="0.4"/><circle cx="993" cy="70" r="2.4" fill="#ffdea6" opacity="0.35"/><g transform="translate(135 123) scale(1.04)"><path d="M-161 112L-111 77L-94 72L-51 42L-38 39L0 0L45 40L63 43L105 83L161 112Z" fill="#466fa0" opacity="1"/><path d="M0 0L45 40L63 43L105 83L161 112H40L12 75L25 76L7 50L13 47Z" fill="#294e80" opacity="1"/><path d="M-90 70L-51 42L-38 39L0 0L45 40L63 43L86 67L36 46L25 50L0 10L-7 32L-23 42L-19 32L-45 54L-39 46Z" fill="#cae5fd" opacity="1"/><path d="M-36 37L0 0L45 40L23 33L3 9L-8 14Z" fill="#fefbdf" opacity="1"/></g><g transform="translate(355 117) scale(1.16)"><path d="M-161 112L-111 77L-94 72L-51 42L-38 39L0 0L45 40L63 43L105 83L161 112Z" fill="#466fa0" opacity="1"/><path d="M0 0L45 40L63 43L105 83L161 112H40L12 75L25 76L7 50L13 47Z" fill="#294e80" opacity="1"/><path d="M-90 70L-51 42L-38 39L0 0L45 40L63 43L86 67L36 46L25 50L0 10L-7 32L-23 42L-19 32L-45 54L-39 46Z" fill="#cae5fd" opacity="1"/><path d="M-36 37L0 0L45 40L23 33L3 9L-8 14Z" fill="#fefbdf" opacity="1"/></g><g transform="translate(493 81) scale(1.06)"><path d="M-161 112L-111 77L-94 72L-51 42L-38 39L0 0L45 40L63 43L105 83L161 112Z" fill="#466fa0" opacity="1"/><path d="M0 0L45 40L63 43L105 83L161 112H40L12 75L25 76L7 50L13 47Z" fill="#294e80" opacity="1"/><path d="M-90 70L-51 42L-38 39L0 0L45 40L63 43L86 67L36 46L25 50L0 10L-7 32L-23 42L-19 32L-45 54L-39 46Z" fill="#cae5fd" opacity="1"/><path d="M-36 37L0 0L45 40L23 33L3 9L-8 14Z" fill="#fefbdf" opacity="1"/></g><g transform="translate(638 108) scale(0.93)"><path d="M-161 112L-111 77L-94 72L-51 42L-38 39L0 0L45 40L63 43L105 83L161 112Z" fill="#466fa0" opacity="1"/><path d="M0 0L45 40L63 43L105 83L161 112H40L12 75L25 76L7 50L13 47Z" fill="#294e80" opacity="1"/><path d="M-90 70L-51 42L-38 39L0 0L45 40L63 43L86 67L36 46L25 50L0 10L-7 32L-23 42L-19 32L-45 54L-39 46Z" fill="#cae5fd" opacity="1"/><path d="M-36 37L0 0L45 40L23 33L3 9L-8 14Z" fill="#fefbdf" opacity="1"/></g><g transform="translate(765 69) scale(1.16)"><path d="M-161 112L-111 77L-94 72L-51 42L-38 39L0 0L45 40L63 43L105 83L161 112Z" fill="#466fa0" opacity="1"/><path d="M0 0L45 40L63 43L105 83L161 112H40L12 75L25 76L7 50L13 47Z" fill="#294e80" opacity="1"/><path d="M-90 70L-51 42L-38 39L0 0L45 40L63 43L86 67L36 46L25 50L0 10L-7 32L-23 42L-19 32L-45 54L-39 46Z" fill="#cae5fd" opacity="1"/><path d="M-36 37L0 0L45 40L23 33L3 9L-8 14Z" fill="#fefbdf" opacity="1"/></g><g transform="translate(919 110) scale(0.92)"><path d="M-161 112L-111 77L-94 72L-51 42L-38 39L0 0L45 40L63 43L105 83L161 112Z" fill="#466fa0" opacity="1"/><path d="M0 0L45 40L63 43L105 83L161 112H40L12 75L25 76L7 50L13 47Z" fill="#294e80" opacity="1"/><path d="M-90 70L-51 42L-38 39L0 0L45 40L63 43L86 67L36 46L25 50L0 10L-7 32L-23 42L-19 32L-45 54L-39 46Z" fill="#cae5fd" opacity="1"/><path d="M-36 37L0 0L45 40L23 33L3 9L-8 14Z" fill="#fefbdf" opacity="1"/></g><g transform="translate(1200 79) scale(1.17)"><path d="M-161 112L-111 77L-94 72L-51 42L-38 39L0 0L45 40L63 43L105 83L161 112Z" fill="#466fa0" opacity="1"/><path d="M0 0L45 40L63 43L105 83L161 112H40L12 75L25 76L7 50L13 47Z" fill="#294e80" opacity="1"/><path d="M-90 70L-51 42L-38 39L0 0L45 40L63 43L86 67L36 46L25 50L0 10L-7 32L-23 42L-19 32L-45 54L-39 46Z" fill="#cae5fd" opacity="1"/><path d="M-36 37L0 0L45 40L23 33L3 9L-8 14Z" fill="#fefbdf" opacity="1"/></g><path d="M0 175Q330 150 570 159T1100 157L1200 134V260H0Z" fill="#325d88" opacity="1"/><g fill="#264e78"><use xlink:href="#nyFir" transform="translate(3 194.6) scale(0.22)"/><use xlink:href="#nyFir" transform="translate(12.5 196.4) scale(0.38)"/><use xlink:href="#nyFir" transform="translate(22.8 198.3) scale(0.34)"/><use xlink:href="#nyFir" transform="translate(36.9 200.4) scale(0.45)"/><use xlink:href="#nyFir" transform="translate(49.6 201.9) scale(0.28)"/><use xlink:href="#nyFir" transform="translate(60.5 202.7) scale(0.50)"/><use xlink:href="#nyFir" transform="translate(72.6 203.3) scale(0.28)"/><use xlink:href="#nyFir" transform="translate(85 203.3) scale(0.19)"/><use xlink:href="#nyFir" transform="translate(96 202.9) scale(0.50)"/><use xlink:href="#nyFir" transform="translate(104.9 202.3) scale(0.24)"/><use xlink:href="#nyFir" transform="translate(117.4 200.9) scale(0.21)"/><use xlink:href="#nyFir" transform="translate(126.4 199.6) scale(0.40)"/><use xlink:href="#nyFir" transform="translate(135.4 198) scale(0.23)"/><use xlink:href="#nyFir" transform="translate(145.3 196) scale(0.27)"/><use xlink:href="#nyFir" transform="translate(159 192.7) scale(0.22)"/><use xlink:href="#nyFir" transform="translate(167.1 190.6) scale(0.22)"/><use xlink:href="#nyFir" transform="translate(176.6 188) scale(0.31)"/><use xlink:href="#nyFir" transform="translate(191.3 183.7) scale(0.43)"/><use xlink:href="#nyFir" transform="translate(199.6 181.1) scale(0.35)"/><use xlink:href="#nyFir" transform="translate(208 178.6) scale(0.21)"/><use xlink:href="#nyFir" transform="translate(219.3 175.1) scale(0.30)"/><use xlink:href="#nyFir" transform="translate(227.7 172.6) scale(0.44)"/><use xlink:href="#nyFir" transform="translate(239.8 169.2) scale(0.44)"/><use xlink:href="#nyFir" transform="translate(250.2 166.4) scale(0.40)"/><use xlink:href="#nyFir" transform="translate(258.4 164.4) scale(0.26)"/><use xlink:href="#nyFir" transform="translate(268.2 162.2) scale(0.21)"/><use xlink:href="#nyFir" transform="translate(275.9 160.7) scale(0.44)"/><use xlink:href="#nyFir" transform="translate(288 158.7) scale(0.46)"/><use xlink:href="#nyFir" transform="translate(300.1 157.2) scale(0.43)"/><use xlink:href="#nyFir" transform="translate(312.8 156.3) scale(0.26)"/><use xlink:href="#nyFir" transform="translate(321.1 156) scale(0.31)"/><use xlink:href="#nyFir" transform="translate(328.9 156) scale(0.26)"/><use xlink:href="#nyFir" transform="translate(341.7 156.6) scale(0.46)"/><use xlink:href="#nyFir" transform="translate(351.1 157.4) scale(0.32)"/><use xlink:href="#nyFir" transform="translate(359 158.4) scale(0.38)"/><use xlink:href="#nyFir" transform="translate(367.4 159.6) scale(0.43)"/><use xlink:href="#nyFir" transform="translate(377 161.3) scale(0.22)"/><use xlink:href="#nyFir" transform="translate(391.8 164.6) scale(0.25)"/><use xlink:href="#nyFir" transform="translate(402.7 167.3) scale(0.40)"/><use xlink:href="#nyFir" transform="translate(416.4 171.1) scale(0.30)"/><use xlink:href="#nyFir" transform="translate(426.4 174) scale(0.46)"/><use xlink:href="#nyFir" transform="translate(434.6 176.5) scale(0.34)"/><use xlink:href="#nyFir" transform="translate(444.2 179.5) scale(0.33)"/><use xlink:href="#nyFir" transform="translate(453 182.2) scale(0.48)"/><use xlink:href="#nyFir" transform="translate(464.2 185.6) scale(0.47)"/><use xlink:href="#nyFir" transform="translate(474.4 188.5) scale(0.23)"/><use xlink:href="#nyFir" transform="translate(487.9 192.2) scale(0.37)"/><use xlink:href="#nyFir" transform="translate(500.3 195.3) scale(0.35)"/><use xlink:href="#nyFir" transform="translate(512.2 197.8) scale(0.20)"/><use xlink:href="#nyFir" transform="translate(522.3 199.7) scale(0.46)"/><use xlink:href="#nyFir" transform="translate(530.7 200.9) scale(0.26)"/><use xlink:href="#nyFir" transform="translate(541.6 202.2) scale(0.21)"/><use xlink:href="#nyFir" transform="translate(554.4 203.2) scale(0.47)"/><use xlink:href="#nyFir" transform="translate(568.5 203.6) scale(0.43)"/><use xlink:href="#nyFir" transform="translate(578.5 203.5) scale(0.20)"/><use xlink:href="#nyFir" transform="translate(587.4 203.1) scale(0.43)"/><use xlink:href="#nyFir" transform="translate(600 202.1) scale(0.29)"/><use xlink:href="#nyFir" transform="translate(610.8 200.8) scale(0.20)"/><use xlink:href="#nyFir" transform="translate(624.3 198.9) scale(0.28)"/><use xlink:href="#nyFir" transform="translate(635.5 196.9) scale(0.38)"/><use xlink:href="#nyFir" transform="translate(645.2 195) scale(0.38)"/><use xlink:href="#nyFir" transform="translate(659.8 192) scale(0.35)"/><use xlink:href="#nyFir" transform="translate(668.2 190.2) scale(0.35)"/><use xlink:href="#nyFir" transform="translate(680.2 187.5) scale(0.29)"/><use xlink:href="#nyFir" transform="translate(690.7 185.2) scale(0.26)"/><use xlink:href="#nyFir" transform="translate(703.6 182.5) scale(0.19)"/><use xlink:href="#nyFir" transform="translate(716 180) scale(0.25)"/><use xlink:href="#nyFir" transform="translate(726.2 178.2) scale(0.19)"/><use xlink:href="#nyFir" transform="translate(737 176.4) scale(0.34)"/><use xlink:href="#nyFir" transform="translate(746.2 175.1) scale(0.21)"/><use xlink:href="#nyFir" transform="translate(753.9 174.1) scale(0.48)"/><use xlink:href="#nyFir" transform="translate(764.6 173.1) scale(0.48)"/><use xlink:href="#nyFir" transform="translate(775.8 172.2) scale(0.40)"/><use xlink:href="#nyFir" transform="translate(786.1 171.7) scale(0.48)"/><use xlink:href="#nyFir" transform="translate(800.1 171.5) scale(0.47)"/><use xlink:href="#nyFir" transform="translate(808.4 171.5) scale(0.41)"/><use xlink:href="#nyFir" transform="translate(816.9 171.8) scale(0.33)"/><use xlink:href="#nyFir" transform="translate(826.1 172.2) scale(0.43)"/><use xlink:href="#nyFir" transform="translate(840.2 173.1) scale(0.36)"/><use xlink:href="#nyFir" transform="translate(853.9 174.3) scale(0.22)"/><use xlink:href="#nyFir" transform="translate(868.6 175.7) scale(0.36)"/><use xlink:href="#nyFir" transform="translate(882 177.2) scale(0.42)"/><use xlink:href="#nyFir" transform="translate(896.5 178.8) scale(0.47)"/><use xlink:href="#nyFir" transform="translate(904.8 179.7) scale(0.49)"/><use xlink:href="#nyFir" transform="translate(913.5 180.5) scale(0.48)"/><use xlink:href="#nyFir" transform="translate(927.7 181.8) scale(0.47)"/><use xlink:href="#nyFir" transform="translate(940.1 182.7) scale(0.23)"/><use xlink:href="#nyFir" transform="translate(950 183.3) scale(0.23)"/><use xlink:href="#nyFir" transform="translate(960.6 183.7) scale(0.38)"/><use xlink:href="#nyFir" transform="translate(969.8 184) scale(0.46)"/><use xlink:href="#nyFir" transform="translate(982.8 184) scale(0.29)"/><use xlink:href="#nyFir" transform="translate(992.1 183.9) scale(0.35)"/><use xlink:href="#nyFir" transform="translate(1005 183.4) scale(0.41)"/><use xlink:href="#nyFir" transform="translate(1017.7 182.7) scale(0.47)"/><use xlink:href="#nyFir" transform="translate(1026.1 182.1) scale(0.23)"/><use xlink:href="#nyFir" transform="translate(1036 181.3) scale(0.43)"/><use xlink:href="#nyFir" transform="translate(1044.8 180.5) scale(0.35)"/><use xlink:href="#nyFir" transform="translate(1056.9 179.3) scale(0.40)"/><use xlink:href="#nyFir" transform="translate(1066 178.4) scale(0.39)"/><use xlink:href="#nyFir" transform="translate(1076.6 177.3) scale(0.31)"/><use xlink:href="#nyFir" transform="translate(1089.8 176) scale(0.19)"/><use xlink:href="#nyFir" transform="translate(1098.4 175.2) scale(0.32)"/><use xlink:href="#nyFir" transform="translate(1109.1 174.3) scale(0.22)"/><use xlink:href="#nyFir" transform="translate(1121.7 173.4) scale(0.19)"/><use xlink:href="#nyFir" transform="translate(1131.8 172.9) scale(0.37)"/><use xlink:href="#nyFir" transform="translate(1140.9 172.7) scale(0.42)"/><use xlink:href="#nyFir" transform="translate(1151.4 172.6) scale(0.28)"/><use xlink:href="#nyFir" transform="translate(1160.6 172.7) scale(0.34)"/><use xlink:href="#nyFir" transform="translate(1170.3 173) scale(0.22)"/><use xlink:href="#nyFir" transform="translate(1179.4 173.5) scale(0.49)"/><use xlink:href="#nyFir" transform="translate(1187.7 174.2) scale(0.27)"/><use xlink:href="#nyFir" transform="translate(1201.8 175.6) scale(0.36)"/><use xlink:href="#nyFir" transform="translate(1214.9 177.3) scale(0.50)"/><use xlink:href="#nyFir" transform="translate(1225.7 179) scale(0.34)"/><use xlink:href="#nyFir" transform="translate(1239.8 181.6) scale(0.28)"/></g><g fill="#153e62"><use xlink:href="#nyFir" transform="translate(3 208.6) scale(0.61)"/><use xlink:href="#nyFir" transform="translate(15.9 211.1) scale(0.34)"/><use xlink:href="#nyFir" transform="translate(30.1 213.4) scale(0.71)"/><use xlink:href="#nyFir" transform="translate(41.6 215) scale(0.79)"/><use xlink:href="#nyFir" transform="translate(61.1 216.8) scale(0.54)"/><use xlink:href="#nyFir" transform="translate(81.1 217.4) scale(0.58)"/><use xlink:href="#nyFir" transform="translate(99.9 216.7) scale(0.48)"/><use xlink:href="#nyFir" transform="translate(121.2 214.4) scale(0.48)"/><use xlink:href="#nyFir" transform="translate(137.8 211.5) scale(0.44)"/><use xlink:href="#nyFir" transform="translate(159.2 206.7) scale(0.65)"/><use xlink:href="#nyFir" transform="translate(180.5 200.9) scale(0.71)"/><use xlink:href="#nyFir" transform="translate(192.5 197.3) scale(0.59)"/><use xlink:href="#nyFir" transform="translate(212.1 191.3) scale(0.48)"/><use xlink:href="#nyFir" transform="translate(232 185.4) scale(0.71)"/><use xlink:href="#nyFir" transform="translate(248.6 180.8) scale(0.43)"/><use xlink:href="#nyFir" transform="translate(267.6 176.3) scale(0.78)"/><use xlink:href="#nyFir" transform="translate(286.6 172.9) scale(0.75)"/><use xlink:href="#nyFir" transform="translate(299 171.3) scale(0.77)"/><use xlink:href="#nyFir" transform="translate(316.4 170.1) scale(0.66)"/><use xlink:href="#nyFir" transform="translate(328.2 170) scale(0.37)"/><use xlink:href="#nyFir" transform="translate(344.8 170.8) scale(0.39)"/><use xlink:href="#nyFir" transform="translate(360.5 172.6) scale(0.50)"/><use xlink:href="#nyFir" transform="translate(373.7 174.7) scale(0.60)"/><use xlink:href="#nyFir" transform="translate(395.1 179.4) scale(0.61)"/><use xlink:href="#nyFir" transform="translate(415.4 184.8) scale(0.54)"/><use xlink:href="#nyFir" transform="translate(427.4 188.4) scale(0.33)"/><use xlink:href="#nyFir" transform="translate(441.2 192.6) scale(0.71)"/><use xlink:href="#nyFir" transform="translate(458.7 197.9) scale(0.74)"/><use xlink:href="#nyFir" transform="translate(470.3 201.4) scale(0.30)"/><use xlink:href="#nyFir" transform="translate(488.9 206.5) scale(0.59)"/><use xlink:href="#nyFir" transform="translate(501 209.4) scale(0.51)"/><use xlink:href="#nyFir" transform="translate(512.5 211.9) scale(0.68)"/><use xlink:href="#nyFir" transform="translate(531.3 215) scale(0.49)"/><use xlink:href="#nyFir" transform="translate(550.9 217) scale(0.62)"/><use xlink:href="#nyFir" transform="translate(563.4 217.6) scale(0.45)"/><use xlink:href="#nyFir" transform="translate(578 217.5) scale(0.50)"/><use xlink:href="#nyFir" transform="translate(592.4 216.8) scale(0.62)"/><use xlink:href="#nyFir" transform="translate(609.1 215.1) scale(0.45)"/><use xlink:href="#nyFir" transform="translate(624.5 212.8) scale(0.57)"/><use xlink:href="#nyFir" transform="translate(645.4 209) scale(0.63)"/><use xlink:href="#nyFir" transform="translate(657.9 206.4) scale(0.40)"/><use xlink:href="#nyFir" transform="translate(674.2 202.8) scale(0.43)"/><use xlink:href="#nyFir" transform="translate(695.3 198.2) scale(0.63)"/><use xlink:href="#nyFir" transform="translate(710.1 195.2) scale(0.34)"/><use xlink:href="#nyFir" transform="translate(723.4 192.7) scale(0.31)"/><use xlink:href="#nyFir" transform="translate(736.8 190.4) scale(0.53)"/><use xlink:href="#nyFir" transform="translate(756.5 187.9) scale(0.67)"/><use xlink:href="#nyFir" transform="translate(777.3 186.1) scale(0.53)"/><use xlink:href="#nyFir" transform="translate(793 185.5) scale(0.47)"/><use xlink:href="#nyFir" transform="translate(808.7 185.5) scale(0.73)"/><use xlink:href="#nyFir" transform="translate(822 186) scale(0.52)"/><use xlink:href="#nyFir" transform="translate(837.7 186.9) scale(0.65)"/><use xlink:href="#nyFir" transform="translate(853.4 188.2) scale(0.66)"/><use xlink:href="#nyFir" transform="translate(865.5 189.4) scale(0.53)"/><use xlink:href="#nyFir" transform="translate(880.3 191) scale(0.40)"/><use xlink:href="#nyFir" transform="translate(898.1 192.9) scale(0.71)"/><use xlink:href="#nyFir" transform="translate(910 194.2) scale(0.30)"/><use xlink:href="#nyFir" transform="translate(929.6 196) scale(0.39)"/><use xlink:href="#nyFir" transform="translate(948.2 197.2) scale(0.72)"/><use xlink:href="#nyFir" transform="translate(969.6 198) scale(0.63)"/><use xlink:href="#nyFir" transform="translate(988.9 197.9) scale(0.36)"/><use xlink:href="#nyFir" transform="translate(1008.3 197.2) scale(0.54)"/><use xlink:href="#nyFir" transform="translate(1027.4 196) scale(0.62)"/><use xlink:href="#nyFir" transform="translate(1039.2 195) scale(0.70)"/><use xlink:href="#nyFir" transform="translate(1054 193.6) scale(0.59)"/><use xlink:href="#nyFir" transform="translate(1072.6 191.7) scale(0.36)"/><use xlink:href="#nyFir" transform="translate(1089.7 190) scale(0.58)"/><use xlink:href="#nyFir" transform="translate(1108.4 188.3) scale(0.48)"/><use xlink:href="#nyFir" transform="translate(1123.2 187.4) scale(0.57)"/><use xlink:href="#nyFir" transform="translate(1137 186.8) scale(0.55)"/><use xlink:href="#nyFir" transform="translate(1158.2 186.6) scale(0.72)"/><use xlink:href="#nyFir" transform="translate(1178.1 187.4) scale(0.59)"/><use xlink:href="#nyFir" transform="translate(1194 188.7) scale(0.61)"/><use xlink:href="#nyFir" transform="translate(1207.9 190.4) scale(0.67)"/><use xlink:href="#nyFir" transform="translate(1227.6 193.4) scale(0.79)"/></g><g fill="#102e51"><use xlink:href="#nyFir" transform="translate(3 221.6) scale(0.81)"/><use xlink:href="#nyFir" transform="translate(26.8 225.9) scale(0.63)"/><use xlink:href="#nyFir" transform="translate(55.6 229.4) scale(0.97)"/><use xlink:href="#nyFir" transform="translate(76.7 230.4) scale(0.94)"/><use xlink:href="#nyFir" transform="translate(93.1 230.1) scale(0.96)"/><use xlink:href="#nyFir" transform="translate(122.4 227.2) scale(0.88)"/><use xlink:href="#nyFir" transform="translate(147.9 222.4) scale(0.80)"/><use xlink:href="#nyFir" transform="translate(169.3 217) scale(0.85)"/><use xlink:href="#nyFir" transform="translate(188.2 211.6) scale(0.45)"/><use xlink:href="#nyFir" transform="translate(208.2 205.5) scale(0.45)"/><use xlink:href="#nyFir" transform="translate(225.2 200.4) scale(0.84)"/><use xlink:href="#nyFir" transform="translate(254.4 192.3) scale(0.50)"/><use xlink:href="#nyFir" transform="translate(276 187.7) scale(0.91)"/><use xlink:href="#nyFir" transform="translate(294.6 184.8) scale(0.48)"/><use xlink:href="#nyFir" transform="translate(320.4 183) scale(0.87)"/><use xlink:href="#nyFir" transform="translate(340.3 183.5) scale(0.98)"/><use xlink:href="#nyFir" transform="translate(365.3 186.3) scale(0.53)"/><use xlink:href="#nyFir" transform="translate(381.2 189.2) scale(0.69)"/><use xlink:href="#nyFir" transform="translate(404 194.7) scale(0.81)"/><use xlink:href="#nyFir" transform="translate(430.7 202.4) scale(0.75)"/><use xlink:href="#nyFir" transform="translate(454.6 209.7) scale(0.73)"/><use xlink:href="#nyFir" transform="translate(483 217.9) scale(0.77)"/><use xlink:href="#nyFir" transform="translate(508.1 224) scale(0.51)"/><use xlink:href="#nyFir" transform="translate(537.1 228.7) scale(0.70)"/><use xlink:href="#nyFir" transform="translate(566.6 230.6) scale(0.78)"/><use xlink:href="#nyFir" transform="translate(590.7 229.9) scale(0.99)"/><use xlink:href="#nyFir" transform="translate(613.8 227.4) scale(0.57)"/><use xlink:href="#nyFir" transform="translate(640.9 222.9) scale(0.67)"/><use xlink:href="#nyFir" transform="translate(659.8 219) scale(0.72)"/><use xlink:href="#nyFir" transform="translate(683.7 213.7) scale(0.61)"/><use xlink:href="#nyFir" transform="translate(702.8 209.6) scale(0.44)"/><use xlink:href="#nyFir" transform="translate(722.4 205.8) scale(0.89)"/><use xlink:href="#nyFir" transform="translate(740.7 202.9) scale(0.90)"/><use xlink:href="#nyFir" transform="translate(762.3 200.3) scale(0.56)"/><use xlink:href="#nyFir" transform="translate(784.2 198.8) scale(0.58)"/><use xlink:href="#nyFir" transform="translate(810.4 198.6) scale(0.62)"/><use xlink:href="#nyFir" transform="translate(830.2 199.4) scale(0.47)"/><use xlink:href="#nyFir" transform="translate(859 201.8) scale(0.41)"/><use xlink:href="#nyFir" transform="translate(880.2 204) scale(0.73)"/><use xlink:href="#nyFir" transform="translate(907.1 206.9) scale(0.71)"/><use xlink:href="#nyFir" transform="translate(936.1 209.5) scale(0.77)"/><use xlink:href="#nyFir" transform="translate(961.3 210.8) scale(0.57)"/><use xlink:href="#nyFir" transform="translate(984.4 211) scale(0.65)"/><use xlink:href="#nyFir" transform="translate(1007.3 210.3) scale(0.99)"/><use xlink:href="#nyFir" transform="translate(1035.1 208.4) scale(0.89)"/><use xlink:href="#nyFir" transform="translate(1064.3 205.5) scale(0.94)"/><use xlink:href="#nyFir" transform="translate(1080.3 203.9) scale(0.80)"/><use xlink:href="#nyFir" transform="translate(1106.4 201.5) scale(0.87)"/><use xlink:href="#nyFir" transform="translate(1127.1 200.2) scale(0.94)"/><use xlink:href="#nyFir" transform="translate(1145.6 199.6) scale(0.65)"/><use xlink:href="#nyFir" transform="translate(1174.7 200.2) scale(0.73)"/><use xlink:href="#nyFir" transform="translate(1202.1 202.6) scale(0.89)"/><use xlink:href="#nyFir" transform="translate(1226.7 206.2) scale(0.79)"/></g><path d="M0 193C237 184 307 218 577 202S760 190 940 186S1038 198 1200 161V277H0Z" fill="url(#nyBank)" opacity="1"/><path d="M0 235Q630 140 786 211T1200 197V260H0Z" fill="#9ec9ec" opacity="1"/><g fill="#194069"><use xlink:href="#nyFrost" transform="translate(310 195) scale(1.25)"/><use xlink:href="#nyFrost" transform="translate(391 213) scale(1.04)"/><use xlink:href="#nyFrost" transform="translate(428 210) scale(0.62)"/><use xlink:href="#nyFrost" transform="translate(659 193) scale(0.8)"/><use xlink:href="#nyFrost" transform="translate(703 194) scale(0.49)"/><use xlink:href="#nyFrost" transform="translate(792 204) scale(0.68)"/><use xlink:href="#nyFrost" transform="translate(820 200) scale(1.12)"/><use xlink:href="#nyFrost" transform="translate(851 202) scale(0.9)"/><use xlink:href="#nyFrost" transform="translate(1181 193) scale(1.35)"/><use xlink:href="#nyFrost" transform="translate(1202 207) scale(1.9)"/></g><path d="M0 201C363 184 533 248 856 202Q980 180 1200 196V260H0Z" fill="url(#nyBank)" opacity="1"/><g transform="translate(883 115)">
@@ -706,6 +793,7 @@ window.watch51=setTimeout(()=>{const e=document.getElementById("boot51");if(!e.h
 </section>
 <div id="error" role="alert"></div>
 <main><div class="notice">Открываем ежедневник…</div></main>
+<div id="dock7" hidden><nav aria-label="Разделы" hidden><button data-p="6" class="on" aria-current="page">Главная</button><button data-p="0" >Задачи</button><button data-p="1" >Жалобы</button><button data-p="7" >Журнал</button><button data-p="8" >Доклад</button><button hidden data-p="2" >История</button><button hidden data-p="3" >Аналитика</button><button hidden data-p="4" >Настройки</button></nav><button class="primary" type="button" aria-label="Добавить" id="fab7" onclick="plus7()"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div>
 <dialog aria-labelledby="modalTitle"><form></form></dialog>
 </div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -779,7 +867,7 @@ function focusPanel6(){
  if(!previous||previous.text.startsWith(draft62))
  list.push(row6("Доклад за прошлую неделю",previous?"Продолжить черновик":"Подготовить к защите в понедельник","chosen5=weekId5(lastWeek62());jump5(8)","›","cyan"));
  if(m.sheetLost||m.forumLost||now-(s.state6?.poll||0)>5*MIN)list.push(row6("Проверить связь",[m.sheetLost?"Таблицы":"",m.forumLost?"Форум":"",now-(s.state6?.poll||0)>5*MIN?"Telegram":""] .filter(Boolean).join(" · "),"health6()","!","pink"));
- return '<article class="section6 pulse6" id="focusPanel6"><div class="top6"><div><small>ПУЛЬТ КУРАТОРА　/　6.2</small><h2>Центр внимания</h2></div>'+btn("Правила","rules6()","tiny6")+'</div>'+
+ return '<article class="section6 pulse6" id="focusPanel6"><div class="top6"><div><small>ПУЛЬТ КУРАТОРА　/　7.0</small><h2>Центр внимания</h2></div>'+btn("Правила","rules6()","tiny6")+'</div>'+
  (list.join("")||'<p class="clear6">✓ Сейчас всё под контролем</p>')+
  '<div class="tools6">'+btn("Состав","people6()","","home5")+btn("Меры","measures6()","","cases")+btn("Повторы","groups6()","","bars")+'</div></article>'
 }
@@ -814,7 +902,7 @@ function health6(){
 }
 async function refresh6(){dialog.close();await api();if(!dialog.open&&!$("#error").textContent)health6()}
 function panel6(){
- return !s.release6?"":'<article class="section6">'+cap("Управление · 6.2","settings")+row6("Состояние системы","Сервер, Telegram, форум и таблицы","health6()")+row6("Правила контроля","Периоды, пороги и оповещения","rules6()")+row6("Копии и экспорт","JSON, Excel и архив отчётов","backups6()")+row6("Корзина","Наблюдения и меры · 30 дней","trash6()",s.trash6?.length||0)+'</article>'
+ return !s.release6?"":'<article class="section6">'+cap("Управление · 7.0","settings")+row6("Состояние системы","Сервер, Telegram, форум и таблицы","health6()")+row6("Правила контроля","Периоды, пороги и оповещения","rules6()")+row6("Копии и экспорт","JSON, Excel и архив отчётов","backups6()")+row6("Корзина","Наблюдения и меры · 30 дней","trash6()",s.trash6?.length||0)+'</article>'
 }
 function groups6(){
  const cfg=cfg6(),m=focus6(s,Date.now());
@@ -852,7 +940,7 @@ function measure6(id){
  '<label>Категория нарушения<input name="reason" type="text" list="labels6" maxlength="90" value="'+esc(old?.reason||"")+'" placeholder="Выбери или введи свою" required autocomplete="off"></label><datalist id="labels6">'+reasons.map(r=>'<option value="'+esc(r)+'"></option>').join("")+'</datalist>'+
  '<div class="hints6">'+reasons6.map((r,i)=>btn(esc(r),"form.elements.reason.value=reasons6["+i+"]")).join("")+'</div>'+
  pick("Новая запись","kind",types6,0)+
- '<label>Дата и время · '+zoneName(z())+'<input type="datetime-local" name="when" required value="'+local(t)+'"></label>'+
+ stamp7("when","Дата и время · "+zoneName(z()),t)+
  '<label>Личный комментарий<textarea name="note" rows="3" maxlength="1600" placeholder="Что обсудили, о чём договорились"></textarea></label><p class="hint">Итогом считается последняя сохранённая запись по этому решению. Комментарий остаётся личным.</p>'+
  (hist.length?'<details><summary>История · '+hist.length+'</summary>'+hist.map(a=>actionCard6(a,map)).join("")+'</details>':""),
  p=>{
@@ -935,8 +1023,6 @@ function trash6(){
  modal("Корзина",'<p class="hint">Храним записи 30 дней. Восстановление вернёт запись в историю с исходной датой.</p>'+
  (a.map((t,i)=>{const n=t.entry;return '<article class="item6"><small>До '+date(t.at+30*DAY)+'</small><h3>'+esc(n.nick||kinds5[n.kind]||"Запись")+'</h3><p>'+esc(n.body||n.reason+" · "+types6[n.kind])+'</p>'+btn6("Восстановить","api(\'undo6\',{id:s.trash6["+i+"].id})")+'</article>'}).join("")||"<p>Корзина пуста.</p>"))
 }
-
-
 
 function workbook6(){
  const utf=t=>new TextEncoder().encode(t),u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)];
@@ -1071,7 +1157,7 @@ function reveal51(skip=false){
 }
 function glide51(from,to){
  cancelGlide51?.();
- if(!motion51()||!from||from===to||!to.animate)return;
+ if(!from?.offsetWidth||!to?.offsetWidth||!motion51()||!from||from===to||!to.animate)return;
  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
  if(!b.width||!b.height)return;
  const nav=$("nav"),pill=document.createElement("i"),look=getComputedStyle(to);
@@ -1168,7 +1254,7 @@ function task(t){
 }
 function move(id){
  const t=s.tasks[id-1],soon=t.due+Math.max(1,Math.floor((Date.now()-t.due)/DAY)+1)*DAY;
- modal("Перенести задачу",'<p>'+esc(t.title)+'</p><label>Новый срок · '+zoneName(z())+'<input type="datetime-local" required name="due" value="'+local(soon)+'"></label><p class="hint">Время начала сдвинется вместе со сроком. Записи о прежних просрочках останутся в истории.</p>',a=>{
+ modal("Перенести задачу",'<p>'+esc(t.title)+'</p>'+stamp7("due","Новый срок · "+zoneName(z()),soon)+'<p class="hint">Время начала сдвинется вместе со сроком. Записи о прежних просрочках останутся в истории.</p>',a=>{
  const due=parse(a.due);
  if(!(due>Math.max(t.due,Date.now())))return $("#warn").textContent="Выбери время позже текущего срока и текущего момента.";
  api("postpone",{id,before:t.due,due})
@@ -1176,11 +1262,11 @@ function move(id){
 }
 function prefsView(){
  const p=s.prefs;
- return '<article class="settings">'+cap("Сводки и напоминания","clock")+'<p>План · '+(p.morning||"выключен")+'<br>Итоги · '+(p.evening||"выключены")+'<br>'+zoneName(z())+'</p><p class="hint">Горящие — критические, просроченные и те, до срока которых осталось не больше '+p.hot/60+' ч. Новые задачи · '+alarms[p.alarm].toLowerCase()+'.</p>'+btn("Настроить","settings()","primary wide")+winterOptions()+'</article><article>'+cap("В чате с ботом","edit")+'<p>Напиши задачу и срок одним сообщением.</p><div class="example">Завтра в 15:00 проверить отчёт</div><div class="example">Срочно через 20 минут зайти на форум</div><p class="hint">Время в сообщении — крайний срок. Без даты бот выберет ближайшее такое время. Для повтора открой задачу и нажми «Изменить».</p><p>/plan · план на сегодня<br>/report · личные итоги за день<br>/test · проверить уведомления</p><p class="hint">Ответ может занять 1–2 минуты. Готовый отчёт для отправки находится в «Аналитике».</p></article>'
+ return '<article class="settings">'+cap("Сводки и напоминания","clock")+'<p>План · '+(p.morning||"выключен")+'<br>Итоги · '+(p.evening||"выключены")+'<br>'+zoneName(z())+'</p><p class="hint">Горящие — критические, просроченные и те, до срока которых осталось не больше '+p.hot/60+' ч. Новые задачи · '+alarms[p.alarm].toLowerCase()+'.</p>'+btn("Настроить","settings()","primary wide")+winterOptions()+'</article><article>'+cap("В чате с ботом","edit")+'<p>Напиши задачу и срок одним сообщением.</p><div class="example">Завтра в 15:00 проверить отчёт</div><div class="example">Срочно через 20 минут зайти на форум</div><p class="hint">Время в сообщении — крайний срок. Без даты бот выберет ближайшее такое время. Для повтора открой задачу и нажми «Изменить».</p><p>/plan · план на сегодня<br>/report · личные итоги за день<br>/test · проверить уведомления</p><p class="hint">Ответ может занять 1–2 минуты. Недельный доклад для защиты находится в разделе «Доклад».</p></article>'
 }
 function settings(){
  const p=s.prefs, zones=Object.fromEntries(Array.from({length:105},(_,i)=>{const m=(i-48)*15;return [m,zoneName(m)]}));
- const field=(k,l)=>'<label>'+l+'<input type="time" name="'+k+'" value="'+p[k]+'"></label>'+btn("Выключить","form.elements."+k+".value=''","close");
+ const field=(k,l)=>stamp7(k,l,p[k]||"",true);
  modal("Настройки",field("morning","Утренний план")+field("evening","Вечерние итоги")+'<p class="hint">Чтобы включить сводку, укажи время.</p>'+pick("Часовой пояс · фиксированное смещение","zone",zones,p.zone)+pick("Включать в горящие за","hot",{60:"1 час",120:"2 часа",240:"4 часа",1440:"Сутки"},p.hot)+pick("Напоминания для новых задач","alarm",alarms,p.alarm),a=>api("prefs",{...a,hot:+a.hot,alarm:+a.alarm,zone:+a.zone}))
 }
 function threeStatuses(next){
@@ -1203,9 +1289,9 @@ function savedDate(c,value){
 }
 function resolveCase(id){
  const c=s.cases[id-1];
- modal("Внести решение","<p>"+esc(c.nick)+" · "+esc(c.body.slice(0,160))+"</p>"+reviewHint(c)+pick("Решение","status",Object.fromEntries(s.statuses.slice(1).map(v=>[v,v])),"")+'<label>Когда принято<input type="datetime-local" required name="decision" value="'+local(c.reviewDate||Date.now())+'"></label>',a=>{
- if(savedDate(c,a.decision)<c.filed)return $("#warn").textContent="Решение раньше даты подачи.";
- api("cases",{...c,expected51:expected51("cases",c),status:a.status,decision:savedDate(c,a.decision)})
+ modal("Внести решение","<p>"+esc(c.nick)+" · "+esc(c.body.slice(0,160))+"</p>"+reviewHint(c)+pick("Решение","status",Object.fromEntries(s.statuses.slice(1).map(v=>[v,v])),"")+stamp7("decision","Когда принято · "+zoneName(z()),c.reviewDate||Date.now())+hint7(),a=>{
+ if(exact7(c,a.decision)<c.filed)return $("#warn").textContent="Решение раньше даты подачи.";
+ api("cases",{...c,expected51:expected51("cases",c),status:a.status,decision:exact7(c,a.decision)})
  })
 }
 
@@ -1290,28 +1376,32 @@ const shapes={talk611:'<path d="M20 10a7 7 0 0 1-7 7H8l-5 4 1.4-6.2A7 7 0 0 1 10
  link:'<path d="M8 16 20 4 M12 4h8v8 M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>'
 }
 function icon(name,sz=19){return '<svg aria-hidden="true" width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+shapes[name]+'</svg>'}
-const winterKey="oskarDiary.season", snowKey="oskarDiary.snow";
-let winter=true,snow=true;
+const winterKey="oskarDiary.season",snowKey="oskarDiary.snow";
+const seasons7={auto:"По календарю",original:"Классика",winter:"Новогоднее",spring:"Весна",summer:"Лето",autumn:"Осень"};
+let winter=true,snow=true,style7="auto";
 try{
- winter=localStorage.getItem(winterKey)!=="original";
- snow=localStorage.getItem(snowKey)!=="off";
+ const v=localStorage.getItem(winterKey);if(Object.hasOwn(seasons7,v))style7=v;
+ snow=localStorage.getItem(snowKey)!=="off"
 }catch{}
 function winterLook(){
  const root=document.documentElement;
- root.dataset.season=winter?"winter":"original";
- root.dataset.snow=snow?"on":"off";
+ const m=+local(Date.now()).slice(5,7);
+ const season=style7==="auto"?["winter","spring","summer","autumn"][Math.floor((m%12)/3)]:style7;
+ winter=season==="winter";
+ root.dataset.season=season;root.dataset.snow=winter&&snow?"on":"off";
+ root.dataset.holiday=style7==="winter"||m===12||m===1?"yes":"no"
 }
 winterLook();
 function switchSeason(enable,flakes=snow){
- winter=enable;snow=flakes;
- try{localStorage.setItem(winterKey,winter?"winter":"original");localStorage.setItem(snowKey,snow?"on":"off")}catch{}
- winterLook();paint();render();
+ style7=typeof enable==="string"?enable:enable?"winter":"original";snow=flakes;
+ try{localStorage.setItem(winterKey,style7);localStorage.setItem(snowKey,snow?"on":"off")}catch{}
+ winterLook();paint();render()
 }
 function winterOptions(){
- return '<div class="nyOptions">'+cap("Оформление","snowstar")+'<div class="switch">'+
- '<button type="button" class="'+(winter?'selected':'')+'" aria-pressed="'+winter+'" onclick="switchSeason(true)">Новогоднее</button>'+
- '<button type="button" class="'+(winter?'':'selected')+'" aria-pressed="'+(!winter)+'" onclick="switchSeason(false)">Обычное</button></div>'+
- (winter?'<label class="opt"><input type="checkbox" '+(snow?'checked':'')+' onchange="switchSeason(true,this.checked)">Снегопад по всему экрану</label>':'')+
+ return '<div class="nyOptions">'+cap("Оформление","snowstar")+pick("Стиль","look7",seasons7,style7,"switchSeason(this.value)")+
+ (winter?'<label class="opt"><input type="checkbox" '+(snow?'checked':'')+' onchange="switchSeason(style7,this.checked)">Снегопад по всему экрану</label>':'')+
+ btn6("Настроить главную","arrange7()")+
+
  '<label class="opt"><input type="checkbox" '+(document.documentElement.dataset.motion!=="off"?"checked":"")+' onchange="motionChoice51(this.checked)">Анимации и переходы</label>'+
  '<p class="hint">Выбор сохраняется на этом устройстве.'+(matchMedia("(prefers-reduced-motion: reduce)").matches?' Анимация отключена в настройках устройства.':'')+'</p></div>'
 }
@@ -1406,6 +1496,176 @@ paint();try{tg?.ready()}catch{}
  for(const event of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(event,changed);
  changed();
 })();
+// 7.0 · Навигация и локальный поиск
+Object.assign(shapes,{
+ search7:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+ menu7:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ tune7:'<path d="M3 8h7m4 0h7M3 16h3m4 0h11"/><circle cx="12" cy="8" r="2"/><circle cx="8" cy="16" r="2"/>',
+ arrow7:'<path d="m9 6 6 6-6 6"/>'
+});
+function plus7(){
+ modal("Добавить",'<div class="gridAdd7">'+
+ [["Задача","tasks","quick5(0)"],["Жалоба","cases","quick5(1)"],["Наблюдение","edit","note5()"],["Беседа","talk611","talk611()"]].map(([l,sym,fn])=>btn(l,"dialog.close();"+fn,"",sym)).join("")+'</div>')
+}
+function more7(){
+ const a=[["Аналитика","bars","go6(3)"],["История задач","history","go6(2)"],["Состав","tasks","people6()"],["Настройки","settings","go6(4)"],["Карточки главной","tune7","arrange7()"]];
+ modal("Разделы",'<div class="more7">'+a.map(([name,sym,fn])=>btn(name+icon("arrow7"),fn,"wide",sym)).join("")+'</div>')
+}
+let matches7=[];
+function openMatch7(i){
+ const item=matches7[i];if(!item)return;
+ dialog.close();item.run()
+}
+function entries7(){
+ const a=[],add=(kind,title,sub,extra,run,at=0)=>a.push({kind,title,sub,run,at,key:key6([kind,title,sub,extra].join(" ")).replaceAll("ё","е")});
+ const nicknames=new Map(),index=n=>{if(key6(n)&&!nicknames.has(key6(n)))nicknames.set(key6(n),n)};
+ const r=roster5();
+ for(const n of [...r.admins||[],...r.support||[],...(r.cards61||[]).map(x=>x.nick),...(s.profiles6||[]).map(x=>x.nick)])index(n);
+ s.tasks.forEach(t=>add("Задача",t.title,(t.done?"Готово · ":"Срок · ")+date(t.done||t.due),priority[t.priority??1],()=>t.done?modal("Задача выполнена","<p>"+esc(t.title)+"</p>"+meta("Срок",t.due)+meta("Выполнена",t.done)):recentTask611(t.id),t.done||t.start));
+ s.cases.forEach(c=>{index(c.nick);add("Жалоба",c.nick+" · "+c.status,day(c.filed)+" · "+c.body.slice(0,95),[c.body,c.link,c.decision?day(c.decision):""].join(" "),()=>{jump5(1);edit(c.id)},c.decision||c.filed)});
+ allNotes().forEach((n,i)=>{index(n.nick);add("Журнал",kinds5[n.kind]+(n.nick?" · "+n.nick:""),day(n.when)+" · "+n.body.slice(0,95),n.body+" "+(n.link||""),()=>note5(i+1),n.when)});
+ (s.actions6||[]).forEach((x,i)=>{index(x.nick);add("Мера",x.nick+" · "+types6[x.kind],day(x.when)+" · "+x.reason,x.note,()=>openAction611(i),x.when)});
+ for(const n of nicknames.values()){
+  const p=profileData61(n);add("Состав",n,p.job||"Личное дело",[p.level,p.note,p.since].join(" "),()=>person6(n))
+ }
+ for(const w of s.weeks||[])add("Доклад",weekLabel5(parse(w.week)),status5(w),w.text,()=>{chosen5=w.week;jump5(8);if(read62(parse(w.week),w.text))editor62(3);else archive62()},w.updated);
+ for(const d of s.drafts68||[])add("Форум","Входящая №"+d.n,date(d.filed),d.n,()=>{jump5(1);window.openDraft51(d.n)},d.filed);
+ for(const h of s.history)add("Просрочка",h.title,date(h.due)+" · "+(h.reason||"Нет причины"),"",()=>modal("Просрочка","<p>"+esc(h.title)+"</p>"+meta("Срок",h.due)+reason(h)),h.due);
+ return a.sort((a,b)=>b.at-a.at)
+}
+function search7(){
+ if(!s||dialog.open)return;
+ modal("Поиск",'<input type="search" autocomplete="off" placeholder="Ник, слово, дата, номер темы…" id="searchBox7" aria-label="Поиск по ежедневнику"><div id="found7"></div>');
+ const input=$("#searchBox7"),entries=entries7();
+ function find(limit=24){
+  const q=key6(input.value).replaceAll("ё","е"),words=q.split("_").filter(Boolean);
+  matches7=words.length?entries.filter(x=>words.every(w=>x.key.includes(w))).sort((a,b)=>Number(key6(b.title)===q)-Number(key6(a.title)===q)):entries.filter(x=>x.at).slice(0,6);
+  $("#found7").innerHTML='<p class="hint" role="status">'+(words.length?"Найдено · "+matches7.length:matches7.length?"Недавние записи":"Поиск по задачам, жалобам, составу, журналу и докладам")+'</p>'+
+   matches7.slice(0,limit).map((x,i)=>row6(x.title,x.kind+" · "+x.sub,"openMatch7("+i+")")).join("")+
+   (matches7.length>limit?btn6("Показать ещё","document.querySelector('#searchBox7').more7()"):"");
+  input.more7=()=>find(limit+24)
+ }
+ input.oninput=()=>find();
+ input.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();if(input.value.trim()&&matches7.length)openMatch7(0)}};
+ find();input.focus()
+}
+document.addEventListener("keydown",e=>{
+ if(!s||dialog.open||e.altKey||e.isComposing)return;
+ if(((e.ctrlKey||e.metaKey)&&e.code==="KeyK")||(e.key==="/"&&!e.target.closest("input,textarea,select,[contenteditable]"))){e.preventDefault();search7()}
+});
+function chrome7(){
+ $("#dock7").hidden=false;
+ $("#search7").hidden=false;$("#more7").hidden=false;
+ $("#more7").classList.toggle("extra7",[2,3,4].includes(page));
+ $("#extra7").hidden=false;
+ for(const b of $("#extra7").querySelectorAll("[data-go]"))b.setAttribute("aria-pressed",String(Number(b.dataset.go)===page))
+}
+
+// 7.0 · Время в часовом поясе ежедневника
+const pad7=n=>String(n).padStart(2,"0");
+function hhmm7(value){
+ const t=String(value).trim();
+ let m=t.match(/^(\d{1,2})[:.,\sч](\d{1,2})$/i)||t.match(/^(\d{1,2})(\d{2})$/);
+ if(!m&&/^\d{1,2}$/.test(t))m=[t,t,"00"];
+ if(!m||Number(m[1])>23||Number(m[2])>59)return "";
+ return pad7(m[1])+":"+pad7(m[2])
+}
+function stamp7(key,label,t,timeOnly=false){
+ const v=timeOnly?t:local(t),dayValue=timeOnly?"":v.slice(0,10),time=timeOnly?v:v.slice(11,16);
+ const chip=(type,title,attr="")=>'<button type="button" data-do="'+type+'" '+attr+' onclick="pick7(this)">'+title+'</button>';
+ return '<fieldset class="stamp7" data-key="'+key+'"><legend>'+esc(label)+'</legend>'+
+ '<input type="hidden" name="'+key+'" value="'+esc(v)+'">'+
+ '<div class="inputs7">'+(timeOnly?"":'<input type="date" aria-label="'+esc(label)+' · день" required min="2010-01-01" max="2099-12-31" value="'+dayValue+'" oninput="sync7(this)">')+
+ '<input type="text" class="hour7" inputmode="numeric" spellcheck="false" autocomplete="off" maxlength="5" aria-label="'+esc(label)+' · время" placeholder="ЧЧ:ММ" '+(timeOnly?"":"required ")+'value="'+esc(time)+'" onfocus="this.select()" onmouseup="if(this.selectionStart===0&&this.selectionEnd===this.value.length)event.preventDefault()" oninput="sync7(this)" onblur="sync7(this,true)" onkeydown="clockKey7(event,this)">'+
+ chip("toggle",icon("clock",20),'aria-label="Выбрать часы и минуты" aria-expanded="false"')+'</div>'+
+ '<div class="chips7">'+(timeOnly?chip("clear","Выключить"):chip("today","Сегодня")+(key==="start"||key==="due"?chip("tomorrow","Завтра"):chip("yesterday","Вчера")))+chip("now","Сейчас")+chip("minus","−5 мин")+chip("plus","+5 мин")+'</div>'+
+ '<div class="dial7" hidden></div><small class="bad7" role="status"></small></fieldset>'
+}
+function sync7(input,finish=false){
+ const box=input.closest(".stamp7"),el=box.querySelector(".hour7"),d=box.querySelector('[type="date"]'),out=box.querySelector('[type="hidden"]');
+ if(box.disabled||out.disabled||out.readOnly)return true;
+ const t=hhmm7(el.value),ok=!!t||(!d&&!el.value.trim());
+ if(finish&&ok)el.value=t;
+ const hint=ok?"":"Введи время от 00:00 до 23:59, например 0935.";
+ el.setCustomValidity(hint);
+ box.querySelector(".bad7").textContent=finish?hint:"";
+ out.value=ok?(d?(d.value&&t?d.value+"T"+t:""):t):"";
+ return ok&&(!d||!!d.value)
+}
+function shift7(d,t,n){
+ const value=hhmm7(t);if(!value)return null;
+ const a=Number(value.slice(0,2))*60+Number(value.slice(3))+n;
+ const dt=d?weekId5(parse(d)+Math.floor(a/1440)*DAY):"";
+ const b=(a%1440+1440)%1440;
+ return [dt,pad7(Math.floor(b/60))+":"+pad7(b%60)]
+}
+function clockKey7(e,input){
+ if(e.key==="Enter"){e.preventDefault();if(sync7(input,true))input.blur();else input.reportValidity();return}
+ if(!["ArrowUp","ArrowDown"].includes(e.key))return;
+ e.preventDefault();const step=e.shiftKey?60:e.altKey?5:1;
+ shiftBox7(input.closest(".stamp7"),e.key==="ArrowUp"?step:-step)
+}
+function shiftBox7(box,n){
+ const el=box.querySelector(".hour7"),d=box.querySelector('[type="date"]');
+ if(d&&!d.value){d.reportValidity();return}
+ const a=shift7(d?.value||"",el.value||local(Date.now()).slice(-5),n);
+ if(!a){el.reportValidity();return}
+ if(d)d.value=a[0];el.value=a[1];sync7(el,true)
+}
+function drawClock7(box){
+ const panel=box.querySelector(".dial7"),el=box.querySelector(".hour7"),t=hhmm7(el.value)||local(Date.now()).slice(-5);
+ const group=(part,arr,n)=>'<small>'+part+'</small><div>'+arr.map(a=>'<button type="button" aria-pressed="'+(t.slice(n,n+2)===pad7(a))+'" data-do="'+(n?"min":"hr")+'" data-value="'+pad7(a)+'" onclick="pick7(this)">'+pad7(a)+'</button>').join("")+'</div>';
+ panel.innerHTML=group("Часы",Array.from({length:24},(_,i)=>i),0)+group("Минуты",Array.from({length:12},(_,i)=>i*5),3)+'<div class="fine7"><button type="button" data-do="less" onclick="pick7(this)">−1 мин</button><strong aria-live="polite">'+t+'</strong><button type="button" data-do="more" onclick="pick7(this)">+1 мин</button><button type="button" data-do="done" onclick="pick7(this)">Готово</button></div>'
+}
+function dial7(box,open){
+ const panel=box.querySelector(".dial7");panel.hidden=!open;
+ box.querySelector('[data-do="toggle"]').setAttribute("aria-expanded",String(open));
+ if(open)drawClock7(box)
+}
+function pick7(b){
+ const box=b.closest(".stamp7"),el=box.querySelector(".hour7"),d=box.querySelector('[type="date"]'),k=b.dataset.do;
+ if(box.disabled||el.readOnly)return;
+ const now=Date.now(),t=hhmm7(el.value)||local(now).slice(-5);
+ if(k==="toggle"){
+  const next=box.querySelector(".dial7").hidden;
+  for(const other of form.querySelectorAll(".stamp7"))if(other!==box)dial7(other,false);
+  dial7(box,next);if(next)box.querySelector(".dial7").scrollIntoView({block:"nearest"});return
+ }
+ if(k==="done"){dial7(box,false);return}
+ const delta=({plus:5,minus:-5,less:-1,more:1})[k];
+ if(delta)shiftBox7(box,delta);
+ if(k==="hr")el.value=b.dataset.value+t.slice(2);
+ if(k==="min")el.value=t.slice(0,3)+b.dataset.value;
+ if(k==="now"){if(d)d.value=weekId5(now);el.value=local(now).slice(-5)}
+ if(k==="clear")el.value="";
+ if(d&&["yesterday","today","tomorrow"].includes(k))d.value=weekId5(now+(k==="today"?0:k==="yesterday"?-DAY:DAY));
+ sync7(el,true);
+ if(k==="hr"||k==="min"||delta){if(!box.querySelector(".dial7").hidden)drawClock7(box)}
+ else dial7(box,false)
+}
+function imported7(input,t,locked){
+ const box=input.closest(".stamp7"),d=box.querySelector('[type="date"]'),el=box.querySelector(".hour7");
+ input.value=local(t);d.value=weekId5(t);el.value=local(t).slice(-5);
+ input.readOnly=d.readOnly=el.readOnly=locked;
+ if(locked){
+  box.querySelector(".chips7").hidden=true;box.querySelector('[data-do="toggle"]').hidden=true;
+  box.querySelector(".inputs7").classList.add("fixed7");
+  box.querySelector(".bad7").textContent="С форума · "+date(t)+":"+pad7(new Date(t).getUTCSeconds());
+  box.classList.add("locked7")
+ }
+}
+function exact7(c,value,origin){
+ const t=savedDate(c,value),start=origin??c.filed;
+ if(Number.isFinite(start)&&t<start&&local(start)===value)return start;
+ return t
+}
+form.addEventListener("submit",e=>{
+ for(const field of form.querySelectorAll(".stamp7")){
+  if(!sync7(field,true)){e.preventDefault();e.stopImmediatePropagation();field.querySelector(".hour7").reportValidity();return}
+ }
+},true);
+
+function hint7(){return '<div id="clockHint7">Введи 1435 или 14:35. Для выбора мышью нажми на часы. ↑ ↓ меняют минуты, Shift + ↑ ↓ меняют часы.</div>'}
 let completed=false
 $("#from").value=$("#to").value=local(Date.now()).slice(0,10)
 document.querySelectorAll("nav button").forEach((b)=>{const i=+b.dataset.p;
@@ -1417,7 +1677,7 @@ document.querySelectorAll("nav button").forEach((b)=>{const i=+b.dataset.p;
     e.classList.toggle("on",i===j)
     if(i===j)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current")
   })
-  render();glide51(origin51,b)
+  render();glide51(origin51,b);window.scrollTo?.(0,0)
  }
 })
 function filtered51(){
@@ -1671,6 +1931,40 @@ function forum5(){
  const box=$("#inbox5 details");
  if(box){box.open=true;box.scrollIntoView({block:"start"})}
 }
+const names7={counts:"Показатели дня",focus:"Центр внимания",due:"Сроки жалоб",chart:"Динамика за 7 дней",tasks:"Ближайшие задачи",week:"Итоги недели",notes:"Последние записи"};
+const keys7=Object.keys(names7),orderKey7="oskarDiary.home7";
+let order7=keys7.slice(),hide7=[];
+try{
+ const pref=JSON.parse(localStorage.getItem(orderKey7)||"null");
+ if(Array.isArray(pref?.order))order7=[...new Set([...pref.order.filter(k=>keys7.includes(k)),...keys7])];
+ if(Array.isArray(pref?.hide))hide7=pref.hide.filter(k=>keys7.includes(k)&&k!=="counts")
+}catch{}
+function arrange7(){
+ modal("Карточки главной",'<p class="hint">Стрелки меняют порядок. Галочка показывает карточку. Настройки сохраняются на этом устройстве.</p><div id="order7"></div>'+btn6("Вернуть исходный вид","change7(-1,0)")+btn6("Готово","dialog.close()","primary"));draw7()
+}
+function draw7(){
+ $("#order7").innerHTML=order7.map((k,i)=>'<div class="sort7"><label><input type="checkbox" '+(hide7.includes(k)?"":"checked ")+(k==="counts"?"disabled ":"")+'onchange="change7('+i+',0)">'+names7[k]+'</label>'+[-1,1].map(n=>'<button type="button" aria-label="'+names7[k]+(n<0?' выше':' ниже')+'" '+(order7[i+n]?'':'disabled')+' onclick="change7('+i+','+n+')">'+(n<0?'↑':'↓')+'</button>').join("")+'</div>').join("")
+}
+function change7(i,n){
+ if(i===-1){order7=keys7.slice();hide7=[]}
+ else if(n&&order7[i+n])[order7[i],order7[i+n]]=[order7[i+n],order7[i]];
+ else if(!n&&order7[i]!=="counts")hide7=hide7.includes(order7[i])?hide7.filter(k=>k!==order7[i]):[...hide7,order7[i]];
+ try{localStorage.setItem(orderKey7,JSON.stringify({order:order7,hide:hide7}))}catch{$("#warn").textContent="Не удалось сохранить раскладку на устройстве."}
+ draw7();render()
+}
+function mini7(now){
+ const days=Array.from({length:7},(_,i)=>{
+ const t=today()+(i-6)*DAY,m=metrics(t,Math.min(t+DAY,now+1));
+ return {t,nums:[m.filed.length,m.closed.length,m.done.length]}
+ });
+ const lines=["Поступило жалоб","Вынесено решений","Выполнено задач"];
+ return '<article class="mini7">'+cap("Последние 7 дней","bars")+
+ lines.map((name,i)=>{
+  const values=days.map(x=>x.nums[i]),max=Math.max(1,...values),color=["cyan","mint","gold"][i];
+  const points=values.map((n,j)=>(4+j*22)+","+(35-n/max*29)).join(" ");
+  return '<div class="spark7" style="--spark:var(--'+color+')"><span>'+name+'</span><b>'+values.reduce((a,b)=>a+b,0)+'</b><svg viewBox="0 0 140 40" role="img" aria-label="По дням · '+values.join(", ")+'"><polygon points="4,39 '+points+' 136,39" fill="currentColor" opacity=".12"/><polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'+values.map((v,j)=>'<circle cx="'+(4+j*22)+'" cy="'+(35-v/max*29)+'" r="'+(j===6?3.5:2)+'" fill="currentColor"><title>'+day(days[j].t)+' · '+v+'</title></circle>').join("")+'</svg></div>'
+ }).join("")+'<details><summary>'+day(days[0].t).slice(0,5)+' — '+day(now).slice(0,5)+' · по дням</summary><small>Подачи / решения / задачи</small>'+days.map(x=>'<div class="line">'+day(x.t)+'<b>'+x.nums.join(" / ")+'</b></div>').join("")+'</details>'+btn6("В аналитику","jump5(3)")+'</article>'
+}
 function home5(){
  const now=Date.now(),lo=weekStart5(now),m=metrics(lo,now+1),t=today();
  const open=s.tasks.filter(a=>!a.done).sort((a,b)=>Number(b.due<=now)-Number(a.due<=now)||Number(hot(b))-Number(hot(a))||a.due-b.due);
@@ -1678,12 +1972,14 @@ function home5(){
  const tile=(num,name,action,color)=>'<button class="tile5" style="--ink:var(--'+color+')" onclick="'+action+'"><b>'+num+'</b><span>'+name+'</span></button>';
  const tasks5=open.slice(0,3).map(a=>'<button class="next5" onclick="recentTask611('+a.id+')"><span>'+esc(a.title)+'</span><small style="color:var(--'+(a.due<=now?"pink":"muted")+')">'+(a.due>=t&&a.due<t+DAY?"Сегодня · "+local(a.due).slice(-5):date(a.due))+'</small></button>').join("");
  const n=notes.filter(x=>x.include).length;
- return '<section class="hub5"><div class="tiles5">'+tile(late.length,"Просрочено","filter=4;jump5(0)","pink")+tile(drafts.length,"Входящие с форума","forum5()","gold")+tile(m.pending.length,"Жалобы на рассмотрении","pending5()","cyan")+tile(notes.length,"Записи за неделю","weekJournal611()","mint")+'</div>'+
- focusPanel6()+dueHome51()+'<div class="quick5">'+btn("Наблюдение","note5()","primary","plus")+btn("Задача","quick5(0)","","tasks")+btn("Жалоба","quick5(1)","","cases")+btn("Беседа","talk611()","","talk611")+'</div>'+
- '<div class="grid"><article class="week5">'+cap("Эта неделя","cal")+'<p class="hint">'+weekLabel5(lo)+'</p><div class="pair5"><strong>'+m.closed.length+'</strong><span>решений по жалобам</span></div><p>Одобрено · '+m.out[1]+'<br>Отказано · '+m.out[2]+'<br>Выполнено задач · '+m.done.length+'<br>Записей для доклада · '+n+'</p>'+btn("К недельному докладу","reportHome611()","wide primary","cases")+'</article>'+
- '<section class="stack5"><article>'+cap("Ближайшие задачи","clock")+(tasks5||'<p class="hint">Активных задач нет</p>')+btn("Все задачи · "+open.length,"filter=0;jump5(0)","wide")+'</article>'+
- '<article>'+cap("Последние записи","edit")+(allNotes().slice().sort((a,b)=>b.when-a.when).slice(0,2).map(x=>'<button class="next5" onclick="note5('+(allNotes().indexOf(x)+1)+')"><span>'+esc(x.nick?kinds5[x.kind]+" · "+x.nick:kinds5[x.kind])+'<br><small>'+esc(x.body.slice(0,75))+'</small></span><small>'+day(x.when)+'</small></button>').join("")||'<p class="hint">Запиши наблюдение, пока помнишь детали.</p>')+btn("Открыть журнал","journal5()","wide")+'</article></section></div></section>'
+ const cards={counts:'<div class="tiles5">'+tile(late.length,"Просрочено","filter=4;jump5(0)","pink")+tile(drafts.length,"Входящие с форума","forum5()","gold")+tile(m.pending.length,"Жалобы на рассмотрении","pending5()","cyan")+tile(notes.length,"Записи за неделю","weekJournal611()","mint")+'</div>',
+ focus:focusPanel6(),due:dueHome51(),chart:mini7(now),
+ week:'<article class="week5">'+cap("Эта неделя","cal")+'<p class="hint">'+weekLabel5(lo)+'</p><div class="pair5"><strong>'+m.closed.length+'</strong><span>решений по жалобам</span></div><p>Одобрено · '+m.out[1]+'<br>Отказано · '+m.out[2]+'<br>Выполнено задач · '+m.done.length+'<br>Записей для доклада · '+n+'</p>'+btn("К недельному докладу","reportHome611()","wide primary","cases")+'</article>',
+ tasks:'<article>'+cap("Ближайшие задачи","clock")+(tasks5||'<p class="hint">Активных задач нет</p>')+btn("Все задачи · "+open.length,"filter=0;jump5(0)","wide")+'</article>',
+ notes:'<article>'+cap("Последние записи","edit")+(allNotes().slice().sort((a,b)=>b.when-a.when).slice(0,2).map(x=>'<button class="next5" onclick="note5('+(allNotes().indexOf(x)+1)+')"><span>'+esc(x.nick?kinds5[x.kind]+" · "+x.nick:kinds5[x.kind])+'<br><small>'+esc(x.body.slice(0,75))+'</small></span><small>'+day(x.when)+'</small></button>').join("")||'<p class="hint">Запиши наблюдение, пока помнишь детали.</p>')+btn("Открыть журнал","journal5()","wide")+'</article>'};
+ return '<div class="homeTop7"><strong>Мои карточки</strong>'+btn("Настроить","arrange7()","","tune7")+'</div><section class="hub5 board7">'+order7.filter(k=>cards[k]&&!hide7.includes(k)).map(k=>'<div class="block7 b7_'+k+'">'+cards[k]+'</div>').join("")+'</section>'
 }
+
 function pending5(){
  const rows=s.cases.filter(c=>c.status===s.statuses[0]).sort((a,b)=>a.filed-b.filed);
  modal("На рассмотрении · "+rows.length,'<div class="list">'+(rows.map(c=>'<article><h3>'+esc(c.nick)+'</h3><p>'+date(c.filed)+'</p>'+clock51(c.filed)+btn("Открыть","dialog.close();jump5(1);edit("+c.id+")")+'</article>').join("")||'<p>Все жалобы рассмотрены.</p>')+'</div>')
@@ -1729,7 +2025,7 @@ function nick611(value,label,required=false){
  return '<label>'+label+'<input id="nick5" name="nick" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-controls="suggest5" maxlength="80" onfocus="lookup5(this)" oninput="lookup5(this)" value="'+esc(value||"")+'" placeholder="Начни вводить ник" '+(required?"required":"")+'></label><div id="suggest5" role="group" aria-label="Подсказки ников"></div>'
 }
 function time611(t,title="Когда"){
- return '<label>'+title+' · '+zoneName(z())+'<input type="datetime-local" required name="when" value="'+local(t)+'"></label>'
+ return stamp7("when",title+" · "+zoneName(z()),t)
 }
 function tail611(x){
  return '<label>Ссылка на материалы · необязательно<input type="url" pattern="https://.*" maxlength="1500" name="link" value="'+esc(x?.link||"")+'" placeholder="https://"></label>'+
@@ -2077,7 +2373,7 @@ function unlink5(){
 
 function render(){
  if(!s)return
- heading(page)
+ heading(page);if(style7==="auto")winterLook();chrome7()
  $("#filters").hidden=page!==1
  const content='<div class="'+(page===3?"analysis":page===6?"homeWrap5":"grid")+'">'+[tasks,complaints,historyView,analytics,()=>panel6()+prefsView()+sheetsCard5(),null,home5,notes5,weeks5][page]()+'</div>'
  if(main._last!==content){main.innerHTML=content;main._last=content}
@@ -2092,11 +2388,9 @@ function render(){
         `<label>${l}<input required name="${k}" type="${t}" value="${
           esc(x[k] ?? v)
         }"></label>`;
-      const dt = (k, l, v = now) =>
-        `<label>${l}<input required name="${k}" type="datetime-local" value="${
-          local(x[k] || v)
-        }"></label>`;
-      form.innerHTML = '<h2 id="modalTitle">' + (page ? (id ? "Изменить жалобу" : "Новая жалоба") : (id ? "Изменить задачу" : "Новая задача")) + "</h2>" +
+      const dt=(k,l,v=now)=>stamp7(k,l,x[k]||v);
+
+      form.innerHTML = '<h2 id="modalTitle">' + (page ? (id ? "Изменить жалобу" : "Новая жалоба") : (id ? "Изменить задачу" : "Новая задача")) + "</h2>" + hint7() +
         (page
           ? field("nick", "Ник администратора").replace("required",'autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-controls="suggest5" onfocus="lookup5(this)" oninput="lookup5(this)" required') + '<div id="suggest5" role="group" aria-label="Подсказки ников"></div>' +
             field("link", "Ссылка на тему", "url") +
@@ -2111,14 +2405,14 @@ function render(){
         const { status, decision } = form.elements;
         status.value = x.status || s.statuses[0];
         status.onchange = () =>
-          decision.disabled = decision.parentElement.hidden = !status.selectedIndex;
+          decision.disabled = decision.parentElement.disabled = decision.parentElement.hidden = !status.selectedIndex;
         status.onchange();
       }
       form.onsubmit = (e) => {
         e.preventDefault();
         const data = Object.fromEntries(new FormData(form));
         for (const k of ["start", "due", "filed", "decision"]) {
-          if (data[k]) data[k] = k==="decision"?savedDate(x,data[k]):x[k] && local(x[k])===data[k]?x[k]:parse(data[k]);
+          if (data[k]) data[k] = k==="decision"?exact7(x,data[k],form.elements.filed.forum7??data.filed):x[k] && local(x[k])===data[k]?x[k]:parse(data[k]);
         }
         if(data.start>data.due || data.filed>data.decision){
           $("#warn").textContent=page?"Решение должно быть не раньше подачи.":"Срок должен быть не раньше начала задачи.";
@@ -2165,9 +2459,9 @@ if(!tg?.initData){
    $("#modalTitle").textContent="Жалоба №"+d.n;
    const f=form.elements;
    f.link.value=topic(n);f.link.readOnly=true;
-   f.filed.value=local(d.filed);f.filed.readOnly=true;
-   f.decision.step="1";
-   f.decision.value=new Date(Math.max(d.filed,Date.now())+z()*MIN).toISOString().slice(0,19);
+   imported7(f.filed,d.filed,true);f.filed.forum7=d.filed;
+   imported7(f.decision,Math.max(d.filed,Date.now()),false);
+
    const id=document.createElement("input");id.type="hidden";id.name="draft68";id.value=String(n);
    form.append(id);f.nick.focus()
  }
